@@ -1,5 +1,5 @@
 {
- "dshVersion": "0.2.2-rc.1",
+ "dshVersion": "0.2.2-rc.5",
  "ui": {
   "common": {
    "ok": {
@@ -173,6 +173,12 @@
     "en": "Language"
    }
   },
+  "account.notifications": {
+   "close": {
+    "ja": "閉じる",
+    "en": "Close"
+   }
+  },
   "actionCards": {
    "expandBrief": {
     "ja": "すべて表示",
@@ -266,7 +272,7 @@
    },
    "guideStandardExplanation": {
     "ja": "### 仕組み\n\nエージェントはツールを直接呼び出してファイルの読み取りや編集、検索、ターミナルコマンドの実行を行います。スキル、計画、目標、サブエージェント、ワークフロー、プラグイン管理、コンテキストの圧縮に対応しています。\n\n### 選ぶべき場面\n\n日々のコーディング、ファイル作業、調査はまずここから始めてください。標準モードではスクリプトの作成やファイルの一括処理も行えます。PTC はツール呼び出しの構成を変えるものであり、一括処理に必須ではありません。",
-    "en": "### How it works\n\nThe agent calls tools directly to read and edit files, search, and run terminal commands. It includes Skills, planning, goals, subagents, workflows, plugin management, and context compaction.\n\n### When to choose it\n\nStart here for everyday coding, file work, and research. Standard mode can also write scripts and process files in batches. PTC changes how tool calls are organized; it is not required for batch tasks."
+    "en": "### How it works\n\nThe agent calls tools directly to read and edit files, search, and run terminal commands. It includes Skills, planning, goals, subagents, workflows, plugin management, and context compaction.\n\nFor questions about DSH and plugin or preset work you request, the dsh-doc skill guides the agent to the installed documentation and source. Its instructions load only when requested or relevant; loading it does not change files, tools, or the profile.\n\n### When to choose it\n\nStart here for everyday coding, file work, and research. Standard mode can also write scripts and process files in batches. PTC changes how tool calls are organized; it is not required for batch tasks."
    },
    "guideStandardUsage": {
     "ja": "### バグを修正する\n\n> 検索フォームを二度送信すると結果が消える原因を調べてください。修正して関連するテストを実行し、原因と変更内容を説明してください。\n\n期待される出力: コードの変更、関連するテスト結果、原因の説明。\n\n### プロジェクトのメモを整理する\n\n> このプロジェクト内の Markdown メモを読み、合意された決定と未解決の課題を、元ファイルへのリンク付きで要約してください。\n\n期待される出力: 元のメモと照合できる参照付きの要約。",
@@ -302,7 +308,7 @@
    },
    "guideCordisExplanation": {
     "ja": "### 作成できるもの\n\nクリエイターモードには標準的なタスクツールに加え、ランタイムの検査、Cordis プラグインやエージェントプリセットの作成ガイドが含まれます。機能や UI を追加するプラグインを作成することも、特定の作業向けにツールとプロンプトを組み合わせたプリセットを作成することもできます。\n\n### プラグインとモード\n\nプラグインはツール、サービス接続、UI エントリなど、DSH に機能を追加します。モードはエージェントプリセットであり、ツールを選択し、タスク内でのエージェントの動作を定義します。プラグインはカスタムプリセットに含めることができます。\n\n### 結果を反映させる方法\n\nソースコードを生成するだけでなく、エージェントにインストールと確認を依頼してください。プラグインは変更内容によっては即座に読み込まれるか、再起動が必要になる場合があります。新しく作成したプリセットは、新しいタスクを始めるときに選択されます。",
-    "en": "### What you can create\n\nCreator mode includes the standard task tools plus runtime inspection and guidance for authoring Cordis plugins and agent presets. It can create a plugin that adds a capability or UI, or a preset that combines tools and prompts for a particular job.\n\n### Plugins and modes\n\nA plugin adds capabilities to DSH, such as a tool, a service connection, or a UI entry. A mode is an agent preset that selects tools and defines how the agent works in a task. A plugin can be included in a custom preset.\n\n### How the result takes effect\n\nAsk the agent to install and verify the result, not just generate source code. A plugin may load immediately or require a restart, depending on what it changes. A newly created preset is selected when starting a new task."
+    "en": "### What you can create\n\nCreator mode includes the standard task tools and adds runtime inspection. Standard and Creator share the dsh-doc guidance for plugin and preset development. The agent can create a plugin that adds a capability or UI, or a preset that combines tools and prompts for a particular job.\n\n### Plugins and modes\n\nA plugin adds capabilities to DSH, such as a tool, a service connection, or a UI entry. A mode is an agent preset that selects tools and defines how the agent works in a task. A plugin can be included in a custom preset.\n\n### How the result takes effect\n\nAsk the agent to install and verify the result, not just generate source code. A plugin may load immediately or require a restart, depending on what it changes. A newly created preset is selected when starting a new task."
    },
    "guideCordisUsage": {
     "ja": "### UI を追加する\n\n> サイドバーにプロジェクトメモのエントリを追加する DSH プラグインを作成してください。このワークスペース内の Markdown ファイルを閲覧でき、選択したメモをプレビューできるようにしてください。インストールしてページが開くことを確認してください。\n\n期待される出力: 動作するエントリとプレビューページを備えた、インストール済みのプラグイン。残っている有効化手順があればそれも含みます。\n\n### ツールを追加する\n\n> このプロジェクトのテストレポートを読み、失敗したテストを要約するツールを備えたプラグインを作成してください。登録し、サンプルのレポートで確認してください。\n\n期待される出力: 呼び出し可能なツールを備えたプラグインと、確認済みのサンプル呼び出し。\n\n### 独自のモードを作成する\n\n> 標準モードをベースに「コードレビュー」モードを作成してください。潜在的なバグとテストの不足を優先し、ファイルパスと行番号を示し、ファイルを変更する前に確認を求めるようにしてください。選択可能なプリセットとして保存してください。\n\n期待される出力: 新しいタスク用のカスタムプリセット。これらのレビュー指示はエージェントを導くものであり、実行できる操作は権限設定によって決まります。",
@@ -419,6 +425,128 @@
    "createPluginMissing": {
     "ja": "この構成にはクリエイターモードが含まれていません",
     "en": "Creator mode is not included in this configuration"
+   }
+  },
+  "agent-team": {
+   "progress.completed": {
+    "ja": "{count}件完了",
+    "en": "{count} completed"
+   },
+   "progress.active": {
+    "ja": "{count}件進行中",
+    "en": "{count} in progress"
+   },
+   "progress.pending": {
+    "ja": "{count}件保留中",
+    "en": "{count} pending"
+   },
+   "command.title": {
+    "ja": "エージェント連携",
+    "en": "Agent teamwork"
+   },
+   "command.running": {
+    "ja": "実行中",
+    "en": "Running"
+   },
+   "command.done": {
+    "ja": "完了",
+    "en": "Completed"
+   },
+   "command.failed": {
+    "ja": "実行失敗",
+    "en": "Failed"
+   },
+   "command.failedReason": {
+    "ja": "実行失敗: {reason}",
+    "en": "Failed: {reason}"
+   },
+   "mode.label": {
+    "ja": "エージェント連携を有効にする",
+    "en": "Enable agent teamwork"
+   },
+   "mode.infoLabel": {
+    "ja": "エージェント連携について",
+    "en": "About agent teamwork"
+   },
+   "mode.description": {
+    "ja": "共有タスクボードで複数のエージェントの分担と進捗を調整します。複雑なタスクでより良い結果が得られますが、その分トークンのコストも高くなります。",
+    "en": "Coordinate work and progress across agents with a shared task board for better results on complex tasks, with correspondingly higher token costs."
+   },
+   "mode.failed": {
+    "ja": "エージェント連携の設定が保存されたことを確認できませんでした。再試行してください: {message}",
+    "en": "Could not confirm the agent teamwork setting was saved. Try again: {message}"
+   },
+   "disable.title": {
+    "ja": "エージェント連携を無効にしますか？",
+    "en": "Disable agent teamwork?"
+   },
+   "disable.description": {
+    "ja": "会話中にエージェント連携を無効にすると、共有タスクツールとチーム調整用の指示の使用が停止されます。",
+    "en": "Disabling agent teamwork during a conversation stops the use of shared task tools and team coordination instructions."
+   },
+   "disable.warning": {
+    "ja": "無効にすると、キャッシュの再利用に影響し、その後のトークン使用量や費用が増加する可能性があります。また、現在のタスクでの連携に影響する可能性があります。",
+    "en": "Disabling it may affect cache reuse, increase subsequent token usage and costs, and affect collaboration on the current task."
+   },
+   "disable.cancel": {
+    "ja": "キャンセル",
+    "en": "Cancel"
+   },
+   "disable.confirm": {
+    "ja": "無効にする",
+    "en": "Disable"
+   },
+   "disable.close": {
+    "ja": "閉じる",
+    "en": "Close"
+   },
+   "trigger": {
+    "ja": "タスクボード",
+    "en": "Task board"
+   },
+   "loading": {
+    "ja": "タスクボードを読み込み中…",
+    "en": "Loading task board…"
+   },
+   "unavailable": {
+    "ja": "タスクボードは利用できません",
+    "en": "Task board is unavailable"
+   },
+   "failure": {
+    "ja": "保存されたタスクレコードが無効です: {message}",
+    "en": "Invalid persisted task record: {message}"
+   },
+   "empty": {
+    "ja": "共有タスクはまだありません。会話から作成してください。",
+    "en": "No shared tasks yet. Create them through the conversation."
+   },
+   "tasks": {
+    "ja": "共有タスク",
+    "en": "Shared tasks"
+   },
+   "owner": {
+    "ja": "オーナー",
+    "en": "Owner"
+   },
+   "unowned": {
+    "ja": "オーナーなし",
+    "en": "Unowned"
+   },
+   "blocked": {
+    "ja": "依存関係によりブロック中",
+    "en": "Blocked by dependencies"
+   },
+   "status.pending": {
+    "ja": "保留中",
+    "en": "Pending"
+   },
+   "status.in_progress": {
+    "ja": "進行中",
+    "en": "In progress"
+   },
+   "status.completed": {
+    "ja": "完了",
+    "en": "Completed"
    }
   },
   "approval": {
@@ -616,6 +744,10 @@
     "ja": "ツールを呼び出しました",
     "en": "Called tools"
    },
+   "message.stepProcess.done.context": {
+    "ja": "コンテキストを注入しました",
+    "en": "Injected context"
+   },
    "message.stepProcess.joinTwo": {
     "ja": "{first}と{second}",
     "en": "{first} and {second}"
@@ -651,6 +783,30 @@
    "message.trigger.subagent": {
     "ja": "サブタスクの状態が更新されました",
     "en": "Subtask status updated"
+   },
+   "message.trigger.subagent.completed": {
+    "ja": "サブエージェントの実行が完了しました",
+    "en": "Subagent run completed"
+   },
+   "message.trigger.subagent.aborted": {
+    "ja": "サブエージェントの実行が停止しました",
+    "en": "Subagent run stopped"
+   },
+   "message.trigger.subagent.error": {
+    "ja": "サブエージェントの実行が失敗しました",
+    "en": "Subagent run failed"
+   },
+   "message.trigger.subagent.maxTokens": {
+    "ja": "サブエージェントがトークンの上限に達しました",
+    "en": "Subagent reached the token limit"
+   },
+   "message.trigger.subagent.refusal": {
+    "ja": "サブエージェントがタスクを拒否しました",
+    "en": "Subagent declined the task"
+   },
+   "message.trigger.subagent.unknown": {
+    "ja": "サブエージェントの実行が予期せず終了しました",
+    "en": "Subagent run ended unexpectedly"
    },
    "message.trigger.github": {
     "ja": "GitHubイベントを受信しました",
@@ -771,6 +927,22 @@
    "chat.loadOlder": {
     "ja": "以前を読み込む",
     "en": "Load earlier"
+   },
+   "chat.loadingOlder": {
+    "ja": "読み込み中",
+    "en": "Loading earlier"
+   },
+   "chat.processingOlder": {
+    "ja": "処理中",
+    "en": "Processing"
+   },
+   "chat.retryOlder": {
+    "ja": "再読み込み",
+    "en": "Retry loading"
+   },
+   "chat.historyStart": {
+    "ja": "会話の先頭です",
+    "en": "Start of conversation"
    },
    "chat.toBottom": {
     "ja": "最下部へ戻る",
@@ -1088,6 +1260,10 @@
     "ja": "モデルリクエストを再試行しました",
     "en": "Retried model request"
    },
+   "message.continuation.requested": {
+    "ja": "生成の続行をリクエストしました",
+    "en": "Requested to continue generation"
+   },
    "message.retry.scheduled": {
     "ja": "モデルリクエストの再試行待ちです",
     "en": "Waiting to retry model request"
@@ -1348,6 +1524,10 @@
    }
   },
   "contextMenu": {
+   "back": {
+    "ja": "戻る",
+    "en": "Back"
+   },
    "failed": {
     "ja": "操作に失敗しました。再試行してください。",
     "en": "Could not complete the action. Try again."
@@ -1398,10 +1578,6 @@
     "ja": "セッションを利用できません",
     "en": "Session unavailable"
    },
-   "placeholder.parentOffline": {
-    "ja": "親セッションがオフラインです。送信はできませんが、実行は停止できます",
-    "en": "Parent session offline; sending is unavailable but you can still stop the run"
-   },
    "placeholder.hero": {
     "ja": "作りたいものを説明してください。/ コマンド、@ ファイルやセッション",
     "en": "Describe what you want to build, / commands, @ files or sessions"
@@ -1429,6 +1605,10 @@
    "input.send": {
     "ja": "メッセージを送信",
     "en": "Send message"
+   },
+   "input.continue": {
+    "ja": "生成を続ける",
+    "en": "Continue generating"
    },
    "input.sending": {
     "ja": "メッセージを送信中",
@@ -1633,6 +1813,10 @@
    "hero.chooseWorkspace": {
     "ja": "ワークスペースを選択",
     "en": "Choose workspace"
+   },
+   "header.more": {
+    "ja": "その他の操作",
+    "en": "More actions"
    },
    "session.hierarchy": {
     "ja": "セッション階層",
@@ -1974,6 +2158,10 @@
     "ja": "サブエージェントを作成",
     "en": "Create subagent"
    },
+   "tool.title.subagentFork": {
+    "ja": "サブエージェントを作成（コンテキストを継承）",
+    "en": "Fork subagent"
+   },
    "tool.title.listAgents": {
     "ja": "サブエージェントを一覧表示",
     "en": "List subagents"
@@ -2059,8 +2247,8 @@
     "en": "List team tasks"
    },
    "tool.title.waitAgent": {
-    "ja": "サブエージェントを待機",
-    "en": "Wait for subagent"
+    "ja": "メッセージを待機中…",
+    "en": "Waiting for messages…"
    },
    "detail.recordedResult": {
     "ja": "記録された結果",
@@ -2109,6 +2297,18 @@
    "detail.status.failed": {
     "ja": "失敗",
     "en": "Failed"
+   },
+   "detail.status.corrupt": {
+    "ja": "破損",
+    "en": "Corrupt"
+   },
+   "detail.status.unsupported": {
+    "ja": "未対応",
+    "en": "Unsupported"
+   },
+   "detail.status.unavailable": {
+    "ja": "利用不可",
+    "en": "Unavailable"
    },
    "detail.status.completed": {
     "ja": "完了",
@@ -2286,10 +2486,6 @@
     "ja": "親",
     "en": "Parent"
    },
-   "detail.field.depth": {
-    "ja": "深さ",
-    "en": "Depth"
-   },
    "detail.field.exitCode": {
     "ja": "終了コード",
     "en": "Exit code"
@@ -2305,6 +2501,14 @@
    "detail.field.agent": {
     "ja": "エージェント ID",
     "en": "Agent ID"
+   },
+   "detail.field.agentName": {
+    "ja": "エージェント名",
+    "en": "Agent name"
+   },
+   "detail.field.agentDescription": {
+    "ja": "エージェントのタスク説明",
+    "en": "Agent task description"
    },
    "detail.field.job": {
     "ja": "ジョブ ID",
@@ -2400,15 +2604,15 @@
    },
    "detail.wait.title": {
     "ja": "サブエージェントのアクティビティ",
-    "en": "Subagent activity"
+    "en": "Wait result"
    },
    "detail.wait.timeout": {
     "ja": "待機がタイムアウトしました",
     "en": "Wait timed out"
    },
-   "detail.wait.changed": {
-    "ja": "変更を検出",
-    "en": "Change detected"
+   "detail.wait.ended": {
+    "ja": "待機が終了しました",
+    "en": "Wait ended"
    },
    "detail.agent.reply": {
     "ja": "エージェントの応答",
@@ -2631,8 +2835,8 @@
     "en": "Edit"
    },
    "tool.title.applyPatch": {
-    "ja": "パッチを適用",
-    "en": "Apply patch"
+    "ja": "編集",
+    "en": "Edit"
    },
    "tool.title.code": {
     "ja": "コード",
@@ -2665,6 +2869,18 @@
    "tool.title.readImage": {
     "ja": "画像を読み取り",
     "en": "Read image"
+   },
+   "tool.title.officeRender": {
+    "ja": "文書を描画",
+    "en": "Render document"
+   },
+   "tool.title.officeConvert": {
+    "ja": "文書を変換",
+    "en": "Convert document"
+   },
+   "tool.title.officeRecalculate": {
+    "ja": "ブックを再計算",
+    "en": "Recalculate workbook"
    },
    "tool.title.grep": {
     "ja": "Grep",
@@ -3186,10 +3402,6 @@
     "ja": "再作成",
     "en": "Create again"
    },
-   "keep": {
-    "ja": "保持",
-    "en": "Keep"
-   },
    "undo": {
     "ja": "元に戻す",
     "en": "Undo"
@@ -3201,10 +3413,6 @@
    "restoring": {
     "ja": "復元中…",
     "en": "Restoring…"
-   },
-   "scope": {
-    "ja": "いつでも削除できます",
-    "en": "You can remove it at any time"
    },
    "dismissed": {
     "ja": "却下済み",
@@ -3600,6 +3808,14 @@
    }
   },
   "entryCustomization": {
+   "pinTooltip": {
+    "ja": "左サイドバーに固定",
+    "en": "Pin to left sidebar"
+   },
+   "pin": {
+    "ja": "{name}をサイドバーに固定",
+    "en": "Pin {name} to sidebar"
+   },
    "install": {
     "ja": "他のプラグインを探す",
     "en": "Browse other plugins"
@@ -3766,14 +3982,6 @@
    }
   },
   "job": {
-   "count.live.one": {
-    "ja": "バックグラウンドジョブ {count} 件が実行中",
-    "en": "{count} background job running"
-   },
-   "count.live.other": {
-    "ja": "バックグラウンドジョブ {count} 件が実行中",
-    "en": "{count} background jobs running"
-   },
    "count.idle.one": {
     "ja": "バックグラウンドジョブ {count} 件",
     "en": "{count} background job"
@@ -4110,6 +4318,10 @@
    }
   },
   "open-in-app": {
+   "menu.openIn": {
+    "ja": "アプリケーションで開く",
+    "en": "Open in"
+   },
    "menu.openInSidebar": {
     "ja": "サイドバーで開く",
     "en": "Open in sidebar"
@@ -4658,6 +4870,10 @@
     "ja": "問題",
     "en": "Problem"
    },
+   "statusNotRunning": {
+    "ja": "未稼働",
+    "en": "Not running"
+   },
    "statusBeta": {
     "ja": "実験的",
     "en": "Experimental"
@@ -5163,8 +5379,8 @@
     "en": "Stop and remove {version}"
    },
    "updateStepInstalling": {
-    "ja": "{registry}から{version}をインストール",
-    "en": "Install {version} from {registry}"
+    "ja": "{source}から{version}をインストール",
+    "en": "Install {version} from {source}"
    },
    "updateStepRestoring": {
     "ja": "{version}を再インストール",
@@ -5662,6 +5878,10 @@
     "ja": "アンインストールして、この DSH と互換性のあるバージョンをインストールしてください。",
     "en": "Uninstall it and install a version compatible with this DSH."
    },
+   "reasonUnexpectedPackage": {
+    "ja": "プラグインのソースが要求とは異なるパッケージまたはバージョンをインストールしました。インストールを元に戻しました。プラグインの公開者またはプラグインインデックスの管理者に報告してください。",
+    "en": "The plugin source installed another package or version than requested; the installation was undone. Report it to the plugin's publisher or the index maintainer."
+   },
    "reasonOperationError": {
     "ja": "Host がエラーを報告しました。",
     "en": "The Host reported an error."
@@ -5887,6 +6107,14 @@
    "installVersionTitle": {
     "ja": "{name} {version}をインストール",
     "en": "Install {name} {version}"
+   },
+   "update": {
+    "ja": "アップデート",
+    "en": "Update"
+   },
+   "updateTitle": {
+    "ja": "{name}を{version}へアップデート",
+    "en": "Update {name} to {version}"
    },
    "openInstalled": {
     "ja": "インストール済みで{name}を表示",
@@ -7759,10 +7987,6 @@
    "quotaTopUp": {
     "ja": "チャージ",
     "en": "Top up"
-   },
-   "bonusNoticeTitle": {
-    "ja": "ボーナスが付与されました",
-    "en": "Bonus credited"
    }
   },
   "settings.agentLoop": {
@@ -7816,6 +8040,86 @@
    }
   },
   "settings": {
+   "desktop.channel.title": {
+    "ja": "更新チャンネル",
+    "en": "Update channel"
+   },
+   "desktop.channel.description": {
+    "ja": "安定版は日常的な使用に適しています。開発版では新機能をいち早く試せますが、不安定な場合があります。",
+    "en": "Stable is suitable for everyday use. Development offers early access to new features but may be unstable."
+   },
+   "desktop.channel.stable": {
+    "ja": "安定版",
+    "en": "Stable"
+   },
+   "desktop.channel.nightly": {
+    "ja": "開発版",
+    "en": "Development"
+   },
+   "desktop.channel.unavailable": {
+    "ja": "設定を利用できません",
+    "en": "Configuration unavailable"
+   },
+   "desktop.channel.error": {
+    "ja": "更新設定を適用できませんでした。デスクトップの更新表示で詳細を確認してください。",
+    "en": "Could not apply update settings. Open the desktop update indicator for details."
+   },
+   "desktop.channel.readError": {
+    "ja": "更新チャンネルを読み取れません。アプリを再起動してください。",
+    "en": "Could not read the update channel. Restart the app."
+   },
+   "desktop.update.configurationFailed": {
+    "ja": "更新設定を適用できませんでした。デスクトップの更新表示で詳細を確認してください。",
+    "en": "Could not apply update settings. Open the desktop update indicator for details."
+   },
+   "desktop.channel.result.applied": {
+    "ja": "更新チャンネルを変更しました",
+    "en": "Update channel changed"
+   },
+   "desktop.channel.result.configuration": {
+    "ja": "設定ファイルに問題があるため、更新を停止しています",
+    "en": "Settings file error; updates are paused"
+   },
+   "desktop.channel.details": {
+    "ja": "詳細を表示",
+    "en": "View details"
+   },
+   "desktop.channel.result.save": {
+    "ja": "保存できませんでした",
+    "en": "Could not save"
+   },
+   "desktop.channel.result.uncertain": {
+    "ja": "設定の保存中に問題が発生しました",
+    "en": "Settings save error"
+   },
+   "desktop.channel.result.format": {
+    "ja": "保存できませんでした：設定ファイルの形式が不正です",
+    "en": "Could not save: invalid settings file"
+   },
+   "desktop.channel.result.permission": {
+    "ja": "保存できませんでした：書き込み権限がありません",
+    "en": "Could not save: permission denied"
+   },
+   "desktop.channel.result.apply": {
+    "ja": "設定の保存中に問題が発生しました",
+    "en": "Settings save error"
+   },
+   "desktop.update.configuration.read": {
+    "ja": "更新を停止中：設定ファイルを読み取れません",
+    "en": "Updates paused: cannot read settings file"
+   },
+   "desktop.update.configuration.format": {
+    "ja": "更新を停止中：設定ファイルの形式が不正です",
+    "en": "Updates paused: invalid settings file"
+   },
+   "desktop.update.configuration.channel": {
+    "ja": "更新を停止中：channel は nightly または stable にしてください",
+    "en": "Updates paused: channel must be nightly or stable"
+   },
+   "desktop.update.configuration.cleanup": {
+    "ja": "更新を停止中：以前の更新を削除できません。アプリを再起動してください",
+    "en": "Updates paused: cannot discard previous update; restart the app"
+   },
    "trigger": {
     "ja": "設定",
     "en": "Settings"
@@ -7867,6 +8171,18 @@
    "desktop.update.downloadFailed": {
     "ja": "更新をダウンロードできませんでした。再試行してください。",
     "en": "Could not download the update. Please try again."
+   },
+   "desktop.update.downloadSpaceFailed": {
+    "ja": "更新のダウンロードに必要なディスク容量が不足しています。空き容量を増やして再試行してください。",
+    "en": "Not enough disk space to download the update. Free up space, then retry."
+   },
+   "desktop.update.downloadPermissionFailed": {
+    "ja": "更新ファイルを書き込めません。フォルダーのアクセス権を確認して再試行してください。",
+    "en": "Cannot write the update files. Check the folder permissions and retry."
+   },
+   "desktop.update.downloadBusyFailed": {
+    "ja": "更新ファイルが使用中です。使用しているプログラムを閉じて再試行してください。",
+    "en": "An update file is in use. Close the program using it, then retry."
    },
    "desktop.update.installFailed": {
     "ja": "更新をインストールできませんでした。しばらくしてから再試行してください。",
@@ -8059,8 +8375,8 @@
     "en": "Pick OpenAI, Anthropic, Kimi, or another provider from the built-in catalog and enter its API key."
    },
    "addCustomHint": {
-    "ja": "ベースURL、プロトコル、モデルを指定して、リレー、セルフホストサーバー、その他のOpenAI/Anthropic互換エンドポイントに接続します。",
-    "en": "Connect a relay, a self-hosted server, or any other OpenAI- or Anthropic-compatible endpoint by its base URL, protocol, and models."
+    "ja": "ベースURL、プロトコル、モデルを指定して、リレー、セルフホストサーバー、その他のOpenAI/Anthropic/Gemini互換エンドポイントに接続します。",
+    "en": "Connect a relay, a self-hosted server, or any other OpenAI-, Anthropic-, or Gemini-compatible endpoint by its base URL, protocol, and models."
    },
    "addCatalogExhausted": {
     "ja": "カタログ内のすべてのプロバイダーが設定済みです。",
@@ -8142,9 +8458,25 @@
     "ja": "空欄のままにすると環境変数を認証に使用します ({hint})",
     "en": "Leave blank to use env as auth ({hint})"
    },
-   "keyPlaceholderSaved": {
-    "ja": "空欄のままにすると保存済みの認証情報を使用します",
-    "en": "Leave blank to use saved credentials"
+   "keySaved": {
+    "ja": "保存済みのAPIキーを使用します。",
+    "en": "Use the existing saved API key."
+   },
+   "keyReplacePending": {
+    "ja": "適用すると保存済みのAPIキーを置き換えます。",
+    "en": "Apply to replace the saved API key."
+   },
+   "keyRemovePending": {
+    "ja": "適用すると保存済みのAPIキーを削除し、環境変数の認証を使用します。",
+    "en": "Apply to clear the saved API key and use environment authentication."
+   },
+   "keyRemovePendingEnvironment": {
+    "ja": "適用すると保存済みのAPIキーを削除します。その後、環境変数の認証（{hint}）を使用します。",
+    "en": "Apply to clear the saved API key. Environment authentication will be used ({hint})."
+   },
+   "keyRemoveApplied": {
+    "ja": "キーは削除済みです。再度適用して設定を更新してください。削除は取り消せません。",
+    "en": "Key cleared. Apply again to finish settings; this deletion cannot be undone."
    },
    "keyFallbackMissing": {
     "ja": "環境変数が検出されません。APIキーを入力するか、環境変数に{hint}を設定してください。",
@@ -8201,6 +8533,122 @@
    "deepSeekEndpointHint": {
     "ja": "Anthropic Messagesと互換性のあるAPIエンドポイントを使用してください。",
     "en": "Use an API endpoint compatible with Anthropic Messages."
+   },
+   "retryPolicy": {
+    "ja": "再試行ポリシー",
+    "en": "Retry policy"
+   },
+   "retryModeDefault": {
+    "ja": "デフォルト ({mode})",
+    "en": "Default ({mode})"
+   },
+   "retryModeNormal": {
+    "ja": "一時的なエラーのみ",
+    "en": "Transient errors"
+   },
+   "retryModeAlways": {
+    "ja": "すべてのエラー",
+    "en": "All errors"
+   },
+   "retryAlwaysHint": {
+    "ja": "失敗したリクエストは、成功するかターンが停止されるまで再試行されます。",
+    "en": "Failed requests retry until they succeed or the turn is stopped."
+   },
+   "retryMaxRetries": {
+    "ja": "最大再試行回数",
+    "en": "Max retries"
+   },
+   "retryCodes": {
+    "ja": "エラーコード",
+    "en": "Error codes"
+   },
+   "retryCodeEmptyResponse": {
+    "ja": "空のレスポンス",
+    "en": "Empty response"
+   },
+   "retryCodeRateLimit": {
+    "ja": "レート制限",
+    "en": "Rate limited"
+   },
+   "retryCodeServer": {
+    "ja": "サーバーエラー",
+    "en": "Server error"
+   },
+   "retryCodeTimeout": {
+    "ja": "タイムアウト",
+    "en": "Timeout"
+   },
+   "retryCodeTransport": {
+    "ja": "ネットワークエラー",
+    "en": "Network error"
+   },
+   "retryCodeStreamClosed": {
+    "ja": "ストリームの途中終了",
+    "en": "Stream closed early"
+   },
+   "retryCodeMalformedResponse": {
+    "ja": "不正なレスポンス",
+    "en": "Malformed response"
+   },
+   "retryCodeQuota": {
+    "ja": "クォータ超過",
+    "en": "Quota exceeded"
+   },
+   "retryCodeCustom": {
+    "ja": "カスタムエラーコード",
+    "en": "Custom error code"
+   },
+   "retryCodeAdd": {
+    "ja": "追加",
+    "en": "Add"
+   },
+   "retryInitialDelay": {
+    "ja": "初期遅延 (ms)",
+    "en": "Initial delay (ms)"
+   },
+   "retryMaxDelay": {
+    "ja": "最大遅延 (ms)",
+    "en": "Max delay (ms)"
+   },
+   "retryJitter": {
+    "ja": "ジッター比率",
+    "en": "Jitter ratio"
+   },
+   "retryBackoff": {
+    "ja": "バックオフ",
+    "en": "Backoff"
+   },
+   "retryValueNumber": {
+    "ja": "数値を入力してください。",
+    "en": "Enter a number."
+   },
+   "retryValueInteger": {
+    "ja": "整数を入力してください。",
+    "en": "Enter a whole number."
+   },
+   "retryValuePositive": {
+    "ja": "0 より大きい値にしてください。",
+    "en": "Must be greater than 0."
+   },
+   "retryValueMin": {
+    "ja": "{min} 以上にしてください。",
+    "en": "Must be at least {min}."
+   },
+   "retryValueMax": {
+    "ja": "{max} 以下にしてください。",
+    "en": "Must be at most {max}."
+   },
+   "retryCodesInvalid": {
+    "ja": "エラーコードは空でないテキストにしてください。",
+    "en": "Error codes must be non-empty text."
+   },
+   "retryCodesDuplicate": {
+    "ja": "各エラーコードは1回のみ指定できます。",
+    "en": "Each error code may appear once."
+   },
+   "retryDelayOrder": {
+    "ja": "初期遅延は最大遅延以下にしてください。",
+    "en": "Initial delay cannot exceed max delay."
    },
    "models": {
     "ja": "モデル",
@@ -8293,6 +8741,10 @@
    "modelReasoningValueRequired": {
     "ja": "オフ以外の各レベルにはAPI値が必要で、空の値は使用できません。",
     "en": "Every level besides Off needs an API value, and no value can be empty."
+   },
+   "modelReasoningLevelsOnly": {
+    "ja": "この API プロトコルで使用できるレベルは minimal、low、medium、high のみで、各レベルの API 値はレベル名と同じである必要があります。その他のレベルを変更または削除してください。",
+    "en": "This API protocol accepts only the minimal, low, medium, and high levels, each with its level name as the API value. Change or remove the other levels."
    },
    "modelReasoningAdd": {
     "ja": "レベルを追加",
@@ -8462,6 +8914,10 @@
     "ja": "Anthropic Messages",
     "en": "Anthropic Messages"
    },
+   "protocolGemini": {
+    "ja": "Gemini API",
+    "en": "Gemini API"
+   },
    "customNeedsBaseUrl": {
     "ja": "カスタムプロバイダーにはベースURLが必要です。",
     "en": "A custom provider needs a base URL."
@@ -8481,6 +8937,10 @@
    "customAnthropicBaseUrlPlaceholder": {
     "ja": "https://gateway.example",
     "en": "https://gateway.example"
+   },
+   "customGeminiBaseUrlPlaceholder": {
+    "ja": "https://gateway.example/v1beta",
+    "en": "https://gateway.example/v1beta"
    },
    "settingsPathUnresolvable": {
     "ja": "解決できない設定パス",
@@ -8927,20 +9387,92 @@
   },
   "settings.webSearch": {
    "title": {
-    "ja": "Web 検索",
-    "en": "Web search"
+    "ja": "Web 検索と取得",
+    "en": "Web search and fetch"
    },
    "description": {
-    "ja": "DeepSeek 検索プロバイダーを設定します。",
-    "en": "Set up the DeepSeek search provider."
+    "ja": "Web 検索と Web 取得に使用するプロバイダーを選択します。",
+    "en": "Choose the providers web search and web fetch use."
    },
-   "useSearchApi": {
-    "ja": "新しい Web Search API を使用する",
-    "en": "Use the new Web Search API"
+   "searchSection": {
+    "ja": "Web 検索プロバイダー",
+    "en": "Web search provider"
    },
-   "useSearchApiHint": {
-    "ja": "デフォルトではオフです。検索は DeepSeek Messages 経由で実行されます。新しい Web Search API の機能と料金については、",
-    "en": "Off by default: search runs through DeepSeek Messages. For the new Web Search API's features and pricing, see the "
+   "fetchSection": {
+    "ja": "Web 取得プロバイダー",
+    "en": "Web fetch provider"
+   },
+   "providerDeepSeek": {
+    "ja": "DeepSeek Search API",
+    "en": "DeepSeek Search API"
+   },
+   "providerLegacy": {
+    "ja": "DeepSeek サーバー側検索",
+    "en": "DeepSeek server-side search"
+   },
+   "legacyKeyHint": {
+    "ja": "アカウントモデルのリクエストではログイン中のアカウントを使い、それ以外ではこの API キー（{ref}、既定ではモデル設定と共有）を使います。",
+    "en": "Uses the signed-in account on account-model requests; otherwise uses this API key ({ref}), shared with Models by default."
+   },
+   "maxUses": {
+    "ja": "リクエストごとの最大検索回数",
+    "en": "Maximum searches per request"
+   },
+   "maxUsesHint": {
+    "ja": "Messages リクエストごとのサーバー側検索回数の上限です。正の整数で、既定値は 5 です。",
+    "en": "Maximum server-side searches per Messages request: a positive integer, default 5."
+   },
+   "invalidMaxUses": {
+    "ja": "正の整数を入力するか、既定値を使う場合は空欄にしてください。",
+    "en": "Enter a positive integer, or leave blank to use the default."
+   },
+   "providerLocal": {
+    "ja": "直接取得",
+    "en": "Direct fetch"
+   },
+   "providerDeepSeekFetch": {
+    "ja": "DeepSeek Fetch API",
+    "en": "DeepSeek Fetch API"
+   },
+   "providerMissing": {
+    "ja": "{id}（未読み込み）",
+    "en": "{id} (not loaded)"
+   },
+   "providerAuto": {
+    "ja": "自動",
+    "en": "Automatic"
+   },
+   "searchAutoHint": {
+    "ja": "会話のモデルに従います。DeepSeek モデルでは検索ごとの料金がかからない DeepSeek サーバー側検索を、他のモデルでは DeepSeek Search API を使います。",
+    "en": "Follows the conversation's model: DeepSeek models use DeepSeek server-side search, which has no per-search charge; other models use DeepSeek Search API."
+   },
+   "providersFailed": {
+    "ja": "プロバイダー一覧を読み込めなかったため、このメニューは不完全な可能性があります。",
+    "en": "Couldn't load the provider list, so this menu may be incomplete."
+   },
+   "retry": {
+    "ja": "再試行",
+    "en": "Retry"
+   },
+   "pluginProviderHint": {
+    "ja": "このプロバイダーは、そのプラグイン自身の設定で構成してください。",
+    "en": "Configure this provider in its own plugin settings."
+   },
+   "credential": {
+    "ja": "API キー",
+    "en": "API key"
+   },
+   "baseUrl": {
+    "ja": "ベース URL",
+    "en": "Base URL"
+   },
+   "baseUrlHint": {
+    "ja": "API プレフィックスを含めてください。空欄の場合は公式アドレスを使用します。プロバイダーは {path} を追加します。",
+    "en": "Include the API prefix. Leave blank to use the official address. The provider appends {path}."
+   },
+   "apiKeyUnsetApi": {
+    "ja": "キーが設定されていません。",
+    "en": "No key is configured."
    },
    "searchGuide": {
     "ja": "検索と取得のガイド",
@@ -8950,53 +9482,17 @@
     "ja": "https://api-docs.deepseek.com/guides/search",
     "en": "https://api-docs.deepseek.com/guides/search"
    },
-   "apiKey": {
-    "ja": "API キー",
-    "en": "API key"
-   },
-   "apiKeyHint": {
-    "ja": "設定ファイルの外に保存されます。現在のキーを維持するには空欄のままにしてください。",
-    "en": "Stored outside the settings file. Leave blank to keep the current key."
-   },
    "apiKeySet": {
     "ja": "キーが設定されています。",
     "en": "A key is configured."
-   },
-   "apiKeyUnset": {
-    "ja": "キーが設定されていません。DeepSeek Account のモデルを使用する会話のみ、デフォルトのエンドポイント経由で検索できます。",
-    "en": "No key is configured; only conversations using a DeepSeek Account model can search, through the default endpoint."
-   },
-   "baseUrl": {
-    "ja": "Messages API ベース URL",
-    "en": "Messages API base URL"
-   },
-   "baseUrlHint": {
-    "ja": "https://api.deepseek.com/anthropic/v1 など、API プレフィックスを含めてください。プロバイダーは /messages を追加します。デフォルトに戻すには空欄にしてください。",
-    "en": "Include the API prefix, such as https://api.deepseek.com/anthropic/v1. The provider appends /messages. Leave blank to restore the default."
-   },
-   "searchApiBaseUrl": {
-    "ja": "Search / Fetch API ベース URL",
-    "en": "Search / Fetch API base URL"
-   },
-   "searchApiBaseUrlHint": {
-    "ja": "https://api.deepseek.com/v1/tools など、API プレフィックスを含めてください。プロバイダーは /search または /fetch を追加します。デフォルトに戻すには空欄にしてください。",
-    "en": "Include the API prefix, such as https://api.deepseek.com/v1/tools. The provider appends /search or /fetch. Leave blank to restore the default."
-   },
-   "maxUses": {
-    "ja": "リクエストあたりの最大検索回数",
-    "en": "Max searches per request"
-   },
-   "maxUsesHint": {
-    "ja": "1 回の Messages リクエスト内で補助モデルが実行できる検索回数です。Messages API にのみ適用されます。",
-    "en": "How many searches the auxiliary model may run within one Messages request. Applies only to the Messages API."
    },
    "count": {
     "ja": "検索あたりの結果数",
     "en": "Results per search"
    },
    "countHint": {
-    "ja": "クエリごとに返される結果数: 1〜50 の整数、デフォルトは 10 です。これは結果数であり、検索呼び出し数ではありません。web_search は自身の結果上限を超えるソースを保持しません。",
-    "en": "Results returned per query: an integer from 1 to 50, default 10. This controls result count, not search calls. web_search keeps no more sources than its own result limit."
+    "ja": "検索ごとに返す結果数です。1〜50、既定値は 10 です。",
+    "en": "Results returned per search: 1 to 50, default 10."
    },
    "overridden": {
     "ja": "上書き済み",
@@ -9033,6 +9529,38 @@
    "invalidCount": {
     "ja": "1〜50 の整数を入力するか、デフォルトを使用するには空欄にしてください。",
     "en": "Enter an integer from 1 to 50, or leave blank to use the default."
+   },
+   "billing": {
+    "ja": "課金方法",
+    "en": "Billing"
+   },
+   "billingAuto": {
+    "ja": "自動",
+    "en": "Automatic"
+   },
+   "billingAutoHint": {
+    "ja": "会話の DeepSeek アカウントまたは API キーに従います。他のモデルでは API キーを優先し、ない場合はログイン中のアカウントを使います。",
+    "en": "Follows the conversation's DeepSeek account or API key; with other models, uses the API key first, then the signed-in account."
+   },
+   "billingAccount": {
+    "ja": "ログイン中の DeepSeek アカウント",
+    "en": "Signed-in DeepSeek account"
+   },
+   "billingAccountHint": {
+    "ja": "DeepSeek へのログインが必要です。",
+    "en": "Requires signing in to DeepSeek."
+   },
+   "billingApiKey": {
+    "ja": "DeepSeek API キー",
+    "en": "DeepSeek API key"
+   },
+   "billingApiKeyHint": {
+    "ja": "モデルページの API キーを使います。先に設定してください。",
+    "en": "Uses the API key from the Models page; set one first."
+   },
+   "billingAdvancedOverride": {
+    "ja": "{fields} により上書き済み",
+    "en": "Overridden by {fields}"
    }
   },
   "shortcuts": {
@@ -9262,6 +9790,14 @@
    }
   },
   "sidebar": {
+   "panels.unpinTooltip": {
+    "ja": "左サイドバーから固定解除",
+    "en": "Unpin from left sidebar"
+   },
+   "panels.unpin": {
+    "ja": "{name}をサイドバーから固定解除",
+    "en": "Unpin {name} from sidebar"
+   },
    "session.new": {
     "ja": "新規セッション",
     "en": "New Session"
@@ -9798,6 +10334,10 @@
     "ja": "空のディレクトリ",
     "en": "Empty directory"
    },
+   "emptyHidden": {
+    "ja": "隠し項目は表示されていません",
+    "en": "Hidden entries are not shown"
+   },
    "truncated": {
     "ja": "エントリが多すぎるため、一部のみ表示しています。",
     "en": "Too many entries, showing only some of them."
@@ -9857,6 +10397,130 @@
    "error.unavailable": {
     "ja": "読み取りに失敗しました: {message}",
     "en": "Read failed: {message}"
+   },
+   "search.placeholder": {
+    "ja": "ファイルを検索",
+    "en": "Search files"
+   },
+   "search.settings": {
+    "ja": "検索設定",
+    "en": "Search settings"
+   },
+   "search.clear": {
+    "ja": "検索をクリア",
+    "en": "Clear search"
+   },
+   "search.showHidden": {
+    "ja": "隠し項目を表示",
+    "en": "Show hidden entries"
+   },
+   "search.results": {
+    "ja": "結果: {count} 件",
+    "en": "Results: {count}"
+   },
+   "search.empty": {
+    "ja": "一致する項目はありません",
+    "en": "No matches"
+   },
+   "search.emptyHint.hidden": {
+    "ja": "隠し項目は表示されません。",
+    "en": "Hidden entries are not shown."
+   },
+   "search.emptyHint.excluded": {
+    "ja": "除外したファイルとディレクトリは表示されません。",
+    "en": "Excluded files and directories are not shown."
+   },
+   "search.emptyHint.both": {
+    "ja": "隠し項目と、除外したファイルとディレクトリは表示されません。",
+    "en": "Hidden entries and excluded files and directories are not shown."
+   },
+   "search.emptyHint.ignored": {
+    "ja": ".gitignore などの無視ファイルで無視されたファイルとディレクトリは表示されません。",
+    "en": "Files and directories ignored by ignore files such as .gitignore are not shown."
+   },
+   "search.emptyHint.hiddenIgnored": {
+    "ja": "隠し項目と、.gitignore などの無視ファイルで無視されたファイルとディレクトリは表示されません。",
+    "en": "Hidden entries, and files and directories ignored by ignore files such as .gitignore, are not shown."
+   },
+   "search.emptyHint.excludedIgnored": {
+    "ja": "除外したファイルとディレクトリ、および .gitignore などの無視ファイルで無視された項目は表示されません。",
+    "en": "Excluded files and directories, and those ignored by ignore files such as .gitignore, are not shown."
+   },
+   "search.emptyHint.all": {
+    "ja": "隠し項目、除外したファイルとディレクトリ、および .gitignore などの無視ファイルで無視された項目は表示されません。",
+    "en": "Hidden entries, excluded files and directories, and those ignored by ignore files such as .gitignore, are not shown."
+   },
+   "search.emptyHint.label": {
+    "ja": "一致する項目がない理由",
+    "en": "Why there are no matches"
+   },
+   "search.truncated": {
+    "ja": "最初の {count} 件のみ表示しています。検索範囲を絞り込んでください。",
+    "en": "Showing only the first {count} results. Narrow the search to see the rest."
+   },
+   "search.incomplete": {
+    "ja": "ファイル数が検索上限を超えたか、一部のディレクトリを読み取れなかったため、結果が不完全な可能性があります。",
+    "en": "The search passed its file limit, or some directories could not be read, so results may be incomplete."
+   },
+   "search.failed": {
+    "ja": "検索に失敗しました: {message}",
+    "en": "Search failed: {message}"
+   },
+   "search.retry": {
+    "ja": "再試行",
+    "en": "Retry"
+   },
+   "settings.title": {
+    "ja": "除外するファイルとディレクトリ",
+    "en": "Excluded files and directories"
+   },
+   "settings.description": {
+    "ja": "検索結果にのみ適用され、ファイルツリーには影響しません。",
+    "en": "Only affects search results, not the file tree."
+   },
+   "settings.respectGitignore": {
+    "ja": "無視ファイル（.gitignore など）に従う",
+    "en": "Respect ignore files (.gitignore, etc.)"
+   },
+   "settings.add": {
+    "ja": "ファイルまたはディレクトリを追加",
+    "en": "Add file or directory"
+   },
+   "settings.close": {
+    "ja": "閉じる",
+    "en": "Close"
+   },
+   "settings.restore": {
+    "ja": "既定のリストに戻す",
+    "en": "Restore default list"
+   },
+   "settings.remove": {
+    "ja": "{path} を削除",
+    "en": "Remove {path}"
+   },
+   "settings.toggle": {
+    "ja": "{path} を除外",
+    "en": "Exclude {path}"
+   },
+   "settings.invalid.empty": {
+    "ja": "名前または相対パスを入力してください。",
+    "en": "Enter a name or relative path."
+   },
+   "settings.invalid.nul": {
+    "ja": "パスに NUL 文字は使用できません。",
+    "en": "The path cannot contain a NUL character."
+   },
+   "settings.invalid.absolute": {
+    "ja": "ワークスペースからの相対パスを使用してください。",
+    "en": "Use a path relative to the workspace."
+   },
+   "settings.invalid.parent": {
+    "ja": "パスに . や .. のセグメントは使用できません。",
+    "en": "The path cannot contain . or .. segments."
+   },
+   "settings.invalid.glob": {
+    "ja": "パスにワイルドカード * ? [ ] { } ! は使用できません。",
+    "en": "The path cannot contain wildcards * ? [ ] { } !."
    }
   },
   "sidebarRight": {
@@ -10125,6 +10789,26 @@
    "terminalLimit": {
     "ja": "ターミナルの上限に達しました。未使用のターミナルを閉じて再試行してください。終了したターミナルも上限に含まれます。",
     "en": "The terminal limit has been reached. Close unused terminals and try again. Exited terminals also count toward the limit."
+   },
+   "badge.agent": {
+    "ja": "エージェント",
+    "en": "Agent"
+   },
+   "badge.agentHint": {
+    "ja": "エージェントが開きました。ここで入力すると操作を引き継ぎ、以後エージェントは読み取りのみ可能になります。",
+    "en": "Opened by the agent. Typing here takes over; the agent can then only read it."
+   },
+   "badge.sandbox": {
+    "ja": "サンドボックス",
+    "en": "Sandbox"
+   },
+   "badge.readOnlyHint": {
+    "ja": "コマンドはエージェントの読み取り専用サンドボックスで実行されます（ここで入力したコマンドも含みます）。",
+    "en": "Commands run in the agent's read-only sandbox, including commands you type here."
+   },
+   "badge.workspaceWriteHint": {
+    "ja": "コマンドはエージェントのワークスペースサンドボックスで実行されます（ここで入力したコマンドも含みます）。",
+    "en": "Commands run in the agent's workspace sandbox, including commands you type here."
    }
   },
   "skill": {
@@ -10162,6 +10846,30 @@
    }
   },
   "subagent": {
+   "section.title": {
+    "ja": "サブエージェント",
+    "en": "Subagents"
+   },
+   "section.empty": {
+    "ja": "サブエージェントはありません",
+    "en": "No subagents"
+   },
+   "progress.completed": {
+    "ja": "{count}件完了",
+    "en": "{count} completed"
+   },
+   "progress.active": {
+    "ja": "{count}件進行中",
+    "en": "{count} in progress"
+   },
+   "progress.inactive": {
+    "ja": "{count}件停止中",
+    "en": "{count} not running"
+   },
+   "progress.external": {
+    "ja": "{count}件外部タスク",
+    "en": "{count} external"
+   },
    "duration.seconds": {
     "ja": "{seconds}秒",
     "en": "{seconds}s"
@@ -10222,13 +10930,13 @@
     "ja": "サブエージェントを読み込み中…",
     "en": "Loading subagents…"
    },
+   "load.idle": {
+    "ja": "サブエージェントは未読み込みです",
+    "en": "Subagents not loaded"
+   },
    "load.error": {
     "ja": "サブエージェントを読み込めません",
     "en": "Unable to load subagents"
-   },
-   "catalog.migrationRequired": {
-    "ja": "移行が必要です",
-    "en": "Migration required"
    },
    "retry": {
     "ja": "再試行",
@@ -10325,10 +11033,6 @@
    "readonly.oneShot.body": {
     "ja": "単発タスクは追加のメッセージを受け付けません。ここで実行記録の全体を確認できます。",
     "en": "One-shot tasks do not accept follow-ups; review the full execution record here."
-   },
-   "readonly.body": {
-    "ja": "親セッションがオフラインです。再度開いてメッセージの送信を続けてください。",
-    "en": "The parent session is offline; reopen it to continue sending messages."
    }
   },
   "settings.theme": {
@@ -11909,106 +12613,396 @@
     "en": "{t} ago"
    }
   },
-  "agent-team": {
-   "trigger": {
-    "ja": "エージェントチーム",
-    "en": "Agent team"
+  "cuaPermissions": {
+   "windowsSetupTitle": {
+    "ja": "Windows デスクトップへのアクセスを確認",
+    "en": "Check Windows desktop access"
    },
-   "loading": {
-    "ja": "チームを読み込み中…",
-    "en": "Loading team…"
+   "windowsSetupBody": {
+    "ja": "Windows デスクトップのロックを解除して再確認してください。DSH は各アプリへのアクセス前に確認します。",
+    "en": "Unlock the Windows desktop, then check again. DSH asks before accessing each application."
+   },
+   "windowsSessionUnknown": {
+    "ja": "操作可能な Windows デスクトップを確認できませんでした。サインイン済みのデスクトップセッションで DSH を実行し、再確認してください。",
+    "en": "No interactive Windows desktop was verified. Run DSH in a signed-in desktop session, then check again."
+   },
+   "windowsCaptureUnavailable": {
+    "ja": "この Windows セッションはウィンドウキャプチャに対応していません。Windows のバージョンとグラフィックスドライバーを確認して再試行してください。",
+    "en": "This Windows session does not support window capture. Check the Windows version and graphics driver, then check again."
+   },
+   "applicationInteraction": {
+    "ja": "アプリの操作",
+    "en": "Application interaction"
+   },
+   "windowsInstructions": {
+    "ja": "Windows デスクトップのロックを解除しておいてください。一部の入力では対象アプリを最前面にする必要があります。高い権限で実行中のアプリはアクセスを拒否する場合があります。",
+    "en": "Keep the Windows desktop unlocked. Some input needs the target application in front. Applications running with higher privileges can refuse access."
+   },
+   "windowsDesktop": {
+    "ja": "操作可能なデスクトップ",
+    "en": "Interactive desktop"
+   },
+   "windowsDesktopUse": {
+    "ja": "画面の確認と入力にはロック解除済みのデスクトップが必要です。",
+    "en": "An unlocked desktop is required for observation and input."
+   },
+   "windowsCapture": {
+    "ja": "ウィンドウキャプチャ",
+    "en": "Window capture"
+   },
+   "available": {
+    "ja": "利用可能",
+    "en": "Available"
    },
    "unavailable": {
-    "ja": "チームは利用できません",
-    "en": "Team is unavailable"
+    "ja": "利用不可",
+    "en": "Unavailable"
    },
-   "failure": {
-    "ja": "保存されたチームレコードが無効です: {message}",
-    "en": "Invalid persisted team record: {message}"
+   "locked": {
+    "ja": "ロック中または切断済み",
+    "en": "Locked or disconnected"
    },
-   "empty": {
-    "ja": "共有タスクはまだありません。会話から作成してください。",
-    "en": "No shared tasks yet. Create them through the conversation."
+   "elevated": {
+    "ja": "ネイティブコンポーネントは管理者権限で実行中です。",
+    "en": "The native component is running with administrator privileges."
    },
-   "roster": {
-    "ja": "メンバー",
-    "en": "Members"
+   "standardPrivileges": {
+    "ja": "ネイティブコンポーネントは標準ユーザー権限で実行中です。",
+    "en": "The native component is running with standard user privileges."
    },
-   "tasks": {
-    "ja": "共有タスク",
-    "en": "Shared tasks"
+   "approvalRisks": {
+    "ja": "リスク",
+    "en": "Risks"
    },
-   "model": {
-    "ja": "モデル",
-    "en": "Model"
+   "approvalRiskTitle": {
+    "ja": "コンピュータ操作のリスク",
+    "en": "Computer use risks"
    },
-   "open": {
-    "ja": "メンバーの会話を開く",
-    "en": "Open member conversation"
+   "approvalRiskNotice": {
+    "ja": "エージェントがアクセスできるのは、あなたが許可したアプリだけです。許可したアプリの内容を読み取ったり、バックグラウンドで操作したりできます。\n\nオンラインゲームやメッセージアプリなどでは、自動操作が制限されている場合があります。規約に違反すると、そのアプリのアカウントが一時停止または永久停止になる可能性があります。\n\n自己責任でご利用ください。自動操作は、DeepSeek Harness の停止ボタンでいつでも止められます。",
+    "en": "The agent can access only apps you approve, and can read and control them in the background.\n\nOnline games, messaging apps, and other apps may restrict automation. Violating their rules could result in your account with that app being suspended or banned.\n\nProceed at your own risk. To stop automated control at any time, press Stop in DeepSeek Harness."
    },
-   "current": {
-    "ja": "現在のチャット",
-    "en": "Current chat"
+   "title": {
+    "ja": "コンピュータ操作を承認",
+    "en": "Authorize computer use"
    },
-   "owner": {
-    "ja": "オーナー",
-    "en": "Owner"
+   "applicationsTitle": {
+    "ja": "Computer Useがアクセスできるアプリを管理",
+    "en": "Manage applications computer use can access"
    },
-   "unowned": {
-    "ja": "オーナーなし",
-    "en": "Unowned"
+   "setupTitle": {
+    "ja": "使用前にComputer Useを設定",
+    "en": "Set up computer use before use"
    },
-   "blockedBy": {
-    "ja": "ブロック元",
-    "en": "Blocked by"
+   "setupBody": {
+    "ja": "Computer Useは有効です。使用する前にPTCモードに切り替え、アクセシビリティと画面収録の権限を許可してください。セットアップを完了するにはプラグインの詳細を開いてください。",
+    "en": "computer use is enabled. Before using it, switch to PTC mode and grant Accessibility and Screen Recording permissions. Open the plugin details to complete setup."
    },
-   "writeScopes": {
-    "ja": "書き込みスコープ",
-    "en": "Write scopes"
+   "setupQueryFailed": {
+    "ja": "Computer Useは有効ですが、システム権限を確認できませんでした。プラグインの詳細を開いてエラーを確認し、再試行してください。",
+    "en": "computer use is enabled, but system permissions could not be checked. Open the plugin details to see the error and retry."
    },
-   "ready": {
-    "ja": "準備完了",
-    "en": "Ready"
+   "defaultTitle": {
+    "ja": "新規セッションのデフォルトモード",
+    "en": "Default mode for new sessions"
    },
-   "blocked": {
-    "ja": "依存関係によりブロック中",
-    "en": "Blocked by dependencies"
+   "defaultBody": {
+    "ja": "Computer UseはPTCモードでのみ利用できます。",
+    "en": "Computer use is available only in PTC mode."
    },
-   "task.expand": {
-    "ja": "もっと見る",
-    "en": "Show more"
+   "defaultConfirm": {
+    "ja": "PTCに設定",
+    "en": "Set to PTC"
    },
-   "task.collapse": {
-    "ja": "折りたたむ",
-    "en": "Show less"
+   "defaultSet": {
+    "ja": "PTCがデフォルトです",
+    "en": "PTC is the default"
    },
-   "memberStatus.running": {
-    "ja": "実行中",
-    "en": "Running"
+   "defaultUnavailable": {
+    "ja": "デフォルトモードを読み取れませんでした。設定で確認してください。",
+    "en": "Could not read the default mode. Check it in Settings."
    },
-   "memberStatus.inactive": {
-    "ja": "非アクティブ",
-    "en": "Inactive"
+   "defaultReadOnly": {
+    "ja": "デフォルトモードの設定は読み取り専用です。",
+    "en": "Default-mode settings are read-only."
    },
-   "memberStatus.provisioning": {
-    "ja": "プロビジョニング中",
-    "en": "Provisioning"
+   "defaultNotSaved": {
+    "ja": "デフォルトモードは保存されませんでした。もう一度お試しください。",
+    "en": "The default mode was not saved. Try again."
    },
-   "memberStatus.failed": {
-    "ja": "失敗",
-    "en": "Failed"
+   "defaultFailed": {
+    "ja": "デフォルトモードを変更できませんでした: {message}",
+    "en": "Could not change the default mode: {message}"
    },
-   "status.pending": {
-    "ja": "保留中",
-    "en": "Pending"
+   "persistentTitle": {
+    "ja": "PTC実行モード",
+    "en": "PTC execution mode"
    },
-   "status.in_progress": {
-    "ja": "進行中",
-    "en": "In progress"
+   "persistentBody": {
+    "ja": "ツール呼び出し間で変数とアプリケーションオブジェクトを保持します。切り替えるとPTCランタイムが再起動します。",
+    "en": "Keep variables and application objects across tool calls. Switching restarts the PTC runtime."
    },
-   "status.completed": {
+   "persistentConfirm": {
+    "ja": "永続モードを使用",
+    "en": "Use persistent mode"
+   },
+   "persistentSet": {
+    "ja": "永続モードが有効になりました",
+    "en": "Persistent mode enabled"
+   },
+   "persistentUnavailable": {
+    "ja": "PTC実行モードを読み取れませんでした。設定で確認してください。",
+    "en": "Could not read the PTC execution mode. Check it in Settings."
+   },
+   "persistentReadOnly": {
+    "ja": "PTC実行設定は読み取り専用です。",
+    "en": "PTC execution settings are read-only."
+   },
+   "persistentNotSaved": {
+    "ja": "PTC実行モードは保存されませんでした。もう一度お試しください。",
+    "en": "The PTC execution mode was not saved. Try again."
+   },
+   "persistentFailed": {
+    "ja": "PTC実行モードを変更できませんでした: {message}",
+    "en": "Could not change the PTC execution mode: {message}"
+   },
+   "openSetup": {
+    "ja": "設定を開く",
+    "en": "Open settings"
+   },
+   "later": {
+    "ja": "後で",
+    "en": "Later"
+   },
+   "close": {
+    "ja": "閉じる",
+    "en": "Close"
+   },
+   "accessibility": {
+    "ja": "アクセシビリティ",
+    "en": "Accessibility"
+   },
+   "screenRecording": {
+    "ja": "画面収録",
+    "en": "Screen Recording"
+   },
+   "accessibilityUse": {
+    "ja": "インターフェースのコントロールを読み取り、クリックし、入力します。",
+    "en": "Read interface controls, click, and type."
+   },
+   "screenRecordingUse": {
+    "ja": "選択したアプリケーションのウィンドウをキャプチャします。",
+    "en": "Capture the selected application window."
+   },
+   "accessibilityPermission": {
+    "ja": "システム設定で、{application}にインターフェースのコントロールの読み取り、クリック、入力を許可してください。",
+    "en": "In System Settings, allow {application} to read interface controls, click, and type."
+   },
+   "screenRecordingPermission": {
+    "ja": "システム設定で、{application}にアプリケーションウィンドウのキャプチャを許可してください。",
+    "en": "In System Settings, allow {application} to capture application windows."
+   },
+   "permissionHint": {
+    "ja": "システム設定でアクセシビリティと画面収録の権限を管理してください。",
+    "en": "Manage Accessibility and Screen Recording permissions in System Settings."
+   },
+   "granted": {
+    "ja": "許可済み",
+    "en": "Allowed"
+   },
+   "unknown": {
+    "ja": "不明",
+    "en": "Unknown"
+   },
+   "request": {
+    "ja": "権限をリクエスト",
+    "en": "Request permission"
+   },
+   "settings": {
+    "ja": "システム設定を開く",
+    "en": "Open System Settings"
+   },
+   "retry": {
+    "ja": "再試行",
+    "en": "Retry"
+   },
+   "allowedApps": {
+    "ja": "常に許可するアプリケーション",
+    "en": "Always-allowed applications"
+   },
+   "blockedApps": {
+    "ja": "許可されていないアプリケーション",
+    "en": "Applications not allowed"
+   },
+   "retryApproval": {
+    "ja": "再度確認を許可",
+    "en": "Allow asking again"
+   },
+   "retryAllowed": {
+    "ja": "次回アプリケーションを選択するときに再度確認します。アクセスは許可されていません",
+    "en": "The next application selection will ask again; access has not been granted"
+   },
+   "noApps": {
+    "ja": "常に許可またはブロックされたアプリケーションはありません。",
+    "en": "No always-allowed or blocked applications."
+   },
+   "revoke": {
+    "ja": "取り消し",
+    "en": "Revoke"
+   },
+   "revoked": {
+    "ja": "アプリケーションのアクセスを取り消しました",
+    "en": "Application access revoked"
+   },
+   "requested": {
+    "ja": "システム設定の下部にあるガイドに従ってください。",
+    "en": "Follow the guide at the bottom of System Settings"
+   },
+   "opened": {
+    "ja": "システム設定を開きました",
+    "en": "System Settings opened"
+   },
+   "applicationsFailed": {
+    "ja": "アプリケーションのアクセスを読み込めませんでした: {message}",
+    "en": "Could not load application access: {message}"
+   },
+   "iconsFailed": {
+    "ja": "アプリケーションのアイコンを読み込めませんでした: {message}",
+    "en": "Could not load application icons: {message}"
+   },
+   "failed": {
+    "ja": "権限を更新できませんでした: {message}",
+    "en": "Could not update permissions: {message}"
+   },
+   "queryFailed": {
+    "ja": "権限を確認できませんでした: {message}",
+    "en": "Could not check permissions: {message}"
+   }
+  },
+  "deepseekChatImport": {
+   "action.label": {
+    "ja": "DeepSeek のチャットをインポート",
+    "en": "Import DeepSeek chats"
+   },
+   "dialog.title": {
+    "ja": "DeepSeek のチャット履歴をインポート",
+    "en": "Import DeepSeek chat history"
+   },
+   "dialog.description": {
+    "ja": "DeepSeek の Web サイトからエクスポートした ZIP ファイル（deepseek_data-*.zip）と、セッションを受け取るワークスペースを選択してください。",
+    "en": "Choose the ZIP file exported from the DeepSeek website (deepseek_data-*.zip) and the workspace that receives the sessions."
+   },
+   "dialog.file": {
+    "ja": "エクスポートファイル",
+    "en": "Export file"
+   },
+   "dialog.chooseFile": {
+    "ja": "ファイルを選択…",
+    "en": "Choose file…"
+   },
+   "dialog.changeFile": {
+    "ja": "変更",
+    "en": "Change"
+   },
+   "dialog.workspace": {
+    "ja": "ワークスペース",
+    "en": "Workspace"
+   },
+   "dialog.chooseWorkspace": {
+    "ja": "ワークスペースを選択",
+    "en": "Choose workspace"
+   },
+   "dialog.cancel": {
+    "ja": "キャンセル",
+    "en": "Cancel"
+   },
+   "dialog.close": {
+    "ja": "閉じる",
+    "en": "Close"
+   },
+   "dialog.import": {
+    "ja": "インポート",
+    "en": "Import"
+   },
+   "dialog.importing": {
+    "ja": "インポート中…",
+    "en": "Importing…"
+   },
+   "dialog.importingCount": {
+    "ja": "インポート中 {done}/{total}",
+    "en": "Importing {done}/{total}"
+   },
+   "dialog.uploading": {
+    "ja": "アップロード中 {percent}%",
+    "en": "Uploading {percent}%"
+   },
+   "dialog.done": {
     "ja": "完了",
-    "en": "Completed"
+    "en": "Done"
+   },
+   "result.imported.one": {
+    "ja": "{count} 件のセッションをワークスペース {name} にインポートしました。",
+    "en": "Imported {count} session into the {name} workspace."
+   },
+   "result.imported.other": {
+    "ja": "{count} 件のセッションをワークスペース {name} にインポートしました。",
+    "en": "Imported {count} sessions into the {name} workspace."
+   },
+   "result.omitted.one": {
+    "ja": "古い {count} 件の会話はインポート上限を超えたため、インポートされませんでした。",
+    "en": "{count} older conversation exceeded the import limit and was not imported."
+   },
+   "result.omitted.other": {
+    "ja": "古い {count} 件の会話はインポート上限を超えたため、インポートされませんでした。",
+    "en": "{count} older conversations exceeded the import limit and were not imported."
+   },
+   "result.skipped.one": {
+    "ja": "{count} 件の会話をインポートできませんでした。",
+    "en": "{count} conversation could not be imported."
+   },
+   "result.skipped.other": {
+    "ja": "{count} 件の会話をインポートできませんでした。",
+    "en": "{count} conversations could not be imported."
+   },
+   "error.missing-manifest": {
+    "ja": "DeepSeek のエクスポートではありません: manifest.json がありません。",
+    "en": "This is not a DeepSeek export: manifest.json is missing."
+   },
+   "error.missing-index": {
+    "ja": "DeepSeek のエクスポートではありません: chat_session_index.json がないか、読み取れません。",
+    "en": "This is not a DeepSeek export: chat_session_index.json is missing or unreadable."
+   },
+   "error.unsupported-version": {
+    "ja": "このエクスポート形式のバージョンには対応していません。",
+    "en": "This export format version is not supported."
+   },
+   "error.unreadable-archive": {
+    "ja": "このファイルは読み取り可能な ZIP アーカイブではありません。",
+    "en": "The file is not a readable ZIP archive."
+   },
+   "error.no-conversations": {
+    "ja": "エクスポートにインポートできる会話がありません。",
+    "en": "The export contains no conversations that can be imported."
+   },
+   "error.too-large": {
+    "ja": "ファイルが大きすぎます。上限は {limit} です。",
+    "en": "The file is too large: the limit is {limit}."
+   },
+   "error.workspace-not-found": {
+    "ja": "選択したワークスペースはもう存在しません。別のワークスペースを選択してください。",
+    "en": "The chosen workspace no longer exists. Choose another one."
+   },
+   "error.busy": {
+    "ja": "別のインポートが実行中です。しばらくしてからやり直してください。",
+    "en": "Another import is running. Try again later."
+   },
+   "error.upload-failed": {
+    "ja": "アップロードに失敗しました: {message}",
+    "en": "Upload failed: {message}"
+   },
+   "error.unknown": {
+    "ja": "インポートに失敗しました: {message}",
+    "en": "Import failed: {message}"
    }
   },
   "cotTranslation": {
@@ -12142,6 +13136,42 @@
    }
   },
   "forgePanel": {
+   "settings.retainOnArchive.title": {
+    "ja": "アーカイブ時にワークツリーを残す",
+    "en": "Keep worktrees when archiving"
+   },
+   "settings.retainOnArchive.description": {
+    "ja": "オンにすると、セッションをアーカイブしてもそのセッションが作成したワークツリーを残します。オフにすると、クリーンで参照されていないワークツリーは削除され、ブランチとコミットは残ります。",
+    "en": "When on, archiving a Session keeps the worktree it created; when off, a clean, unreferenced worktree is removed while its branch and commits remain."
+   },
+   "settings.unavailable": {
+    "ja": "ワークツリー設定を利用できません。",
+    "en": "Worktree settings are unavailable."
+   },
+   "settings.readOnly": {
+    "ja": "このデプロイでは設定は読み取り専用で保存されます。",
+    "en": "This deployment stores settings read-only."
+   },
+   "settings.saveFailed": {
+    "ja": "このデプロイでは値が受け入れられませんでした。修正のために値はそのまま残されています。",
+    "en": "The deployment did not accept these values; they were left for you to correct."
+   },
+   "settings.save": {
+    "ja": "保存",
+    "en": "Save"
+   },
+   "settings.saving": {
+    "ja": "保存中…",
+    "en": "Saving…"
+   },
+   "toast.archiveCleanupScheduled": {
+    "ja": "アーカイブしました。ワークツリーを削除します",
+    "en": "Archived; the worktree will be cleaned up"
+   },
+   "toast.archiveCleanupFailed": {
+    "ja": "アーカイブしましたが、ワークツリーの削除に失敗しました。ブランチは保持されています。ワークツリーを確認してください。",
+    "en": "Archived; worktree cleanup failed. The branch is retained. Check the worktree."
+   },
    "review.startReview": {
     "ja": "レビューを開始",
     "en": "Start review"
@@ -12273,6 +13303,10 @@
    "review.summaryRequired": {
     "ja": "変更を要求するには、レビューの概要を入力してください。",
     "en": "Enter a review summary to request changes."
+   },
+   "review.ownChangeRequest": {
+    "ja": "自分の PR です。GitHub ではコメントのみ可能で、承認や変更の要求はできません。",
+    "en": "This is your own PR. GitHub lets you comment on it, but not approve it or request changes."
    },
    "review.commentOnly": {
     "ja": "コメント",
@@ -12630,10 +13664,6 @@
     "ja": "レビュー未依頼",
     "en": "No review requested"
    },
-   "change.review.threads": {
-    "ja": "{review} · 未解決 {count} 件",
-    "en": "{review} · {count} unresolved"
-   },
    "change.merge.mergeable": {
     "ja": "競合なし",
     "en": "No conflicts"
@@ -12694,6 +13724,202 @@
     "ja": "新しいコミットがあります。確認してからマージメニューを開き直してください",
     "en": "New commits arrived. Review them before reopening the merge menu."
    },
+   "checks.allPassed": {
+    "ja": "{count} 件のチェックがすべて成功",
+    "en": "All {count} checks passed"
+   },
+   "checks.showQuiet": {
+    "ja": "残り {count} 件を表示（成功・スキップ）",
+    "en": "Show {count} more (passed, skipped)"
+   },
+   "reviewers.requestMore": {
+    "ja": "ほかの人にレビューを依頼…",
+    "en": "Request a review from someone else…"
+   },
+   "change.threads": {
+    "ja": "未解決のスレッド {count} 件",
+    "en": "{count} unresolved threads"
+   },
+   "issues.label": {
+    "ja": "関連 issue",
+    "en": "Linked issues"
+   },
+   "issues.separator": {
+    "ja": "、",
+    "en": ", "
+   },
+   "issues.more": {
+    "ja": " ほか",
+    "en": " and more"
+   },
+   "issues.aria": {
+    "ja": "issue {label} を開く：{title}",
+    "en": "Open issue {label}: {title}"
+   },
+   "checks.group.failed": {
+    "ja": "失敗",
+    "en": "Failed"
+   },
+   "checks.group.running": {
+    "ja": "実行中",
+    "en": "Running"
+   },
+   "checks.group.passed": {
+    "ja": "成功",
+    "en": "Passed"
+   },
+   "checks.group.cancelled": {
+    "ja": "キャンセル済み",
+    "en": "Cancelled"
+   },
+   "checks.group.other": {
+    "ja": "スキップとその他",
+    "en": "Skipped and other"
+   },
+   "checks.rerunFailed": {
+    "ja": "失敗分を再実行",
+    "en": "Rerun failed"
+   },
+   "toast.rerunRequested": {
+    "ja": "{name} のチェックの再実行を依頼しました",
+    "en": "Requested a rerun of the checks of {name}"
+   },
+   "toast.rerunFailed": {
+    "ja": "チェックを再実行できませんでした：{message}",
+    "en": "Could not rerun the checks: {message}"
+   },
+   "toast.rerunStale": {
+    "ja": "{name} に新しいコミットがあります。新しいコミットのチェックを確認してから再実行してください。",
+    "en": "{name} has new commits. Check the new commit's checks before rerunning."
+   },
+   "reviewers.rerequestAria": {
+    "ja": "{login} にレビューを再依頼",
+    "en": "Re-request a review from {login}"
+   },
+   "reviewers.pending": {
+    "ja": "レビュー待ち",
+    "en": "Awaiting review"
+   },
+   "reviewers.approved": {
+    "ja": "承認済み",
+    "en": "Approved"
+   },
+   "reviewers.changesRequested": {
+    "ja": "修正を依頼",
+    "en": "Changes requested"
+   },
+   "reviewers.commented": {
+    "ja": "コメント済み",
+    "en": "Commented"
+   },
+   "reviewers.dismissed": {
+    "ja": "取り消し済み",
+    "en": "Dismissed"
+   },
+   "reviewers.older": {
+    "ja": "最新コミットより前",
+    "en": "Before the latest commit"
+   },
+   "reviewers.codeOwner": {
+    "ja": "コードオーナー",
+    "en": "Code owner"
+   },
+   "reviewers.team": {
+    "ja": "チーム",
+    "en": "Team"
+   },
+   "reviewers.bot": {
+    "ja": "bot",
+    "en": "Bot"
+   },
+   "reviewers.truncated": {
+    "ja": "レビュアーが多いため、すべてはブラウザーで確認してください",
+    "en": "Some reviewers are not listed; open the change request for all of them"
+   },
+   "reviewers.none": {
+    "ja": "レビュアーはまだいません",
+    "en": "No reviewers yet"
+   },
+   "reviewers.search": {
+    "ja": "メンバーを検索",
+    "en": "Search people"
+   },
+   "reviewers.loading": {
+    "ja": "メンバーを読み込んでいます",
+    "en": "Loading people"
+   },
+   "reviewers.loadFailed": {
+    "ja": "メンバーを一覧できませんでした",
+    "en": "Could not list people"
+   },
+   "reviewers.empty": {
+    "ja": "一致するメンバーはいません",
+    "en": "No matching people"
+   },
+   "reviewers.suggested": {
+    "ja": "おすすめ",
+    "en": "Suggested"
+   },
+   "toast.reviewRequested": {
+    "ja": "{login} に {name} のレビューを依頼しました",
+    "en": "Requested a review of {name} from {login}"
+   },
+   "toast.reviewRequestFailed": {
+    "ja": "レビューを依頼できませんでした：{message}",
+    "en": "Could not request the review: {message}"
+   },
+   "branch.behind": {
+    "ja": "{base} より遅れています",
+    "en": "Behind {base}"
+   },
+   "branch.update": {
+    "ja": "ブランチを更新",
+    "en": "Update branch"
+   },
+   "branch.updateTitle": {
+    "ja": "{base} の新しいコミットで {head} を更新",
+    "en": "Update {head} with new commits from {base}"
+   },
+   "branch.method.merge": {
+    "ja": "マージコミットで更新",
+    "en": "Update with merge commit"
+   },
+   "branch.method.rebase": {
+    "ja": "リベースで更新",
+    "en": "Update with rebase"
+   },
+   "branch.note.merge": {
+    "ja": "ブランチにマージコミットを追加します",
+    "en": "Adds a merge commit to the branch"
+   },
+   "branch.note.rebase": {
+    "ja": "ブランチのコミットを {base} にリベースし、コミットを書き換えます",
+    "en": "Rebases the branch's commits onto {base}, rewriting them"
+   },
+   "branch.confirm": {
+    "ja": "更新を確定",
+    "en": "Confirm update"
+   },
+   "branch.changed": {
+    "ja": "コミットが更新されました。確認してからもう一度メニューを開いてください",
+    "en": "New commits arrived. Review them, then open this menu again."
+   },
+   "toast.branchUpdated": {
+    "ja": "{name} のブランチの更新を開始しました",
+    "en": "Started updating the branch of {name}"
+   },
+   "toast.branchUpdateFailed": {
+    "ja": "ブランチを更新できませんでした：{message}",
+    "en": "Could not update the branch: {message}"
+   },
+   "toast.actionUnknown": {
+    "ja": "{name} への操作が反映されたか確認できませんでした。もう一度試す前にブラウザーで確認してください。",
+    "en": "Could not confirm whether the action on {name} took effect. Check it in the browser before trying again."
+   },
+   "toast.branchUpdateStale": {
+    "ja": "{name} に新しいコミットがあります。確認してから更新してください。",
+    "en": "{name} has new commits. Review them before updating."
+   },
    "diff.tab": {
     "ja": "変更",
     "en": "Changes"
@@ -12718,10 +13944,6 @@
     "ja": "ステージ済み",
     "en": "Staged"
    },
-   "diff.scopeNote.branch": {
-    "ja": "{base} と比較、未コミットの変更を含む",
-    "en": "Compared with {base}, including uncommitted changes"
-   },
    "diff.scopeNote.uncommitted": {
     "ja": "HEAD と比較、未追跡ファイルを含む",
     "en": "Compared with HEAD, including untracked files"
@@ -12734,6 +13956,58 @@
     "ja": "インデックスと HEAD を比較",
     "en": "The index compared with HEAD"
    },
+   "diff.base.aria": {
+    "ja": "基準ブランチ：{base}",
+    "en": "Base branch: {base}"
+   },
+   "diff.base.uncommitted": {
+    "ja": "未コミットの変更を含む",
+    "en": "Including uncommitted changes"
+   },
+   "diff.base.search": {
+    "ja": "ブランチを検索",
+    "en": "Search branches"
+   },
+   "diff.base.loading": {
+    "ja": "ブランチを読み取り中…",
+    "en": "Reading branches…"
+   },
+   "diff.base.empty": {
+    "ja": "一致するブランチがありません",
+    "en": "No matching branches"
+   },
+   "diff.base.automatic": {
+    "ja": "デフォルト",
+    "en": "Default"
+   },
+   "diff.base.worktree": {
+    "ja": "ワークツリーの起点",
+    "en": "Worktree start"
+   },
+   "diff.base.remote": {
+    "ja": "リモートブランチ",
+    "en": "Remote branches"
+   },
+   "diff.base.local": {
+    "ja": "ローカルブランチ",
+    "en": "Local branches"
+   },
+   "diff.base.note": {
+    "ja": "HEAD と選択したブランチのマージベースと比較、未コミットの変更を含む",
+    "en": "Compared with the merge base of HEAD and the selected branch, including uncommitted changes"
+   },
+   "diff.baseMissing": {
+    "ja": "基準ブランチ {base} が見つかりません。削除された可能性があります",
+    "en": "The base branch {base} was not found; it may have been deleted"
+   },
+   "diff.baseUnrelated": {
+    "ja": "{base} は HEAD と共通の履歴がありません",
+    "en": "{base} shares no history with HEAD"
+   },
+   "diff.useAutomaticBase": {
+    "ja": "デフォルトの基準ブランチを使う",
+    "en": "Use the default base branch"
+   },
    "diff.allFiles": {
     "ja": "全 {count} ファイル",
     "en": "All {count} files"
@@ -12741,6 +14015,154 @@
    "diff.filterFiles": {
     "ja": "ファイルを絞り込み…",
     "en": "Filter files…"
+   },
+   "lens.aria": {
+    "ja": "レビューレイヤー",
+    "en": "Review layer"
+   },
+   "lens.all": {
+    "ja": "すべて",
+    "en": "All"
+   },
+   "lens.interface": {
+    "ja": "インターフェース",
+    "en": "Interface"
+   },
+   "lens.implementation": {
+    "ja": "実装",
+    "en": "Implementation"
+   },
+   "lens.test": {
+    "ja": "テスト",
+    "en": "Tests"
+   },
+   "lens.testHidden": {
+    "ja": "テストファイルは非表示です",
+    "en": "Test files are hidden"
+   },
+   "lens.menuAria": {
+    "ja": "レビューレイヤー：{lens}",
+    "en": "Review layer: {lens}"
+   },
+   "lens.empty": {
+    "ja": "表示するファイルはありません",
+    "en": "No files to show"
+   },
+   "tests.hide": {
+    "ja": "テストファイルを非表示",
+    "en": "Hide test files"
+   },
+   "tests.hideHint": {
+    "ja": "テスト、スナップショット、ロケールファイル、ロックファイル、生成ファイルを表示しません",
+    "en": "Hides tests, snapshots, locale files, lockfiles, and generated files"
+   },
+   "viewed.label": {
+    "ja": "確認済み",
+    "en": "Viewed"
+   },
+   "viewed.aria": {
+    "ja": "{name} を確認済みにする",
+    "en": "Mark {name} as viewed"
+   },
+   "viewed.hint": {
+    "ja": "V キーで現在のファイルを切り替え",
+    "en": "Press V to toggle the current file"
+   },
+   "viewed.changed": {
+    "ja": "確認後に変更あり",
+    "en": "Changed since viewed"
+   },
+   "viewed.progress": {
+    "ja": "確認済み {viewed} / {total}",
+    "en": "{viewed} / {total} viewed"
+   },
+   "viewed.progressAria": {
+    "ja": "確認済みのファイル",
+    "en": "Viewed files"
+   },
+   "viewed.count": {
+    "ja": "{viewed}/{total}",
+    "en": "{viewed}/{total}"
+   },
+   "viewed.saveFailed": {
+    "ja": "確認済みの状態を保存できませんでした",
+    "en": "Could not save the viewed state"
+   },
+   "viewed.hintHost": {
+    "ja": "GitHub に保存 · V キーで現在のファイルを切り替え",
+    "en": "Saved on GitHub · Press V to toggle the current file"
+   },
+   "viewed.saving": {
+    "ja": "GitHub に保存しています…",
+    "en": "Saving to GitHub…"
+   },
+   "viewed.unavailable": {
+    "ja": "GitHub の確認済み状態を読み込めませんでした",
+    "en": "Could not read viewed files from GitHub"
+   },
+   "viewed.readFailed": {
+    "ja": "GitHub の確認済み状態を読み込めないため、ファイルに印を付けられません：{message}",
+    "en": "Could not read viewed files from GitHub, so files cannot be marked: {message}"
+   },
+   "viewed.syncFailed": {
+    "ja": "確認済みの印を GitHub に保存できませんでした：{message}",
+    "en": "Could not save the viewed mark to GitHub: {message}"
+   },
+   "viewed.syncStale": {
+    "ja": "PR に新しいコミットがあるため、確認済みの印は保存されていません。更新してからもう一度付けてください。",
+    "en": "The PR has new commits, so the viewed mark was not saved. Refresh and mark the file again."
+   },
+   "viewed.syncUnknown": {
+    "ja": "確認済みの印が保存されたか確認できませんでした：{message}。更新すると実際の状態を確認できます。",
+    "en": "Could not confirm that the viewed mark was saved: {message}. Refresh to see where it stands."
+   },
+   "commits.all": {
+    "ja": "すべてのコミット",
+    "en": "All commits"
+   },
+   "commits.range": {
+    "ja": "{from}…{to}",
+    "en": "{from}…{to}"
+   },
+   "commits.count": {
+    "ja": "{count} 件のコミット",
+    "en": "{count} commits"
+   },
+   "commits.shiftHint": {
+    "ja": "Shift を押しながら連続するコミットを選択",
+    "en": "Hold Shift to select consecutive commits"
+   },
+   "commits.loading": {
+    "ja": "コミットを読み込み中…",
+    "en": "Loading commits…"
+   },
+   "commits.failed": {
+    "ja": "コミットを読み込めませんでした",
+    "en": "Could not load commits"
+   },
+   "commits.truncatedOldest": {
+    "ja": "最初の {count} 件のコミットのみ表示しています",
+    "en": "Only the earliest {count} commits are listed"
+   },
+   "commits.truncatedNewest": {
+    "ja": "最新の {count} 件のコミットのみ表示しています",
+    "en": "Only the latest {count} commits are listed"
+   },
+   "commits.aria": {
+    "ja": "表示中のコミット：{commits}",
+    "en": "Commits shown: {commits}"
+   },
+   "commits.missing": {
+    "ja": "選択したコミットは含まれなくなりました",
+    "en": "The selected commits are no longer included"
+   },
+   "commits.notLinear": {
+    "ja": "これらのコミットは 1 本の履歴上にありません",
+    "en": "These commits are not on one line of history"
+   },
+   "commits.showAll": {
+    "ja": "すべてのコミットを表示",
+    "en": "Show all commits"
    },
    "diff.noMatchingFiles": {
     "ja": "一致するファイルがありません",
@@ -12781,6 +14203,10 @@
    "diff.wrapAria": {
     "ja": "行を折り返す",
     "en": "Wrap lines"
+   },
+   "diff.moreOptions": {
+    "ja": "その他の表示オプション",
+    "en": "More view options"
    },
    "diff.unchanged": {
     "ja": "未変更 {count} 行",
@@ -12843,8 +14269,8 @@
     "en": "View in browser"
    },
    "diff.noForkPoint": {
-    "ja": "このブランチの分岐点が見つかりません。別の範囲を選んでください",
-    "en": "No fork point was found for this branch; choose another scope"
+    "ja": "このブランチの分岐点が見つかりません。基準ブランチか別の範囲を選んでください",
+    "en": "No fork point was found for this branch; choose a base branch or another scope"
    },
    "diff.empty": {
     "ja": "変更なし",
@@ -13153,6 +14579,262 @@
    "toast.promptFailed": {
     "ja": "メッセージを送信できませんでした",
     "en": "The message could not be sent"
+   },
+   "thread.list": {
+    "ja": "スレッド",
+    "en": "Threads"
+   },
+   "thread.listAria": {
+    "ja": "レビュースレッド（全 {count} 件）",
+    "en": "Review threads, {count} in total"
+   },
+   "thread.close": {
+    "ja": "スレッド一覧を閉じる",
+    "en": "Close the thread list"
+   },
+   "thread.filterAria": {
+    "ja": "スレッドを絞り込む",
+    "en": "Filter threads"
+   },
+   "thread.filter.unresolved": {
+    "ja": "未解決",
+    "en": "Unresolved"
+   },
+   "thread.filter.resolved": {
+    "ja": "解決済み",
+    "en": "Resolved"
+   },
+   "thread.filter.all": {
+    "ja": "すべて",
+    "en": "All"
+   },
+   "thread.none": {
+    "ja": "この条件に一致するスレッドはありません",
+    "en": "No threads match this filter"
+   },
+   "thread.empty": {
+    "ja": "レビュースレッドはまだありません",
+    "en": "No review threads yet"
+   },
+   "thread.back": {
+    "ja": "変更に戻る",
+    "en": "Back to changes"
+   },
+   "thread.truncated": {
+    "ja": "スレッドが多いため、最初の {count} 件のみ表示しています",
+    "en": "Too many threads; showing the first {count}"
+   },
+   "thread.openAll": {
+    "ja": "GitHub で表示",
+    "en": "View on GitHub"
+   },
+   "thread.replies": {
+    "ja": "返信 {count} 件",
+    "en": "{count} replies"
+   },
+   "thread.fileLevel": {
+    "ja": "ファイルへのスレッド",
+    "en": "File thread"
+   },
+   "thread.onCommit": {
+    "ja": "{commit} 上",
+    "en": "on {commit}"
+   },
+   "thread.originally": {
+    "ja": "元の位置 {range}",
+    "en": "Originally {range}"
+   },
+   "thread.outdatedTag": {
+    "ja": "古い",
+    "en": "Outdated"
+   },
+   "thread.elsewhereTag": {
+    "ja": "選択したコミットにない",
+    "en": "Not in the chosen commits"
+   },
+   "thread.author": {
+    "ja": "作成者",
+    "en": "Author"
+   },
+   "thread.bot": {
+    "ja": "bot",
+    "en": "bot"
+   },
+   "thread.deletedAuthor": {
+    "ja": "削除されたアカウント",
+    "en": "Deleted account"
+   },
+   "thread.resolvedRow": {
+    "ja": "解決済みのスレッド · {author}",
+    "en": "Resolved thread · {author}"
+   },
+   "thread.expand": {
+    "ja": "展開",
+    "en": "Expand"
+   },
+   "thread.collapse": {
+    "ja": "折りたたむ",
+    "en": "Collapse"
+   },
+   "thread.outdatedSection": {
+    "ja": "古いスレッド {count} 件：後のコミットで該当コードが変更されました",
+    "en": "{count} outdated threads: later commits changed their code"
+   },
+   "thread.viewOriginal": {
+    "ja": "当時のファイルを表示",
+    "en": "View file at that commit"
+   },
+   "thread.hideOriginal": {
+    "ja": "当時のファイルを閉じる",
+    "en": "Hide file at that commit"
+   },
+   "thread.originalLoading": {
+    "ja": "当時のファイルを読み込み中…",
+    "en": "Reading the file at that commit…"
+   },
+   "thread.originalFailed": {
+    "ja": "当時のファイルを読み込めません：{message}",
+    "en": "Could not read the file at that commit: {message}"
+   },
+   "thread.openOnHost": {
+    "ja": "GitHub で表示",
+    "en": "View on GitHub"
+   },
+   "thread.unresolvedCount": {
+    "ja": "未解決 {count} 件",
+    "en": "{count} unresolved"
+   },
+   "thread.unresolvedAria": {
+    "ja": "{name} に未解決のスレッドが {count} 件あります。次のスレッドへ移動",
+    "en": "{name} has {count} unresolved threads; go to the next one"
+   },
+   "thread.next": {
+    "ja": "次の未解決のスレッドへ移動",
+    "en": "Go to the next unresolved thread"
+   },
+   "thread.treeCount": {
+    "ja": "未解決のスレッド {count} 件",
+    "en": "{count} unresolved threads"
+   },
+   "thread.loadFailed": {
+    "ja": "GitHub のスレッドを読み込めません：{message}",
+    "en": "Could not read GitHub threads: {message}"
+   },
+   "thread.inputFailed": {
+    "ja": "入力欄にこのスレッドを追加できません。しばらくしてから再試行してください",
+    "en": "The input could not take this thread; try again later"
+   },
+   "thread.copy": {
+    "ja": "コピー",
+    "en": "Copy"
+   },
+   "thread.copied": {
+    "ja": "コピーしました",
+    "en": "Copied"
+   },
+   "thread.codeBlock": {
+    "ja": "コードブロック",
+    "en": "Code block"
+   },
+   "thread.wrap": {
+    "ja": "行を折り返す",
+    "en": "Wrap lines"
+   },
+   "thread.unwrap": {
+    "ja": "行を折り返さない",
+    "en": "Do not wrap lines"
+   },
+   "thread.footnotes": {
+    "ja": "脚注",
+    "en": "Footnotes"
+   },
+   "review.browserDraft": {
+    "ja": "ブラウザーの下書き",
+    "en": "Browser draft"
+   },
+   "review.browserDrafts": {
+    "ja": "{count} 件のコメントの下書きはこのブラウザーにのみ保存され、GitHub の保留中のレビューに含まれていません。先にレビューに追加するか削除してください。",
+    "en": "{count} comment drafts are saved only in this browser, not in your pending GitHub review. Add them to the review or delete them first."
+   },
+   "review.discard": {
+    "ja": "レビューを破棄",
+    "en": "Discard review"
+   },
+   "review.discardConfirm": {
+    "ja": "保留中のレビューとその {count} 件のコメントを破棄しますか？この操作は元に戻せません。",
+    "en": "Discard your pending review and its {count} comments? This cannot be undone."
+   },
+   "review.discarding": {
+    "ja": "破棄中…",
+    "en": "Discarding…"
+   },
+   "review.discarded": {
+    "ja": "レビューを破棄しました",
+    "en": "Review discarded"
+   },
+   "thread.reply": {
+    "ja": "返信",
+    "en": "Reply"
+   },
+   "thread.replyPlaceholder": {
+    "ja": "返信…",
+    "en": "Reply…"
+   },
+   "thread.replyActions": {
+    "ja": "返信のオプション",
+    "en": "Reply options"
+   },
+   "thread.resolve": {
+    "ja": "スレッドを解決",
+    "en": "Resolve thread"
+   },
+   "thread.unresolve": {
+    "ja": "解決を取り消す",
+    "en": "Unresolve thread"
+   },
+   "thread.commentActions": {
+    "ja": "{author} のコメントの操作",
+    "en": "Actions for the comment by {author}"
+   },
+   "thread.editAria": {
+    "ja": "コメントを編集",
+    "en": "Edit comment"
+   },
+   "thread.save": {
+    "ja": "保存",
+    "en": "Save"
+   },
+   "thread.saving": {
+    "ja": "保存中…",
+    "en": "Saving…"
+   },
+   "thread.deleting": {
+    "ja": "削除中…",
+    "en": "Deleting…"
+   },
+   "thread.deleteConfirm": {
+    "ja": "このコメントを削除しますか？",
+    "en": "Delete this comment?"
+   },
+   "thread.deleteLast": {
+    "ja": "このコメントを削除しますか？スレッド唯一のコメントのため、スレッドも削除されます。",
+    "en": "Delete this comment? It is the only comment, so the thread is deleted too."
+   },
+   "thread.writeUnknown": {
+    "ja": "GitHub に反映されたか確認できません。スレッドを再読み込みしています。確認してから再試行してください。",
+    "en": "Could not confirm whether GitHub applied this. The threads are being read again; check them before retrying."
+   },
+   "thread.writeFailed": {
+    "ja": "GitHub はこの操作を実行しませんでした：{message}",
+    "en": "GitHub did not apply this: {message}"
+   },
+   "thread.writeStale": {
+    "ja": "PR に新しいコミットがあります。新しいヘッドでスレッドを再読み込みします。確認してから再試行してください。",
+    "en": "The PR has new commits. The threads are read again at the new head; check them, then retry."
+   },
+   "thread.writeUnsupported": {
+    "ja": "このホストでは、ここからスレッドを変更できません。",
+    "en": "This code host does not support changing threads here."
    }
   },
   "stats": {
@@ -14364,6 +16046,10 @@
     "ja": "ワークスペース内の変更：ビューアーは書き込み可能なサンドボックスで作業します。共有範囲内のファイルを変更でき、書き込みは上限の範囲内に収まります。共有範囲外の読み取りと書き込みは拒否され、グローバル設定、認証情報、その他のセッションは引き続き非公開です。",
     "en": "Workspace write: the viewer works in a bounded writable sandbox — it modifies files inside the share’s scope under the writable ceiling; reads and writes beyond that scope are refused, and your global settings, credentials, and other Sessions stay closed."
    },
+   "dialog.ptcSandboxWarning": {
+    "ja": "注意：LiveShare の PTC サンドボックスはまだ不完全です。閲覧者は run_code を通じて共有ワークスペース外のファイルを読み書きできる可能性があります。信頼できる相手にのみ共有してください。",
+    "en": "Note: LiveShare’s PTC sandbox is not yet complete - a viewer may read or write files outside the shared workspace through run_code. Share only with people you trust."
+   },
    "dialog.allowsFork": {
     "ja": "視聴者によるセッションの分岐を許可",
     "en": "Allow viewers to fork the session"
@@ -14416,53 +16102,33 @@
     "ja": "プラグインのエンドポイント",
     "en": "Plugin endpoints"
    },
-   "dialog.capabilities.description": {
-    "ja": "この共有には 1 つの段階を選びます。段階は保存時に、プラグインが現在宣言しているエンドポイントへ展開されます。後から追加されたエンドポイントは自動的には公開されません。",
-    "en": "Choose one tier for this share; the tier expands at save time into the endpoints the plugins declare now, so endpoints they add later stay closed."
+   "dialog.capabilities.global": {
+    "ja": "プラグインの権限",
+    "en": "Plugin permissions"
    },
-   "dialog.capabilities.none": {
-    "ja": "ビューアーに公開しない",
-    "en": "Not open to viewers"
+   "dialog.capabilities.global.none": {
+    "ja": "すべて拒否",
+    "en": "Deny all"
    },
-   "dialog.capabilities.count": {
-    "ja": "ビューアーに公開中のエンドポイント：{count} 件",
-    "en": "Endpoints open to viewers: {count}"
+   "dialog.capabilities.global.all": {
+    "ja": "すべて許可",
+    "en": "Allow all"
+   },
+   "dialog.capabilities.global.custom": {
+    "ja": "カスタム",
+    "en": "Custom"
    },
    "dialog.capabilities.tier.none": {
     "ja": "利用不可",
     "en": "Unavailable"
    },
-   "dialog.capabilities.tier.read": {
-    "ja": "読み取り可能",
-    "en": "Read-only"
+   "dialog.capabilities.tier.all": {
+    "ja": "すべてのメソッド",
+    "en": "All methods"
    },
-   "dialog.capabilities.tier.write": {
-    "ja": "書き込み可能",
-    "en": "Writable"
-   },
-   "dialog.capabilities.summary.read": {
-    "ja": "読み取り専用 · {count} 件のエンドポイント",
-    "en": "Read-only · {count} endpoints"
-   },
-   "dialog.capabilities.summary.write": {
-    "ja": "書き込み可能 · 読み取り専用 {readable} 件 + 書き込み可能 {writable} 件",
-    "en": "Writable · {readable} read-only + {writable} writable"
-   },
-   "dialog.capabilities.stale": {
-    "ja": "現在の記録は 1 つの段階の選択になっていません。もう一度保存すると、選択した段階で上書きされます。",
-    "en": "The saved selection is not one whole tier; saving again replaces it with the tier you pick."
-   },
-   "dialog.capabilities.noReadable": {
-    "ja": "読み取り専用のエンドポイントを提供するプラグインがないため、「読み取り可能」は選べません。",
-    "en": "No plugin offers a read-only endpoint, so Read-only cannot be chosen."
-   },
-   "dialog.capabilities.noWritable": {
-    "ja": "書き込み可能なエンドポイントを提供するプラグインがないため、「書き込み可能」は選べません。",
-    "en": "No plugin offers a writable endpoint, so Writable cannot be chosen."
-   },
-   "dialog.capabilities.writeHint": {
-    "ja": "書き込み可能なエンドポイントは、共有したセッションが書き込みを許可しているときだけ有効になり、書き込み可能な共有では破壊的です。",
-    "en": "A writable endpoint takes effect only when the shared Session allows writing, and is destructive inside a writable share."
+   "dialog.capabilities.partial": {
+    "ja": "一部",
+    "en": "Partial"
    },
    "dialog.capabilities.empty": {
     "ja": "共有できるエンドポイントを宣言しているプラグインはありません。",
@@ -14899,6 +16565,14 @@
    "viewer.title": {
     "ja": "Liveshare の読み取り専用セッション",
     "en": "Liveshare read-only session"
+   },
+   "viewer.pluginUnsupported": {
+    "ja": "プラグイン {plugin} はこの共有に対応していません。一部の機能は利用できません。",
+    "en": "Plugin {plugin} is not available in this share; some features are unavailable."
+   },
+   "viewer.dismiss": {
+    "ja": "閉じる",
+    "en": "Dismiss"
    },
    "viewer.sharedBy": {
     "ja": "{owner} が共有 · {title}",
@@ -15442,10 +17116,6 @@
    }
   },
   "session-log-download": {
-   "header.more": {
-    "ja": "その他の操作",
-    "en": "More actions"
-   },
    "menu.copyMarkdown": {
     "ja": "セッションを Markdown としてコピー",
     "en": "Copy Session as Markdown"
@@ -15470,13 +17140,17 @@
     "ja": "クリップボードに書き込めませんでした。クリップボードの権限を確認して再試行してください。",
     "en": "Could not write to the clipboard. Check clipboard permission and try again."
    },
+   "dialog.session": {
+    "ja": "セッション: {sessionId}",
+    "en": "Session: {sessionId}"
+   },
    "dialog.preparingTitle": {
     "ja": "セッションをエクスポート中",
     "en": "Exporting Session"
    },
    "dialog.preparingDescription": {
-    "ja": "このセッション、そのサブセッション、添付ファイルを含むZIPを準備しています。",
-    "en": "Preparing a ZIP containing this Session, its sub-Sessions, and attachments."
+    "ja": "指定のセッション、そのサブセッション、添付ファイルを含むZIPを準備しています。",
+    "en": "Preparing a ZIP containing the selected Session, its sub-Sessions, and attachments."
    },
    "dialog.successTitle": {
     "ja": "セッションのダウンロードを開始しました",
@@ -15609,6 +17283,18 @@
     "dsh-agent-preset-registry/locale/ja.json#description"
    ]
   },
+  "チーム連携": {
+   "en": "Team collaboration",
+   "sources": [
+    "dsh-agent-team/locale/ja.json#title"
+   ]
+  },
+  "サブエージェントツリーの共有タスクボードを管理します。": {
+   "en": "Manage the shared task board for a subagent tree.",
+   "sources": [
+    "dsh-agent-team/locale/ja.json#description"
+   ]
+  },
   "ツール呼び出し方式": {
    "en": "agent-tool-presentation",
    "sources": [
@@ -15619,18 +17305,6 @@
    "en": "",
    "sources": [
     "dsh-agent-tool-presentation/locale/ja.json#description"
-   ]
-  },
-  "アカウント操作 API": {
-   "en": "api-account-controller",
-   "sources": [
-    "dsh-api-account-controller/locale/ja.json#title"
-   ]
-  },
-  "認証済みクライアントにアカウント操作機能を提供します。": {
-   "en": "",
-   "sources": [
-    "dsh-api-account-controller/locale/ja.json#description"
    ]
   },
   "リモート呼び出しゲートウェイ": {
@@ -15885,6 +17559,12 @@
     "dsh-client-shortcuts/locale/ja.json#description"
    ]
   },
+  "アカウント通知": {
+   "en": "Account notifications",
+   "sources": [
+    "dsh-client-ui-account-notifications/locale/ja.json#title"
+   ]
+  },
   "アクションカード表示": {
    "en": "Action card display",
    "sources": [
@@ -15907,6 +17587,18 @@
    "en": "",
    "sources": [
     "dsh-client-ui-agent-preset/locale/ja.json#description"
+   ]
+  },
+  "タスクボード": {
+   "en": "Task board",
+   "sources": [
+    "dsh-client-ui-agent-team/locale/ja.json#title"
+   ]
+  },
+  "サブエージェントツリーの共有タスクを表示します。": {
+   "en": "View shared tasks for the subagent tree.",
+   "sources": [
+    "dsh-client-ui-agent-team/locale/ja.json#description"
    ]
   },
   "操作承認 UI": {
@@ -16005,8 +17697,8 @@
     "dsh-client-ui-creation-recommendations/locale/ja.json#title"
    ]
   },
-  "回答の末尾に提案カードを表示し、配置の選択、作成の進行状況、保持と取り消しを扱います。": {
-   "en": "Show the proposal card after an answer with location choice, creation progress, retention and undo.",
+  "回答の末尾に提案カードを表示し、配置の選択、作成の進行状況、取り消しと復元を扱います。": {
+   "en": "Show the proposal card after an answer with location choice, creation progress, undo and restore.",
    "sources": [
     "dsh-client-ui-creation-recommendations/locale/ja.json#description"
    ]
@@ -16401,13 +18093,13 @@
     "dsh-client-ui-settings-subagent/locale/ja.json#description"
    ]
   },
-  "Web 検索設定": {
+  "Web 検索と取得の設定": {
    "en": "ui-settings-web-search",
    "sources": [
     "dsh-client-ui-settings-web-search/locale/ja.json#title"
    ]
   },
-  "DeepSeek Web 検索のキー、サービスアドレス、リクエスト予算を設定します。": {
+  "Web 検索と Web 取得のプロバイダーを選択し、DeepSeek プロバイダーの課金方法、キー、サービスアドレス、上限を設定します。": {
    "en": "",
    "sources": [
     "dsh-client-ui-settings-web-search/locale/ja.json#description"
@@ -16677,6 +18369,18 @@
     "dsh-compaction-tool-result-pruner/locale/ja.json#description"
    ]
   },
+  "コンピュータ操作の提供元レジストリ": {
+   "en": "Computer provider registry",
+   "sources": [
+    "dsh-computer-use/locale/ja.json#title"
+   ]
+  },
+  "名前ごとに排他的なコンピュータ操作の提供元を登録します。": {
+   "en": "Register Computer Use providers by name, with one provider per name.",
+   "sources": [
+    "dsh-computer-use/locale/ja.json#description"
+   ]
+  },
   "プラグイン設定編集": {
    "en": "config-editor",
    "sources": [
@@ -16737,16 +18441,52 @@
     "dsh-credentials-local/locale/ja.json#description"
    ]
   },
-  "DeepSeek アカウントログイン": {
-   "en": "deepseek-account-platform",
+  "Computer Useサービス": {
+   "en": "Computer Use service",
    "sources": [
-    "dsh-deepseek-account-platform/locale/ja.json#title"
+    "dsh-cua/locale/ja.json#title"
+   ]
+  },
+  "Computer Useのアプリオブジェクト、認可、ログに記録されるツール実行を管理します。": {
+   "en": "Manage application access, permissions, and logged tool execution for Computer Use.",
+   "sources": [
+    "dsh-cua/locale/ja.json#description"
+   ]
+  },
+  "Computer Use": {
+   "en": "Computer use",
+   "sources": [
+    "dsh-cua-bundle/locale/ja.json#title"
+   ]
+  },
+  "現在は macOS のみ対応し、Windows 対応は開発中です。既存および新規の PTC セッションに Computer Use を読み込みます。PTC モードに切り替え、アクセシビリティと画面収録の権限を許可して使用してください。": {
+   "en": "Currently supports macOS; Windows support is in development. Loads computer use for existing and new PTC sessions. Switch to PTC mode and grant Accessibility and Screen Recording permissions to use it.",
+   "sources": [
+    "dsh-cua-bundle/locale/ja.json#description"
+   ]
+  },
+  "DeepSeek アカウント": {
+   "en": "DeepSeek account",
+   "sources": [
+    "dsh-deepseek-account/locale/ja.json#title"
    ]
   },
   "ブラウザで DeepSeek アカウントへのログイン認可を行います。": {
    "en": "",
    "sources": [
-    "dsh-deepseek-account-platform/locale/ja.json#description"
+    "dsh-deepseek-account/locale/ja.json#description"
+   ]
+  },
+  "DeepSeek チャットのインポート": {
+   "en": "DeepSeek chat import",
+   "sources": [
+    "dsh-deepseek-chat-import/locale/ja.json#title"
+   ]
+  },
+  "「新規セッション」の横にあるボタンから DeepSeek ウェブサイトのチャットエクスポート ZIP をアップロードすると、各会話が選択したワークスペースのセッションになります。": {
+   "en": "Upload a chat export ZIP from the DeepSeek website with the button next to New session; each conversation becomes a session in the workspace you choose.",
+   "sources": [
+    "dsh-deepseek-chat-import/locale/ja.json#description"
    ]
   },
   "DeepSeek API 拡張": {
@@ -16771,30 +18511,6 @@
    "en": "Provide shared model guidance for file links and deliverables across application environments.",
    "sources": [
     "dsh-deliverable-file-references/locale/ja.json#description"
-   ]
-  },
-  "チーム連携": {
-   "en": "Team collaboration",
-   "sources": [
-    "dsh-experimental-agent-team/locale/ja.json#title"
-   ]
-  },
-  "チームメンバー、メンバー間メッセージ、共有タスクを管理します。": {
-   "en": "Manage team members, member messages, and shared tasks.",
-   "sources": [
-    "dsh-experimental-agent-team/locale/ja.json#description"
-   ]
-  },
-  "エージェントチーム": {
-   "en": "Agent teams",
-   "sources": [
-    "dsh-experimental-agent-team-profile/locale/ja.json#title"
-   ]
-  },
-  "対話しているエージェントが、仕事を名前付きのチームメイトに分担させ、共有タスクボードで進捗を追跡し、チームメイトの結果をまとめて報告します。": {
-   "en": "Lets the agent you talk to split a job among named teammates, track it on a shared task board, and report back with their results.",
-   "sources": [
-    "dsh-experimental-agent-team-profile/locale/ja.json#description"
    ]
   },
   "音声文字起こし API": {
@@ -16831,18 +18547,6 @@
    "en": "Let agents add a “powered by dsh” badge to documents, pull requests, and other outputs.",
    "sources": [
     "dsh-experimental-badge-skill-bundle/locale/ja.json#description"
-   ]
-  },
-  "チームパネル": {
-   "en": "Team panel",
-   "sources": [
-    "dsh-experimental-client-ui-agent-team/locale/ja.json#title"
-   ]
-  },
-  "チームメンバーと共有タスクを確認し、メンバーのセッションに移動します。": {
-   "en": "View team members and shared tasks, and navigate to member conversations.",
-   "sources": [
-    "dsh-experimental-client-ui-agent-team/locale/ja.json#description"
    ]
   },
   "思考内容の機械翻訳": {
@@ -17074,22 +18778,10 @@
     "dsh-experimental-terminal-bundle/locale/ja.json#title"
    ]
   },
-  "エージェントにターミナルを提供します。プロセスはツール呼び出し間もバックグラウンドで実行され続けるため、エージェントは開発サーバーや REPL を起動し、後から出力を読んだり入力したりできます。": {
-   "en": "Gives the agent terminals whose processes keep running in the background between tool calls, so it can start a dev server or REPL and come back later to read output or type input.",
+  "エージェントに、サイドバーのタブとして開くターミナルを提供します。様子を見守ることができ、入力すれば操作を引き継げます。プロセスはツール呼び出し間も実行され続けるため、開発サーバーや REPL を起動して後から出力を読めます。あなたが自分で開いたターミナルも読み取れます。": {
+   "en": "Gives the agent terminals that open as sidebar tabs you can watch and take over by typing in them. Processes keep running between tool calls, so it can start a dev server or REPL and come back later to read output; it can also read terminals you open yourself.",
    "sources": [
     "dsh-experimental-terminal-bundle/locale/ja.json#description"
-   ]
-  },
-  "チームツール": {
-   "en": "Team tools",
-   "sources": [
-    "dsh-experimental-tool-agent-team/locale/ja.json#title"
-   ]
-  },
-  "メンバーの連携、メッセージ交換、共有タスク管理のツールをエージェントに提供します。": {
-   "en": "Give agents tools to coordinate members, exchange messages, and manage shared tasks.",
-   "sources": [
-    "dsh-experimental-tool-agent-team/locale/ja.json#description"
    ]
   },
   "Git ワークツリー": {
@@ -17428,6 +19120,18 @@
     "dsh-mcp-client/locale/ja.json#description"
    ]
   },
+  "MCP サーバー管理": {
+   "en": "MCP server manager",
+   "sources": [
+    "dsh-mcp-manager/locale/ja.json#title"
+   ]
+  },
+  "設定で構成した MCP サーバーとプラグインが登録した MCP サーバーを管理し、その接続状態を報告します。": {
+   "en": "Manage the MCP servers configured in Settings or registered by plugins, and report their connection status.",
+   "sources": [
+    "dsh-mcp-manager/locale/ja.json#description"
+   ]
+  },
   "MCP リソースアクセス": {
    "en": "mcp-resources",
    "sources": [
@@ -17464,16 +19168,16 @@
     "dsh-message-quotes/locale/ja.json#description"
    ]
   },
-  "Office から PDF への変換": {
-   "en": "office-to-pdf",
+  "Office キット": {
+   "en": "Office kit",
    "sources": [
-    "dsh-office-to-pdf/locale/ja.json#title"
+    "dsh-office-kit/locale/ja.json#title"
    ]
   },
-  "Word、Excel、PowerPoint などの文書をプレビュー用の PDF に変換します。": {
-   "en": "",
+  "プレビューと Office ツールのために Word、Excel、PowerPoint 文書を描画・変換し、ブックを再計算します。": {
+   "en": "Renders, converts, and recalculates Word, Excel, and PowerPoint documents for previews and the Office tools.",
    "sources": [
-    "dsh-office-to-pdf/locale/ja.json#description"
+    "dsh-office-kit/locale/ja.json#description"
    ]
   },
   "OpenTelemetry 送信サービス": {
@@ -18094,6 +19798,18 @@
     "dsh-terminal-bash/locale/ja.json#description"
    ]
   },
+  "サイドバーターミナルバックエンド": {
+   "en": "Sidebar terminal backend",
+   "sources": [
+    "dsh-terminal-panel/locale/ja.json#title"
+   ]
+  },
+  "エージェントの永続ターミナルを、ユーザーが見守り操作を引き継げるサイドバーのタブとして実行し、ユーザー自身のターミナルも読み取れるようにします。": {
+   "en": "Run the agent's persistent terminals as sidebar tabs the user can watch and take over, and let the agent read the user's own terminals.",
+   "sources": [
+    "dsh-terminal-panel/locale/ja.json#description"
+   ]
+  },
   "時間情報": {
    "en": "Time awareness",
    "sources": [
@@ -18128,6 +19844,18 @@
    "en": "",
    "sources": [
     "dsh-token-meter/locale/ja.json#description"
+   ]
+  },
+  "チームツール": {
+   "en": "Team tools",
+   "sources": [
+    "dsh-tool-agent-team/locale/ja.json#title"
+   ]
+  },
+  "共有タスクボードを管理するツールをエージェントに提供します。": {
+   "en": "Give agents tools to manage their shared task board.",
+   "sources": [
+    "dsh-tool-agent-team/locale/ja.json#description"
    ]
   },
   "ユーザーへの質問ツール": {
@@ -18266,6 +19994,18 @@
    "en": "",
    "sources": [
     "dsh-tool-jobs/locale/ja.json#description"
+   ]
+  },
+  "Office ツール": {
+   "en": "Office tools",
+   "sources": [
+    "dsh-tool-office/locale/ja.json#title"
+   ]
+  },
+  "エージェントが文書のページを画像として確認し、文書を他の形式に変換し、スプレッドシートを再計算できるようにします。": {
+   "en": "Lets the agent view document pages as images, convert documents to other formats, and recalculate spreadsheets.",
+   "sources": [
+    "dsh-tool-office/locale/ja.json#description"
    ]
   },
   "成果物提示ツール": {
