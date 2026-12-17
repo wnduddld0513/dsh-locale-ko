@@ -1,9 +1,9 @@
 /**
  * dsh-locale-ko — Host half.
  *
- * Owns the `locale-ko` settings namespace: the switch of the translation pack. The Client half reads
- * it through `configForms` and registers or withdraws the Korean dictionaries; nothing model-facing
- * is registered.
+ * Owns the `locale-ko` settings namespace: the switches of the core and third-party plugin
+ * translation packs. The Client half reads them through `configForms` and registers or withdraws
+ * the Korean dictionaries; nothing model-facing is registered.
  */
 
 import { createRequire } from 'node:module'
@@ -27,6 +27,12 @@ export const name = 'locale-ko'
 /** Volatile fields are switched on this bundle's Plugins page and apply without a remount. */
 export const Config = z.object({
   dsh: z.boolean().default(true).description('Show the DeepSeek Harness interface and built-in plugin titles in Korean.').volatile(),
+  agyLink: z.boolean().default(false).description('Show dsh-agy-link in Korean.').volatile(),
+  archiveManager: z.boolean().default(false).description('Show @michengai/dsh-archive-manager in Korean.').volatile(),
+  skillsManager: z.boolean().default(false).description('Show @michengai/dsh-skills-manager in Korean.').volatile(),
+  pluginSubscriptions: z.boolean().default(false).description('Show dsh-plugin-subscriptions in Korean.').volatile(),
+  commandcodeProvider: z.boolean().default(false).description('Show @mars-sea/dsh-commandcode-provider in Korean.').volatile(),
+  qwenStudio: z.boolean().default(false).description('Show dsh-qwen-studio in Korean.').volatile(),
 })
 
 export function apply(ctx) {

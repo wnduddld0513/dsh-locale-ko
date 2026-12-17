@@ -49,7 +49,7 @@ function declarationOf(src, name, pos) {
 
 /** Evaluate a literal expression, following identifiers, member chains, spreads and shorthands. */
 export function resolve(src, expr, pos, depth = 0) {
-  if (depth > 6) throw new Error(`reference chain too deep: ${expr.slice(0, 60)}`)
+  if (depth > 16) throw new Error(`reference chain too deep: ${expr.slice(0, 60)}`)
   try {
     return new Function(`return (${expr})`)()
   } catch (error) {
@@ -109,11 +109,11 @@ export function dictionariesOf(src, args, pos) {
   return Array.isArray(list) ? Object.fromEntries(list) : list
 }
 
-/** Every `locale.register(ns, ...)` call: `{ ns, dicts }` per call, plus readable failures. */
-export function registrations(src, label) {
+/** Every `locale.register(ns, ...)` (or custom pattern) call: `{ ns, dicts }` per call, plus readable failures. */
+export function registrations(src, label, pattern = /locale\.register\(/g) {
   const found = []
   const problems = []
-  for (const m of src.matchAll(/locale\.register\(/g)) {
+  for (const m of src.matchAll(pattern)) {
     try {
       const [args] = scan(src, m.index + m[0].length - 1)
       const ns = resolve(src, args[0], m.index)

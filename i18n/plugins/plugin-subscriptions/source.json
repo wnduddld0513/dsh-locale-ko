@@ -1,0 +1,1605 @@
+{
+ "package": "dsh-plugin-subscriptions",
+ "version": "0.10.0",
+ "mode": "dictionaries",
+ "ui": {
+  "settings.subscriptions": {
+   "accountsManage": {
+    "en": "Manage",
+    "zh": "管理"
+   },
+   "accountsTitle": {
+    "en": "Manage {provider}",
+    "zh": "管理 {provider}"
+   },
+   "subscriptionDisplayName": {
+    "en": "Subscription display name",
+    "zh": "订阅显示名"
+   },
+   "subscriptionDisplayNameHint": {
+    "en": "Used in the quota bar and subscription headings. Leave blank for the default.",
+    "zh": "用于底部额度栏与订阅标题，留空使用默认名称。"
+   },
+   "modelDisplayName": {
+    "en": "Model display name",
+    "zh": "模型显示名"
+   },
+   "modelDisplayNameHint": {
+    "en": "Leave blank for the original name. Reasoning effort stays separate.",
+    "zh": "留空使用原名，推理档位仍单独显示。"
+   },
+   "displayNameReset": {
+    "en": "Restore default",
+    "zh": "恢复默认"
+   },
+   "codexModelDefaults": {
+    "en": "Model defaults",
+    "zh": "模型默认设置"
+   },
+   "codexGlobalContext": {
+    "en": "Global local context window (tokens)",
+    "zh": "全局本地上下文窗口（token）"
+   },
+   "codexGlobalContextHint": {
+    "en": "Optional Codex-wide default for local history and compaction. Model-specific settings take precedence; the account’s reported maximum still applies. Leave blank to use existing model and provider defaults.",
+    "zh": "可选的 Codex 全局默认值，控制本地历史和压缩。模型专属设置优先，仍受账号报告的最大值限制。留空使用现有模型和服务商默认值。"
+   },
+   "codexOutputReserve": {
+    "en": "Global output reserve (tokens)",
+    "zh": "全局输出预留（token）"
+   },
+   "codexOutputReserveHint": {
+    "en": "Optional Codex-wide default reservation for local context budgeting; model-specific settings take precedence. Leave blank for existing defaults. This is not an API response limit.",
+    "zh": "可选的 Codex 全局默认值，用于本地上下文预算中的输出预留；模型专属设置优先。留空使用现有默认值。这不是 API 响应长度限制。"
+   },
+   "codexContextDefault": {
+    "en": "Use model default",
+    "zh": "使用模型默认值"
+   },
+   "codexBudgetDefault": {
+    "en": "Use existing default: {value}",
+    "zh": "使用现有默认值：{value}"
+   },
+   "codexBudgetInvalid": {
+    "en": "Enter a positive whole number within the safe integer range, or leave blank.",
+    "zh": "请输入安全整数范围内的正整数，或留空。"
+   },
+   "claudePromptCacheTtl": {
+    "en": "Prompt cache lifetime",
+    "zh": "提示缓存有效期"
+   },
+   "claudePromptCacheTtlHint": {
+    "en": "How long Anthropic keeps the conversation cache after its last use. Cache reads cost the same either way; a one-hour cache write costs 2× base input instead of 1.25×. Applies from the next turn.",
+    "zh": "Anthropic 在最后一次使用后保留对话缓存的时长。两种时长的缓存读取价格相同；1 小时的缓存写入按基础输入价的 2 倍计费（5 分钟为 1.25 倍）。保存后从下一轮对话生效。"
+   },
+   "claudePromptCacheTtlDefault": {
+    "en": "Follow config ({ttl})",
+    "zh": "跟随配置（{ttl}）"
+   },
+   "claudePromptCacheTtl5m": {
+    "en": "5 minutes",
+    "zh": "5 分钟"
+   },
+   "claudePromptCacheTtl1h": {
+    "en": "1 hour",
+    "zh": "1 小时"
+   },
+   "accountsHint": {
+    "en": "Choose which accounts serve pooled LLM requests. Pool exclusion applies only to LLM routing, not tools or session-wide isolation.",
+    "zh": "选择参与账号池 LLM 请求的账号。退出账号池仅影响 LLM 路由，不影响工具，也不代表整个会话隔离。"
+   },
+   "accountsTabs": {
+    "en": "Connected accounts",
+    "zh": "已连接账号"
+   },
+   "scrollProvidersLeft": {
+    "en": "Scroll providers left",
+    "zh": "向左滚动服务商"
+   },
+   "scrollProvidersRight": {
+    "en": "Scroll providers right",
+    "zh": "向右滚动服务商"
+   },
+   "scrollAccountsLeft": {
+    "en": "Scroll accounts left",
+    "zh": "向左滚动账号"
+   },
+   "scrollAccountsRight": {
+    "en": "Scroll accounts right",
+    "zh": "向右滚动账号"
+   },
+   "accountsLoading": {
+    "en": "Loading accounts…",
+    "zh": "加载账号中…"
+   },
+   "accountsLoadFailed": {
+    "en": "Could not load account settings: {message}",
+    "zh": "账号设置加载失败：{message}"
+   },
+   "accountsSaveFailed": {
+    "en": "Could not save changes: {message}",
+    "zh": "保存失败：{message}"
+   },
+   "accountsEmpty": {
+    "en": "No connected accounts. Add an account on the provider card first.",
+    "zh": "暂无已连接账号，请先在服务商卡片中添加账号。"
+   },
+   "accountsAlias": {
+    "en": "Alias (optional)",
+    "zh": "别名（可选）"
+   },
+   "accountsPoolEnabled": {
+    "en": "Include in the LLM account pool",
+    "zh": "参与 LLM 账号池"
+   },
+   "accountsIndependent": {
+    "en": "Show an independent entry in the model picker",
+    "zh": "在模型选择器中显示独立入口"
+   },
+   "accountsIndependentHint": {
+    "en": "Independent LLM routes use only this account, with no fallback to another account. This does not isolate tools or the whole session.",
+    "zh": "独立 LLM 路由仅使用此账号，失败时不会回退到其他账号。这不代表工具或整个会话的隔离。"
+   },
+   "accountsModels": {
+    "en": "Pool model allowlist",
+    "zh": "账号池模型白名单"
+   },
+   "accountsModelsAll": {
+    "en": "All models",
+    "zh": "全部模型"
+   },
+   "accountsModelsCount": {
+    "en": "{count} selected",
+    "zh": "已选 {count} 个"
+   },
+   "accountsModelsHint": {
+    "en": "Applies only to pooled LLM routing, not independent entries. An empty selection allows no models. Turning off pool participation keeps this selection for later.",
+    "zh": "仅影响账号池 LLM 路由，不限制独立入口。清空选择表示不允许任何模型。关闭参与账号池后仍保留此选择。"
+   },
+   "accountsModelsAutomatic": {
+    "en": "Allow all models, including future models",
+    "zh": "允许全部模型（包含以后新增的模型）"
+   },
+   "accountsNoModels": {
+    "en": "No models reported for this account.",
+    "zh": "此账号暂未返回模型。"
+   },
+   "accountsCatalogUnavailable": {
+    "en": "Model discovery is currently unavailable. Saved model selections are preserved.",
+    "zh": "暂时无法获取模型目录，已保存的模型选择会被保留。"
+   },
+   "modelsPartialSave": {
+    "en": "Some reasoning defaults were saved. Remaining changes are still in the draft; retry to finish.",
+    "zh": "部分推理档已保存，其余更改仍保留在草稿中，请重试完成保存。"
+   },
+   "modelsEdit": {
+    "en": "Edit model list",
+    "zh": "编辑模型列表"
+   },
+   "modelsExpand": {
+    "en": "Expand",
+    "zh": "展开"
+   },
+   "modelsCollapse": {
+    "en": "Collapse",
+    "zh": "收起"
+   },
+   "modelsHint": {
+    "en": "Configure model visibility, default reasoning effort, subagent speed, context and tools here; Save changes below submits them together with the account settings. Hidden models remain usable by existing sessions; tool changes apply to new sessions.",
+    "zh": "在此配置模型显示、默认推理档、子代理速度、上下文与工具，底部的「保存更改」会连同账号设置一起提交。隐藏模型不影响已有会话；工具开关对新建会话生效。"
+   },
+   "modelsAutomatic": {
+    "en": "Automatically show all models, including new models",
+    "zh": "自动显示全部模型（包含以后新增的模型）"
+   },
+   "modelsSelectAll": {
+    "en": "Select all",
+    "zh": "全选"
+   },
+   "modelsSelectNone": {
+    "en": "Clear selection",
+    "zh": "清空选择"
+   },
+   "modelsContext": {
+    "en": "Context (tokens)",
+    "zh": "上下文（token）"
+   },
+   "modelsContextBounds": {
+    "en": "Default {default} · Maximum {max}",
+    "zh": "默认 {default} · 最大 {max}"
+   },
+   "modelsGlobalContextBounds": {
+    "en": "Global default {default} · Maximum {max}",
+    "zh": "全局默认 {default} · 最大 {max}"
+   },
+   "modelsContextHint": {
+    "en": "Leave blank to inherit the global context window, or the model default when unset. The requested window is capped by the account’s advertised maximum; account pools use the smallest member window. This controls local history and compaction, not the API’s capacity.",
+    "zh": "留空时继承全局上下文窗口；若未设置全局值，则使用模型默认值。配置值按账号返回的最大窗口限制；账号池取各成员的最小窗口。此设置控制本地历史保留和压缩时机，不会扩大 API 本身的容量。"
+   },
+   "modelsContextWindow": {
+    "en": "Context window",
+    "zh": "上下文窗口"
+   },
+   "modelsContextFollow": {
+    "en": "Follow provider ({default})",
+    "zh": "跟随服务商（{default}）"
+   },
+   "modelsContextUnavailableOption": {
+    "en": "{value} (not offered now)",
+    "zh": "{value}（当前目录未提供）"
+   },
+   "modelsContextGrokHint": {
+    "en": "Tiers come from the provider’s live model catalog and stay capped at the advertised maximum. A larger window raises the local history budget and delays compaction; the provider decides actual capacity and billing. New sessions pick it up right away; existing sessions update on the next message.",
+    "zh": "可选档位来自服务商的实时模型目录，实际值不会超过目录公布的最大窗口。调大窗口只会增加本地历史预算、推迟压缩；真实容量与计费由服务商决定。新建会话会立即生效；已有会话会在下一条消息更新上下文预算。"
+   },
+   "modelsContextInvalid": {
+    "en": "Enter a positive whole number of tokens for {model}.",
+    "zh": "请为 {model} 输入正整数 token 数。"
+   },
+   "modelsSubagentSpeed": {
+    "en": "Subagent default speed",
+    "zh": "子代理默认速度"
+   },
+   "modelsSubagentSpeedHint": {
+    "en": "Applies to subsequent subagent requests using this model, regardless of the parent model. Main conversations keep their own Speed setting. Fast requires model support.",
+    "zh": "对使用此模型的子代理后续请求生效，与父会话模型无关。主会话仍使用自己的速度设置；快速档仅在模型支持时生效。"
+   },
+   "modelsTools": {
+    "en": "Provider tools",
+    "zh": "Provider 工具"
+   },
+   "modelsToolsHint": {
+    "en": "Changes apply only to sessions created after saving. Existing sessions keep their tools. Shared tools remain available if any supporting provider is enabled.",
+    "zh": "仅对保存后新建的会话生效，已有会话保留原工具。任一支持的服务商启用共享工具时，该工具仍会显示。"
+   },
+   "modelsImage": {
+    "en": "Image generation",
+    "zh": "图片生成"
+   },
+   "modelsVideo": {
+    "en": "Video generation",
+    "zh": "视频生成"
+   },
+   "modelsSearch": {
+    "en": "X search",
+    "zh": "X 搜索"
+   },
+   "modelsWebSearch": {
+    "en": "Web search",
+    "zh": "网页搜索"
+   },
+   "modelsSave": {
+    "en": "Save changes",
+    "zh": "保存更改"
+   },
+   "modelsUnavailable": {
+    "en": "Currently unavailable",
+    "zh": "当前不可用"
+   },
+   "nav": {
+    "en": "Subscriptions",
+    "zh": "订阅"
+   },
+   "providerTabs": {
+    "en": "Subscription providers",
+    "zh": "订阅服务商"
+   },
+   "intro": {
+    "en": "Log a subscription provider in or out. Login opens the provider’s authorization page in a new tab; headless setups can paste the callback URL or code instead.",
+    "zh": "在此登录或退出订阅服务商。点击登录会在新标签页打开服务商的授权页面；无浏览器环境可改为粘贴回调 URL 或授权码。"
+   },
+   "unavailable": {
+    "en": "Connection unavailable; subscription status cannot be loaded.",
+    "zh": "连接不可用，无法加载订阅状态。"
+   },
+   "checking": {
+    "en": "Checking…",
+    "zh": "查询中…"
+   },
+   "loginInProgress": {
+    "en": "Login in progress…",
+    "zh": "登录中…"
+   },
+   "notLoggedIn": {
+    "en": "Not logged in",
+    "zh": "未登录"
+   },
+   "loggedInCount": {
+    "en": "{count} account(s) connected",
+    "zh": "已连接 {count} 个账号"
+   },
+   "googleOAuthTitle": {
+    "en": "Google AI Ultra OAuth",
+    "zh": "Google AI Ultra OAuth"
+   },
+   "googleOAuthNotice": {
+    "en": "A built-in Desktop OAuth client is available for sign-in.",
+    "zh": "可使用内置桌面应用 OAuth 客户端直接登录。"
+   },
+   "googleOAuthEdit": {
+    "en": "Edit OAuth override",
+    "zh": "编辑 OAuth 覆盖设置"
+   },
+   "googleOAuthOverrideHelp": {
+    "en": "To use your own approved Desktop OAuth client, enter its ID and secret. Clear the Settings override to use plugin configuration, environment variables, or the built-in client, in that order.",
+    "zh": "如需使用自己的 Google 批准的桌面应用 OAuth 客户端，请填写客户端 ID 和密钥。清除界面中的覆盖设置后，将依次使用插件配置、环境变量或内置客户端。"
+   },
+   "googleOAuthClientId": {
+    "en": "OAuth Client ID",
+    "zh": "OAuth 客户端 ID"
+   },
+   "googleOAuthClientSecret": {
+    "en": "OAuth Client Secret",
+    "zh": "OAuth 客户端密钥"
+   },
+   "googleOAuthKeepSecret": {
+    "en": "Leave blank to keep the saved secret",
+    "zh": "留空以保留已保存的密钥"
+   },
+   "googleOAuthClear": {
+    "en": "Clear Settings override",
+    "zh": "清除 OAuth 覆盖设置"
+   },
+   "googleOAuthConfigured": {
+    "en": "OAuth source: {source}",
+    "zh": "OAuth 来源：{source}"
+   },
+   "googleOAuthSourceSettings": {
+    "en": "Settings override",
+    "zh": "界面设置"
+   },
+   "googleOAuthSourceConfig": {
+    "en": "plugin configuration",
+    "zh": "插件配置"
+   },
+   "googleOAuthSourceEnv": {
+    "en": "environment variables",
+    "zh": "环境变量"
+   },
+   "googleOAuthSourceDefault": {
+    "en": "built-in default",
+    "zh": "内置默认客户端"
+   },
+   "googlePlans": {
+    "en": "Google AI Ultra plans",
+    "zh": "Google AI Ultra 套餐"
+   },
+   "googleTerms": {
+    "en": "Gemini API Unpaid Services Terms (18+)",
+    "zh": "Gemini API 免费服务条款（18 岁及以上）"
+   },
+   "googleDisconnect": {
+    "en": "Disconnect",
+    "zh": "断开连接"
+   },
+   "googleDisconnectConfirm": {
+    "en": "Disconnect {account} from {provider}? This revokes access at Google and signs out locally.",
+    "zh": "要断开 {account} 与 {provider} 的连接吗？此操作会撤销 Google 授权并在本地退出登录。"
+   },
+   "googleDisconnectWarning": {
+    "en": "Signed out locally. Google could not revoke the grant. Remove the connection in your Google Account.",
+    "zh": "已在本地退出登录。Google 未能撤销授权，请前往 Google 账号移除此连接。"
+   },
+   "googleOAuthSave": {
+    "en": "Save credentials",
+    "zh": "保存凭据"
+   },
+   "googleCallbackHint": {
+    "en": "Paste the full callback URL from your browser’s address bar.",
+    "zh": "请粘贴浏览器地址栏中的完整回调 URL。"
+   },
+   "clientVersion": {
+    "en": "CLI {version} · {source}",
+    "zh": "CLI {version} · {source}"
+   },
+   "clientVersionNpm": {
+    "en": "latest on npm",
+    "zh": "npm 最新"
+   },
+   "clientVersionLocal": {
+    "en": "local CLI",
+    "zh": "本机 CLI"
+   },
+   "clientVersionFallback": {
+    "en": "built-in",
+    "zh": "内置版本"
+   },
+   "clientVersionConfig": {
+    "en": "configured",
+    "zh": "手动配置"
+   },
+   "clientVersionHint": {
+    "en": "Requests present this CLI version, and newer models may require a recent one. It is the latest release on npm, or the local CLI / built-in version while npm is unreachable. Refreshing the model list checks again.",
+    "zh": "请求以这个 CLI 版本号发出，新模型可能要求较新的版本。默认使用 npm 上的最新版本；npm 无法访问时使用本机 CLI 或内置版本。刷新模型列表会重新检查。"
+   },
+   "accountExpires": {
+    "en": "expires {date}",
+    "zh": "过期时间 {date}"
+   },
+   "defaultBadge": {
+    "en": "Default",
+    "zh": "默认"
+   },
+   "setDefault": {
+    "en": "Set as default",
+    "zh": "设为默认"
+   },
+   "addAccount": {
+    "en": "Add account",
+    "zh": "添加账号"
+   },
+   "addAccountOAuth": {
+    "en": "Browser authorization",
+    "zh": "浏览器授权"
+   },
+   "addAccountKeychain": {
+    "en": "Import Claude Code",
+    "zh": "导入 Claude Code"
+   },
+   "addAccountHint": {
+    "en": "Browser authorization signs in whichever account the browser currently uses — switch accounts there first (or use an incognito window with the manual code below) to add a different one.",
+    "zh": "浏览器授权以浏览器当前登录的账号为准；要添加不同账号，请先在浏览器里切换账号，或用无痕窗口走下方手动授权码。"
+   },
+   "login": {
+    "en": "Log in",
+    "zh": "登录"
+   },
+   "cancel": {
+    "en": "Cancel",
+    "zh": "取消"
+   },
+   "logout": {
+    "en": "Log out",
+    "zh": "退出登录"
+   },
+   "logoutAccountConfirm": {
+    "en": "Log out {account} of {provider}?",
+    "zh": "确定退出 {provider} 的账号 {account} 吗？"
+   },
+   "manualSummary": {
+    "en": "Browser flow not working? Paste the callback URL or code",
+    "zh": "浏览器流程无法完成？粘贴回调 URL 或授权码"
+   },
+   "manualPlaceholder": {
+    "en": "Paste the callback URL or code",
+    "zh": "粘贴回调 URL 或授权码"
+   },
+   "submit": {
+    "en": "Submit",
+    "zh": "提交"
+   },
+   "loginMissingUrl": {
+    "en": "login answered without an authorizeUrl",
+    "zh": "login 响应缺少 authorizeUrl"
+   },
+   "deviceCodePrompt": {
+    "en": "Enter this code on the GitHub verification page:",
+    "zh": "在 GitHub 验证页面输入此验证码："
+   },
+   "deviceCodeCopy": {
+    "en": "Copy code",
+    "zh": "复制验证码"
+   },
+   "deviceCodeCopied": {
+    "en": "Copied",
+    "zh": "已复制"
+   },
+   "deviceCodeOpenPage": {
+    "en": "Open GitHub verification page",
+    "zh": "打开 GitHub 验证页面"
+   },
+   "usageOpen": {
+    "en": "Usage",
+    "zh": "用量"
+   },
+   "usageDialogTitle": {
+    "en": "{provider} usage",
+    "zh": "{provider} 用量"
+   },
+   "usageAccount": {
+    "en": "Account",
+    "zh": "账号"
+   },
+   "usageAccountLoggedOut": {
+    "en": "{account} · Logged out",
+    "zh": "{account} · 已退出登录"
+   },
+   "usageKind": {
+    "en": "Window",
+    "zh": "窗口"
+   },
+   "usageMonthly": {
+    "en": "Monthly",
+    "zh": "每月"
+   },
+   "usageNotObservedYet": {
+    "en": "Not observed yet",
+    "zh": "尚未观察到"
+   },
+   "usagePrevious": {
+    "en": "Previous",
+    "zh": "上一个"
+   },
+   "usageNext": {
+    "en": "Next",
+    "zh": "下一个"
+   },
+   "usageRange": {
+    "en": "{start} – {end}",
+    "zh": "{start} – {end}"
+   },
+   "usageRangeOpen": {
+    "en": "From {start}",
+    "zh": "自 {start} 起"
+   },
+   "usageCurrentWindow": {
+    "en": "Current window",
+    "zh": "当前窗口"
+   },
+   "usageViewLoading": {
+    "en": "Loading usage…",
+    "zh": "正在加载用量…"
+   },
+   "usageViewFailed": {
+    "en": "Could not load usage: {message}",
+    "zh": "无法加载用量：{message}"
+   },
+   "usageRetry": {
+    "en": "Retry",
+    "zh": "重试"
+   },
+   "usageTokens": {
+    "en": "{count} tokens",
+    "zh": "{count} 个 token"
+   },
+   "usageTotalTokens": {
+    "en": "Total: {count} tokens",
+    "zh": "合计：{count} 个 token"
+   },
+   "usageTokenBuckets": {
+    "en": "Input {input} · Output {output} · Cache read {read} · Cache write {write}",
+    "zh": "输入 {input} · 输出 {output} · 缓存读取 {read} · 缓存写入 {write}"
+   },
+   "usageDailyUtc": {
+    "en": "By day within this window (UTC)",
+    "zh": "此窗口内按日统计（UTC）"
+   },
+   "usageReasoningTokens": {
+    "en": "{count} reasoning tokens, included in output",
+    "zh": "其中 {count} 个推理 token，已含在输出中"
+   },
+   "usageMarkerWindow0TrackingStart": {
+    "en": "Window 0: since tracking started, before the first observed quota window",
+    "zh": "窗口 0：自开始追踪起，至首次观察到额度窗口前"
+   },
+   "usageMarkerWindow0Cleared": {
+    "en": "Window 0: since history was cleared, before the first observed quota window",
+    "zh": "窗口 0：自清空历史起，至首次观察到额度窗口前"
+   },
+   "usageMarkerWindow0Pending": {
+    "en": "Window 0: since tracking started — quota windows not observed yet",
+    "zh": "窗口 0：自开始追踪起 — 尚未观察到额度窗口"
+   },
+   "usageMarkerSinceFirstObserved": {
+    "en": "Since the first observed quota window",
+    "zh": "自首次观察到额度窗口起"
+   },
+   "usageMarkerSinceTracking": {
+    "en": "Since per-account tracking started",
+    "zh": "自开始按账号追踪起"
+   },
+   "usageMarkerSinceCleared": {
+    "en": "Since history was cleared",
+    "zh": "自清空历史起"
+   },
+   "usageMarkerEndedEarly": {
+    "en": "Ended early",
+    "zh": "提前结束"
+   },
+   "usageMarkerEndedEarlyLaterUsage": {
+    "en": "May include up to one quota-refresh interval of later usage",
+    "zh": "可能包含最多一个额度刷新间隔内的后续用量"
+   },
+   "usageMarkerResetNotReported": {
+    "en": "Reset time not reported",
+    "zh": "未报告重置时间"
+   },
+   "usageMarkerBoundariesUnknown": {
+    "en": "Boundaries not known yet",
+    "zh": "窗口边界暂未知"
+   },
+   "usageEmptyAccount": {
+    "en": "No usage recorded for this account yet.",
+    "zh": "此账号尚无用量记录。"
+   },
+   "usageEmptyNoAccounts": {
+    "en": "No usage recorded. Log in to start tracking.",
+    "zh": "尚无用量记录。登录后开始追踪。"
+   },
+   "usageEmptyCleared": {
+    "en": "Usage history for {provider} was cleared on {date}. New usage will appear here.",
+    "zh": "{provider} 的用量历史已于 {date} 清空。新的用量将显示在这里。"
+   },
+   "usageEmptyNotObserved": {
+    "en": "Quota windows not observed yet. Usage will show once the provider reports a known window.",
+    "zh": "尚未观察到额度窗口。服务商报告已知窗口后将显示用量。"
+   },
+   "usageNoWindow": {
+    "en": "No stored window at this time.",
+    "zh": "此时间没有已保存的窗口。"
+   },
+   "usageTotalTitle": {
+    "en": "All accounts — before per-account tracking",
+    "zh": "所有账号 — 按账号追踪之前"
+   },
+   "usageTotalNotComputed": {
+    "en": "Earlier history not computed yet",
+    "zh": "更早的历史尚未计算"
+   },
+   "usageTotalUnavailable": {
+    "en": "Earlier history unavailable in this profile",
+    "zh": "此配置无法获取更早的历史"
+   },
+   "usageDataErrors": {
+    "en": "Some stored usage could not be read and was skipped: {list}",
+    "zh": "部分已保存的用量无法读取，已跳过：{list}"
+   },
+   "usageClear": {
+    "en": "Clear {provider} usage history",
+    "zh": "清空 {provider} 用量历史"
+   },
+   "usageClearTitle": {
+    "en": "Clear {provider} usage history?",
+    "zh": "清空 {provider} 用量历史？"
+   },
+   "usageClearRemoved": {
+    "en": "Removed",
+    "zh": "将删除"
+   },
+   "usageClearRemovedWindows": {
+    "en": "Stored usage windows of {count} account(s), {from} – {to}",
+    "zh": "{count} 个账号已保存的用量窗口，{from} – {to}"
+   },
+   "usageClearRemovedEarlier": {
+    "en": "Earlier history (before per-account tracking)",
+    "zh": "更早的历史（按账号追踪之前）"
+   },
+   "usageClearNothingStored": {
+    "en": "Nothing stored",
+    "zh": "没有已保存的数据"
+   },
+   "usageClearKept": {
+    "en": "Not touched",
+    "zh": "不受影响"
+   },
+   "usageClearKeptList": {
+    "en": "DSH sessions, accounts and logins, other providers and the live quota",
+    "zh": "DSH 会话、账号与登录、其他服务商以及实时额度"
+   },
+   "usageClearIrreversible": {
+    "en": "This cannot be undone.",
+    "zh": "此操作无法撤销。"
+   },
+   "usageClearConfirm": {
+    "en": "Clear history",
+    "zh": "清空历史"
+   },
+   "usageClearing": {
+    "en": "Clearing…",
+    "zh": "正在清空…"
+   },
+   "usageClearFailed": {
+    "en": "Could not clear usage history: {message}",
+    "zh": "无法清空用量历史：{message}"
+   },
+   "usageClearPartial": {
+    "en": "History was cleared, but some stored files could not be removed yet; they stay hidden and are removed later: {list}",
+    "zh": "历史已清空，但部分已保存的文件暂时无法删除；它们不会再显示，之后会被删除：{list}"
+   },
+   "usageNavigation": {
+    "en": "Window navigation",
+    "zh": "窗口导航"
+   },
+   "usageNav": {
+    "en": "Usage",
+    "zh": "用量"
+   },
+   "usageTabSettings": {
+    "en": "Settings",
+    "zh": "设置"
+   },
+   "usageDashboardTitle": {
+    "en": "Subscription Usage",
+    "zh": "订阅用量"
+   },
+   "usageDashboardSubtitle": {
+    "en": "Token activity across connected subscription providers and accounts (UTC daily totals).",
+    "zh": "跨订阅服务商与账号的 Token 消耗概览（按 UTC 日期统计）。"
+   },
+   "usageDashboardUnavailable": {
+    "en": "Connection unavailable; usage dashboard cannot be loaded.",
+    "zh": "连接不可用，无法加载用量仪表盘。"
+   },
+   "usageSettingsHint": {
+    "en": "Detailed token trends, calendar heatmap, and active quota cycles live in the usage dashboard; open it with the button below.",
+    "zh": "完整的 Token 趋势、日历热力图与活跃额度周期在用量看板中查看；可用下方按钮直接进入。"
+   },
+   "usageProviderAll": {
+    "en": "All",
+    "zh": "全部"
+   },
+   "usageAccountAll": {
+    "en": "All accounts",
+    "zh": "全部账号"
+   },
+   "usageRange7d": {
+    "en": "7D",
+    "zh": "7 天"
+   },
+   "usageRange30d": {
+    "en": "30D",
+    "zh": "30 天"
+   },
+   "usageRange90d": {
+    "en": "90D",
+    "zh": "90 天"
+   },
+   "usageRangeAll": {
+    "en": "All",
+    "zh": "全部"
+   },
+   "usageLastUpdated": {
+    "en": "Updated {time}",
+    "zh": "更新于 {time}"
+   },
+   "usageKpiTotal": {
+    "en": "Total tokens",
+    "zh": "总 Token"
+   },
+   "usageKpiExact": {
+    "en": "{count} exact tokens",
+    "zh": "精确 {count} tokens"
+   },
+   "usageKpiInputOutput": {
+    "en": "Input / Output",
+    "zh": "输入 / 输出"
+   },
+   "usageKpiCache": {
+    "en": "Cache read / write",
+    "zh": "缓存读取 / 写入"
+   },
+   "usageKpiCacheHit": {
+    "en": "{percent}% cache read share",
+    "zh": "缓存读取占比 {percent}%"
+   },
+   "usageKpiActivity": {
+    "en": "Active scope",
+    "zh": "活跃范围"
+   },
+   "usageKpiModelsCount": {
+    "en": "{count} models",
+    "zh": "{count} 个模型"
+   },
+   "usageKpiDaysCount": {
+    "en": "{days} active days",
+    "zh": "{days} 个活跃日"
+   },
+   "usageKpiAccountsCount": {
+    "en": "{accounts} accounts",
+    "zh": "{accounts} 个账号"
+   },
+   "usageKpiReasoning": {
+    "en": "Incl. {count} reasoning",
+    "zh": "含 {count} 推理"
+   },
+   "usageKpiInputShort": {
+    "en": "In",
+    "zh": "输入"
+   },
+   "usageKpiOutputShort": {
+    "en": "Out",
+    "zh": "输出"
+   },
+   "usageKpiCacheReadShort": {
+    "en": "Read",
+    "zh": "读取"
+   },
+   "usageKpiCacheWriteShort": {
+    "en": "Write",
+    "zh": "写入"
+   },
+   "usageHeatmapTitle": {
+    "en": "Activity heatmap",
+    "zh": "活跃热力图"
+   },
+   "usageHeatmapSubtitle": {
+    "en": "Last 26 weeks (UTC) · Click a day to inspect breakdown",
+    "zh": "近 26 周（UTC）· 点击日期查看当日明细"
+   },
+   "usageHeatmapLess": {
+    "en": "Less",
+    "zh": "少"
+   },
+   "usageHeatmapMore": {
+    "en": "More",
+    "zh": "多"
+   },
+   "usageHeatmapEmptyDay": {
+    "en": "No tokens recorded",
+    "zh": "无用量记录"
+   },
+   "usageHeatmapSelectedDay": {
+    "en": "{date} (UTC)",
+    "zh": "{date}（UTC）"
+   },
+   "usageHeatmapClearDay": {
+    "en": "Clear",
+    "zh": "清除选中"
+   },
+   "usageHeatmapHint": {
+    "en": "Hover or click any day cell to inspect its per-model and per-provider token breakdown.",
+    "zh": "悬停或点击任意日期方块，查看当日按模型与服务商拆分的 Token 明细。"
+   },
+   "usageHeatmapPeakDay": {
+    "en": "Peak day",
+    "zh": "峰值单日"
+   },
+   "usageHeatmapAvgDay": {
+    "en": "Avg / active day",
+    "zh": "活跃日均"
+   },
+   "usageHeatmapActiveDays": {
+    "en": "Active days (26w)",
+    "zh": "活跃天数（26 周）"
+   },
+   "usageTrendTitle": {
+    "en": "Daily token trend",
+    "zh": "每日 Token 趋势"
+   },
+   "usageTrendSubtitle": {
+    "en": "Stacked by token type (UTC)",
+    "zh": "按 Token 类型堆叠（UTC）"
+   },
+   "usageTrendEmpty": {
+    "en": "No token activity in this time range.",
+    "zh": "当前时间范围内暂无用量数据。"
+   },
+   "usageLegendInput": {
+    "en": "Input",
+    "zh": "输入"
+   },
+   "usageLegendOutput": {
+    "en": "Output",
+    "zh": "输出"
+   },
+   "usageLegendCacheRead": {
+    "en": "Cache read",
+    "zh": "缓存读取"
+   },
+   "usageLegendCacheWrite": {
+    "en": "Cache write",
+    "zh": "缓存写入"
+   },
+   "usageDistributionTitle": {
+    "en": "Distribution",
+    "zh": "用量分布"
+   },
+   "usageByModel": {
+    "en": "By Model",
+    "zh": "按模型"
+   },
+   "usageByProvider": {
+    "en": "By Provider",
+    "zh": "按服务商"
+   },
+   "usageDistributionEmpty": {
+    "en": "No model or provider usage in this range.",
+    "zh": "当前筛选范围内暂无模型或服务商用量。"
+   },
+   "usageDistributionShowMore": {
+    "en": "Show {count} more",
+    "zh": "展开其余 {count} 项"
+   },
+   "usageDistributionShowLess": {
+    "en": "Show less",
+    "zh": "收起"
+   },
+   "usageActiveWindowsTitle": {
+    "en": "Quota cycles",
+    "zh": "额度周期统计"
+   },
+   "usageActiveWindowsNote": {
+    "en": "Bars: cycle token usage (left axis) · Line: quota utilization % (right axis). Separate from deduplicated daily totals above.",
+    "zh": "柱状：周期 Token 用量（左轴）· 折线：额度消耗百分比（右轴）。与上方去重后的按日总计相互独立。"
+   },
+   "usageActiveWindowsEmpty": {
+    "en": "No quota cycles match this filter yet.",
+    "zh": "当前筛选条件下暂无额度周期记录。"
+   },
+   "usageCyclesFilterCurrent": {
+    "en": "Current ({count})",
+    "zh": "当前周期（{count}）"
+   },
+   "usageCyclesFilterHistory": {
+    "en": "History ({count})",
+    "zh": "历史周期（{count}）"
+   },
+   "usageCyclesFilterAll": {
+    "en": "All ({count})",
+    "zh": "全部周期（{count}）"
+   },
+   "usageCyclesKindAll": {
+    "en": "All ({count})",
+    "zh": "全部（{count}）"
+   },
+   "usageCyclesKind5h": {
+    "en": "5h ({count})",
+    "zh": "5 小时（{count}）"
+   },
+   "usageCyclesKindWeekly": {
+    "en": "Weekly ({count})",
+    "zh": "每周（{count}）"
+   },
+   "usageCyclesLegendTokens": {
+    "en": "Cycle tokens",
+    "zh": "周期 Token 用量"
+   },
+   "usageCyclesLegendActive": {
+    "en": "Active cycle",
+    "zh": "当前进行中"
+   },
+   "usageCyclesLegendQuota": {
+    "en": "Quota used %",
+    "zh": "额度消耗 %"
+   },
+   "usageCyclesLegendNa": {
+    "en": "Quota % n/a",
+    "zh": "未采集 %"
+   },
+   "usageCyclesAxisTokens": {
+    "en": "Tokens",
+    "zh": "Token 用量"
+   },
+   "usageCyclesAxisQuota": {
+    "en": "Quota %",
+    "zh": "额度 %"
+   },
+   "usageCyclesActiveStripLabel": {
+    "en": "Active now",
+    "zh": "进行中"
+   },
+   "usageCyclesInspectorHint": {
+    "en": "Click any bar or active cycle pill above to pin its full token breakdown, quota bar, and model shares.",
+    "zh": "点击任意周期柱状条或上方进行中胶囊，固定查看该周期的完整模型占比与额度详情。"
+   },
+   "usageCyclesClearSelection": {
+    "en": "Clear",
+    "zh": "清除选中"
+   },
+   "usageCycleTokensLabel": {
+    "en": "Cycle tokens",
+    "zh": "本周期用量"
+   },
+   "usageCycleQuotaLabel": {
+    "en": "Quota used",
+    "zh": "额度消耗"
+   },
+   "usageCycleQuotaUsed": {
+    "en": "{percent}% used",
+    "zh": "已用 {percent}%"
+   },
+   "usageCycleQuotaPeak": {
+    "en": "Peak {percent}%",
+    "zh": "峰值 {percent}%"
+   },
+   "usageCycleQuotaNa": {
+    "en": "Quota % n/a",
+    "zh": "未采集额度占比"
+   },
+   "usageCycleResetsIn": {
+    "en": "Resets in {time}",
+    "zh": "{time} 后重置"
+   },
+   "usageWindowStatusOpen": {
+    "en": "Open",
+    "zh": "进行中"
+   },
+   "usageWindowStatusClosed": {
+    "en": "Closed",
+    "zh": "已结束"
+   },
+   "usageWindowStatusEndedEarly": {
+    "en": "Ended early",
+    "zh": "提前结束"
+   },
+   "usageWindowResetAt": {
+    "en": "Resets {date}",
+    "zh": "{date} 重置"
+   },
+   "usageEmptyDashboard": {
+    "en": "No subscription usage recorded yet.",
+    "zh": "尚无订阅用量记录。"
+   },
+   "usageEmptyDashboardHint": {
+    "en": "Start chatting with a connected Codex, Claude, or Grok model and your token activity will appear here automatically.",
+    "zh": "使用已连接的 Codex、Claude 或 Grok 模型开始对话后，Token 消耗将自动在此统计。"
+   },
+   "usageEmptyDashboardCleared": {
+    "en": "Usage history was cleared. New token activity will appear here as you use connected subscriptions.",
+    "zh": "用量历史已清空。继续使用已连接的订阅模型后，新的用量将自动显示在此处。"
+   },
+   "usageEmptyFilter": {
+    "en": "No usage recorded for this filter.",
+    "zh": "当前筛选条件下暂无用量记录。"
+   },
+   "usageEmptyResetFilter": {
+    "en": "Show all usage",
+    "zh": "查看全部用量"
+   },
+   "usageClearOpen": {
+    "en": "Clear history…",
+    "zh": "清空历史…"
+   },
+   "usageClearAllProviders": {
+    "en": "All providers",
+    "zh": "全部服务商"
+   },
+   "usageClearScopeLabel": {
+    "en": "Provider to clear",
+    "zh": "清空范围"
+   },
+   "usageTitle": {
+    "en": "Usage",
+    "zh": "用量"
+   },
+   "usageWeeklyLimit": {
+    "en": "Weekly limit",
+    "zh": "每周限额"
+   },
+   "usageFiveHourLimit": {
+    "en": "5h limit",
+    "zh": "5 小时限额"
+   },
+   "usageRemaining": {
+    "en": "{percent}% left",
+    "zh": "剩余 {percent}%"
+   },
+   "usageResetsIn": {
+    "en": "Resets in {time}",
+    "zh": "{time} 后重置"
+   },
+   "usageRefresh": {
+    "en": "Refresh",
+    "zh": "刷新"
+   },
+   "usageLoading": {
+    "en": "Loading usage…",
+    "zh": "用量加载中…"
+   },
+   "usageEmpty": {
+    "en": "No usage windows reported.",
+    "zh": "服务商未返回任何用量窗口。"
+   },
+   "usageNoWindows": {
+    "en": "No quota windows available.",
+    "zh": "暂无可显示的额度窗口。"
+   },
+   "usageError": {
+    "en": "Usage lookup failed: {message}",
+    "zh": "用量查询失败：{message}"
+   },
+   "usageSession": {
+    "en": "5-hour window",
+    "zh": "5 小时窗口"
+   },
+   "usageWeekly": {
+    "en": "Weekly",
+    "zh": "每周"
+   },
+   "usageWindow": {
+    "en": "Window",
+    "zh": "窗口"
+   },
+   "usageResets": {
+    "en": "resets {date}",
+    "zh": "{date} 重置"
+   },
+   "usagePlan": {
+    "en": "Plan: {plan}",
+    "zh": "计划：{plan}"
+   },
+   "creditsBalance": {
+    "en": "Credits: {balance}",
+    "zh": "剩余 credits：{balance}"
+   },
+   "creditsUnlimited": {
+    "en": "Credits: unlimited",
+    "zh": "credits：无限制"
+   },
+   "creditsAvailableUnknown": {
+    "en": "Credits available",
+    "zh": "仍有可用 credits"
+   },
+   "creditsOverage": {
+    "en": "Credit spending limit reached",
+    "zh": "credits 消费已达上限"
+   },
+   "resetCreditAvailable": {
+    "en": "1 available reset",
+    "zh": "可用 1 次重置"
+   },
+   "resetCreditsAvailable": {
+    "en": "{count} available resets",
+    "zh": "可用 {count} 次重置"
+   },
+   "resetCreditsError": {
+    "en": "Usage limit resets unavailable: {message}",
+    "zh": "用量限制重置查询失败：{message}"
+   },
+   "resetUseButton": {
+    "en": "Use full reset…",
+    "zh": "使用完整重置…"
+   },
+   "resetUseChecking": {
+    "en": "Checking…",
+    "zh": "正在检查…"
+   },
+   "resetUseGuard": {
+    "en": "You can use this reset when weekly usage reaches at least 80%.",
+    "zh": "每周用量达到 80% 后才可使用此重置。"
+   },
+   "resetUseRestart": {
+    "en": "Reset details are missing. Restart DSH, reload this page, then refresh usage.",
+    "zh": "缺少重置详情。请重启 DSH、重新加载页面并刷新用量。"
+   },
+   "resetUseRefresh": {
+    "en": "Refresh usage to verify current limits and reset availability.",
+    "zh": "请刷新用量以验证当前限制和重置可用性。"
+   },
+   "resetUseReady": {
+    "en": "Use this reset — the earliest-expiring credit. Confirmation required.",
+    "zh": "使用此最早到期的重置额度，操作前需要确认。"
+   },
+   "resetUseConfirmTitle": {
+    "en": "Confirm full reset",
+    "zh": "确认完整重置"
+   },
+   "resetUseWarning": {
+    "en": "This consumes one credit and resets weekly + 5-hour limits. This interface cannot undo it. Confirmation expires in 60 seconds.",
+    "zh": "将消耗一次额度并重置每周和 5 小时限制，无法撤销。确认将在 60 秒后过期。"
+   },
+   "resetUseAcknowledge": {
+    "en": "I understand that one credit will be consumed.",
+    "zh": "我理解将消耗一次额度。"
+   },
+   "resetUseConfirm": {
+    "en": "Consume 1 reset",
+    "zh": "消耗一次重置"
+   },
+   "resetUseSuccess": {
+    "en": "Reset confirmed. Usage refreshed.",
+    "zh": "重置已确认，用量已刷新。"
+   },
+   "resetCreditExpires": {
+    "en": "Expires {date}",
+    "zh": "{date} 到期"
+   },
+   "resetCreditExpiryUnknown": {
+    "en": "Expiry date unavailable",
+    "zh": "到期时间不可用"
+   },
+   "modelDefaultsTitle": {
+    "en": "Default reasoning effort",
+    "zh": "默认推理档"
+   },
+   "modelDefaultsHint": {
+    "en": "The model picker preselects this level when you switch to the model; models without levels always follow the provider.",
+    "zh": "切换到该模型时，模型选择器会预选此档位；没有推理档的模型始终跟随服务商默认。"
+   },
+   "modelDefaultsFollowProvider": {
+    "en": "Follow provider",
+    "zh": "跟随服务商"
+   },
+   "modelDefaultsNoLevels": {
+    "en": "{count} model(s) advertise no reasoning levels and always follow the provider.",
+    "zh": "{count} 个模型未声明推理档，始终跟随服务商默认。"
+   },
+   "modelDefaultsLoading": {
+    "en": "Loading models…",
+    "zh": "加载模型中…"
+   },
+   "modelDefaultsLoadFailed": {
+    "en": "Failed to load models: {message}",
+    "zh": "模型加载失败：{message}"
+   },
+   "modelDefaultsRetry": {
+    "en": "Retry",
+    "zh": "重试"
+   },
+   "modelDefaultsRefresh": {
+    "en": "Refresh model lists (all subscriptions)",
+    "zh": "刷新模型列表（全部订阅）"
+   },
+   "modelDefaultsSaving": {
+    "en": "Saving…",
+    "zh": "保存中…"
+   },
+   "modelDefaultsSaveFailedNamed": {
+    "en": "Save failed for {model}: {message}",
+    "zh": "{model} 保存失败：{message}"
+   },
+   "modelDefaultsSummary": {
+    "en": "{total} model(s) · {configured} overridden",
+    "zh": "{total} 个模型 · {configured} 个已覆盖"
+   },
+   "modelDefaultsSummaryNone": {
+    "en": "{total} model(s) · following the provider",
+    "zh": "{total} 个模型 · 全部跟随服务商"
+   },
+   "modelDefaultsSummaryEmpty": {
+    "en": "No model advertises reasoning levels",
+    "zh": "没有模型声明推理档"
+   },
+   "modelDefaultsFilterPlaceholder": {
+    "en": "Filter models",
+    "zh": "筛选模型"
+   },
+   "modelDefaultsFilterEmpty": {
+    "en": "No model matches “{query}”.",
+    "zh": "没有匹配「{query}」的模型。"
+   },
+   "modelDefaultsNoModels": {
+    "en": "This provider reports no models.",
+    "zh": "这个服务商没有报告任何模型。"
+   },
+   "modelDefaultsNoAccount": {
+    "en": "No connected accounts. Connect one on the provider card first.",
+    "zh": "还没有连接账号。请先在卡片上连接一个账号。"
+   },
+   "modelDefaultsDiscoveryFailed": {
+    "en": "Model discovery failed or timed out. Use Refresh to try again.",
+    "zh": "模型列表发现失败或超时。可以点「刷新」重试。"
+   },
+   "generating": {
+    "en": "Generating image…",
+    "zh": "正在生成图片…"
+   },
+   "image": {
+    "en": "image",
+    "zh": "图片"
+   },
+   "viewImage": {
+    "en": "View image",
+    "zh": "查看图片"
+   },
+   "viewImageNamed": {
+    "en": "View {name}",
+    "zh": "查看 {name}"
+   },
+   "imageLoading": {
+    "en": "Loading…",
+    "zh": "加载中…"
+   },
+   "imageLoadFailed": {
+    "en": "Retry",
+    "zh": "重试"
+   },
+   "imagePreview": {
+    "en": "Image preview",
+    "zh": "图片预览"
+   },
+   "imageClose": {
+    "en": "Close",
+    "zh": "关闭"
+   },
+   "generatingVideo": {
+    "en": "Generating video…",
+    "zh": "正在生成视频…"
+   },
+   "videoLoading": {
+    "en": "Loading video…",
+    "zh": "视频加载中…"
+   },
+   "videoLoadFailed": {
+    "en": "Video failed to load: {message}",
+    "zh": "视频加载失败：{message}"
+   },
+   "quotaDisplay": {
+    "en": "Quota percentages",
+    "zh": "额度百分比"
+   },
+   "quotaUsed": {
+    "en": "Used (default)",
+    "zh": "已用（默认）"
+   },
+   "quotaRemaining": {
+    "en": "Remaining",
+    "zh": "剩余"
+   },
+   "settingsHelpLabel": {
+    "en": "About {setting}",
+    "zh": "关于{setting}"
+   },
+   "quotaDisplayHint": {
+    "en": "Applies to Settings and the status bar, independently of hiding. Warning colors always indicate high usage.",
+    "zh": "应用于设置页和状态栏，与隐藏选项独立。告警颜色始终表示用量偏高。"
+   },
+   "quotaUsedPercent": {
+    "en": "{percent}% used",
+    "zh": "已用 {percent}%"
+   },
+   "quotaRemainingPercent": {
+    "en": "{percent}% remaining",
+    "zh": "剩余 {percent}%"
+   },
+   "quotaUnknown": {
+    "en": "Unknown quota",
+    "zh": "额度未知"
+   },
+   "quotaStale": {
+    "en": "Last known usage (stale)",
+    "zh": "最后已知额度（已过期）"
+   },
+   "quotaRefreshFailed": {
+    "en": "Last known usage; refresh unavailable",
+    "zh": "最后已知额度；刷新暂不可用"
+   },
+   "quotaUnsupported": {
+    "en": "Quota queries are not supported for this provider.",
+    "zh": "此服务商不支持额度查询。"
+   },
+   "quotaFailedNoData": {
+    "en": "Quota refresh failed; no previous quota data is available.",
+    "zh": "额度刷新失败，暂无历史额度数据。"
+   },
+   "quotaReceivedAt": {
+    "en": "Response received: {date}; quota update time was not provided. Receiving a response does not confirm fresh quota.",
+    "zh": "收到响应：{date}；未提供额度更新时间。收到响应不代表额度已刷新。"
+   },
+   "quotaUpdateTimeMissing": {
+    "en": "Quota update time was not provided.",
+    "zh": "未提供额度更新时间。"
+   },
+   "quotaFetchedAt": {
+    "en": "Fetched: {date}",
+    "zh": "获取时间：{date}"
+   },
+   "quotaRetryAt": {
+    "en": "Retry allowed after: {date}",
+    "zh": "可重试时间：{date}"
+   },
+   "quotaSignedIn": {
+    "en": "{count} signed-in accounts",
+    "zh": "{count} 个已登录账号"
+   },
+   "quotaDefaultAccount": {
+    "en": "Default account",
+    "zh": "默认账号"
+   },
+   "quotaAccountsHint": {
+    "en": "Signed-in accounts are not necessarily members of the current model pool. Default does not identify the account serving this session.",
+    "zh": "已登录账号不一定属于当前模型的账号池。默认账号不代表本会话实际服务账号。"
+   },
+   "quotaExpiredWindow": {
+    "en": "Reset time passed; awaiting refresh",
+    "zh": "重置时间已过，等待刷新"
+   },
+   "usageBadgeTitle": {
+    "en": "Subscription usage",
+    "zh": "订阅用量"
+   },
+   "usageBadgeDisplay": {
+    "en": "Status-bar quota display",
+    "zh": "状态栏额度显示"
+   },
+   "usageBadgeDisplayRecent": {
+    "en": "Current subscription only",
+    "zh": "仅显示当前订阅"
+   },
+   "usageBadgeDisplayHidden": {
+    "en": "Hidden",
+    "zh": "不显示"
+   },
+   "usageBadgeDisplayHint": {
+    "en": "Saved automatically in this browser. At most one subscription is shown, and only while the session uses a subscription model; a non-subscription model shows nothing instead of the last subscription used here. Hiding does not affect usage details here.",
+    "zh": "自动保存到当前浏览器。状态栏最多显示一家，且仅当会话使用订阅模型时显示；切到非订阅模型即隐藏，不保留上一次的订阅。关闭不影响本页的额度详情。"
+   },
+   "usageBadgeDisplaySaveFailed": {
+    "en": "Could not save the display preference. Check browser storage permissions.",
+    "zh": "显示设置保存失败，请检查浏览器存储权限。"
+   },
+   "sidebarEntry": {
+    "en": "Left sidebar entry",
+    "zh": "左侧边栏入口"
+   },
+   "sidebarEntryShown": {
+    "en": "Shown (default)",
+    "zh": "显示（默认）"
+   },
+   "sidebarEntryHidden": {
+    "en": "Hidden",
+    "zh": "不显示"
+   },
+   "sidebarEntryHint": {
+    "en": "Saved automatically in this browser. Hiding removes only the sidebar row; Settings → Subscriptions stays available and can still open the dashboard.",
+    "zh": "自动保存到当前浏览器。关闭后只隐藏侧边栏那一行；设置 → 订阅 仍然保留，可随时从本页打开用量看板。"
+   },
+   "openUsageDashboard": {
+    "en": "Open usage dashboard",
+    "zh": "打开用量看板"
+   },
+   "usageBadgeAllCodexExhausted": {
+    "en": "All displayed Codex accounts last reported an exhausted subscription window and no remaining credits. The model pool skips those accounts and stops if no candidate remains. Based on cached usage; refresh in Settings → Subscriptions after adding credits or using a reset card. A failed lookup may delay updates.",
+    "zh": "当前显示的 Codex 账号订阅窗口均已耗尽，且没有剩余 credits。模型账号池会跳过这些账号，没有剩余候选时停止请求。此提示基于缓存用量；补充 credits 或使用重置卡后，请在设置 → 订阅中刷新对应账号，查询失败时更新可能延迟。"
+   },
+   "usageBadgeCodexCreditsFallback": {
+    "en": "All displayed Codex accounts have used 100% of an included window. Accounts with remaining credits stay available, and requests spend those credits. Based on cached usage; refresh in Settings → Subscriptions if this looks stale.",
+    "zh": "当前显示的 Codex 账号订阅窗口均已用完（100%）。仍有剩余 credits 的账号会继续使用，请求将消耗这些 credits。此提示基于缓存用量；如与实际不符，请在设置 → 订阅中刷新。"
+   },
+   "usageBadgeCurrent": {
+    "en": "current",
+    "zh": "当前"
+   },
+   "usageBadgeMoreWindows": {
+    "en": "More quota windows ({count})",
+    "zh": "更多配额窗口（{count}）"
+   },
+   "speed": {
+    "en": "Speed",
+    "zh": "速度"
+   },
+   "speedStandard": {
+    "en": "Standard",
+    "zh": "标准"
+   },
+   "speedStandardDescription": {
+    "en": "Default speed",
+    "zh": "默认速度"
+   },
+   "speedFast": {
+    "en": "Fast",
+    "zh": "快速"
+   },
+   "speedFastDescription": {
+    "en": "1.5x speed, more usage",
+    "zh": "约 1.5 倍速度，消耗更多用量"
+   },
+   "commandFast": {
+    "en": "Switch the Codex speed tier (Standard/Fast)",
+    "zh": "切换 Codex 速度档（标准/快速）"
+   },
+   "commandFastUnavailable": {
+    "en": "The current model has no fast tier; /fast only works on Codex models whose catalog advertises one",
+    "zh": "当前模型不支持快速档；/fast 仅对目录声明了 fast tier 的 Codex 模型可用"
+   },
+   "proxyTitle": {
+    "en": "Proxy",
+    "zh": "代理"
+   },
+   "proxyStatusNone": {
+    "en": "Plugin proxy disabled — using DSH network settings.",
+    "zh": "插件代理未启用 —— 使用 DSH 网络设置。"
+   },
+   "proxyStatusEnabled": {
+    "en": "Enabled · {url}",
+    "zh": "已启用 · {url}"
+   },
+   "proxyStatusError": {
+    "en": "Config error: {message}",
+    "zh": "配置错误：{message}"
+   },
+   "proxyConfigure": {
+    "en": "Configure…",
+    "zh": "配置…"
+   },
+   "proxyDialogTitle": {
+    "en": "Proxy settings",
+    "zh": "代理设置"
+   },
+   "proxyDialogClose": {
+    "en": "Close",
+    "zh": "关闭"
+   },
+   "proxyEnabled": {
+    "en": "Route subscription requests through a proxy",
+    "zh": "让订阅相关请求走代理"
+   },
+   "proxyUrl": {
+    "en": "Proxy URL",
+    "zh": "代理地址"
+   },
+   "proxyUrlPlaceholder": {
+    "en": "http://localhost:7890",
+    "zh": "http://localhost:7890"
+   },
+   "proxyUrlHint": {
+    "en": "HTTP or HTTPS proxy only (Clash/mihomo, v2rayN…); socks is not supported.",
+    "zh": "仅支持 HTTP/HTTPS 代理（Clash/mihomo、v2rayN 等）；不支持 socks。"
+   },
+   "proxyUsername": {
+    "en": "Username (optional)",
+    "zh": "用户名（可选）"
+   },
+   "proxyUsernamePlaceholder": {
+    "en": "Proxy username",
+    "zh": "代理用户名"
+   },
+   "proxyPassword": {
+    "en": "Password",
+    "zh": "密码"
+   },
+   "proxyPasswordPlaceholder": {
+    "en": "Leave blank to keep the saved password",
+    "zh": "留空则保留已保存的密码"
+   },
+   "proxyClearPassword": {
+    "en": "Clear the saved password",
+    "zh": "清除已保存的密码"
+   },
+   "proxyBypass": {
+    "en": "Bypass hosts",
+    "zh": "绕过主机"
+   },
+   "proxyBypassPlaceholder": {
+    "en": "127.0.0.1, localhost, *.example.com",
+    "zh": "127.0.0.1, localhost, *.example.com"
+   },
+   "proxyBypassHint": {
+    "en": "Comma-separated hostnames that skip this plugin proxy and use DSH network settings.",
+    "zh": "逗号分隔的主机名，命中则跳过插件代理，使用 DSH 网络设置。"
+   },
+   "proxyTest": {
+    "en": "Test",
+    "zh": "测试"
+   },
+   "proxyTesting": {
+    "en": "Testing…",
+    "zh": "测试中…"
+   },
+   "proxyTestOk": {
+    "en": "OK · HTTP {status} · {ms} ms",
+    "zh": "成功 · HTTP {status} · {ms} ms"
+   },
+   "proxyTestOkDirect": {
+    "en": "OK (DSH network settings) · HTTP {status} · {ms} ms",
+    "zh": "成功（DSH 网络设置）· HTTP {status} · {ms} ms"
+   },
+   "proxyTestFail": {
+    "en": "Failed: {message}",
+    "zh": "失败：{message}"
+   },
+   "proxySave": {
+    "en": "Save",
+    "zh": "保存"
+   },
+   "proxyCancel": {
+    "en": "Cancel",
+    "zh": "取消"
+   },
+   "proxySaving": {
+    "en": "Saving…",
+    "zh": "保存中…"
+   },
+   "proxyLoading": {
+    "en": "Loading proxy settings…",
+    "zh": "代理设置加载中…"
+   },
+   "proxyLoadFailed": {
+    "en": "Failed to load proxy settings: {message}",
+    "zh": "代理设置加载失败：{message}"
+   },
+   "proxySaved": {
+    "en": "Saved — new requests use the updated network settings.",
+    "zh": "已保存 —— 后续请求使用更新后的网络设置。"
+   },
+   "proxySaveFailed": {
+    "en": "Save failed: {message}",
+    "zh": "保存失败：{message}"
+   },
+   "proxyNote": {
+    "en": "On DSH v0.1.3-alpha.1, prefer the host HTTP_PROXY / HTTPS_PROXY / ALL_PROXY / NO_PROXY settings and leave this plugin proxy disabled. This optional override is retained for older hosts and subscription-only routing. Disabled or bypassed requests use DSH network settings; they are not necessarily direct. Applies to token exchange, model APIs, usage and tools. Browser OAuth follows the browser/system proxy.",
+    "zh": "DSH v0.1.3-alpha.1 建议使用宿主的 HTTP_PROXY / HTTPS_PROXY / ALL_PROXY / NO_PROXY 设置，并关闭插件代理。此可选覆盖设置为旧版宿主及仅订阅请求使用独立代理的场景保留。关闭或绕过插件代理后使用 DSH 网络设置，不一定直连。作用于 token 交换、模型 API、用量和工具请求；浏览器 OAuth 使用浏览器/系统代理。"
+   }
+  }
+ }
+}

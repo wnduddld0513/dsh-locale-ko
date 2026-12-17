@@ -1,0 +1,1989 @@
+{
+ "package": "@mars-sea/dsh-commandcode-provider",
+ "version": "0.21.2",
+ "mode": "dictionaries",
+ "ui": {
+  "settings.commandcode": {
+   "openAnalytics": {
+    "en": "Usage analysis",
+    "zh": "用量分析"
+   },
+   "nav": {
+    "en": "Command Code",
+    "zh": "Command Code"
+   },
+   "title": {
+    "en": "Command Code",
+    "zh": "Command Code"
+   },
+   "intro": {
+    "en": "Account actions apply immediately; other changes need Save below. The key stays in the local credential service and is never echoed.",
+    "zh": "账户操作立即生效；其余改动点底部「保存」。密钥仅存于本机凭据服务，不回显。"
+   },
+   "apiKey": {
+    "en": "API key",
+    "zh": "API 密钥"
+   },
+   "apiKeyHint": {
+    "en": "Create one in the commandcode.ai console. Saving with this field blank keeps the stored key.",
+    "zh": "在 commandcode.ai 控制台创建。留空保存不会覆盖已存储的密钥。"
+   },
+   "apiKeySet": {
+    "en": "Configured",
+    "zh": "已配置"
+   },
+   "apiKeyUnset": {
+    "en": "Not configured",
+    "zh": "未配置"
+   },
+   "apiKeyLocked": {
+    "en": "Key provided by a read-only source",
+    "zh": "密钥由只读来源提供"
+   },
+   "apiBase": {
+    "en": "API base URL",
+    "zh": "API 地址"
+   },
+   "requestTimeoutMs": {
+    "en": "Request timeout",
+    "zh": "请求超时"
+   },
+   "requestTimeoutMsHint": {
+    "en": "Wait for the first response byte; default 300 s. The Provider API route answers only after the upstream’s first token, so raise it for a slow upstream.",
+    "zh": "等待首个字节的超时，默认 300 秒；Provider API 要等上游模型吐出第一个 token 才返回，上游慢时可调高。"
+   },
+   "streamIdleTimeoutMs": {
+    "en": "Stream idle timeout",
+    "zh": "流空闲超时"
+   },
+   "streamIdleTimeoutMsHint": {
+    "en": "How long a stalled stream counts as dead; default 300 s (long-thinking models can go quiet for minutes).",
+    "zh": "生成流停滞多久视为断连，默认 300 秒（长思考模型可能静默数分钟）。"
+   },
+   "transportMaxRetries": {
+    "en": "Transport retries",
+    "zh": "网络失败重试次数"
+   },
+   "transportMaxRetriesHint": {
+    "en": "Automatic retries after a failed connection; default 5 (~15 s in all). 0 disables them; rate limits and 5xx keep their own retries.",
+    "zh": "连接失败时自动重试的次数，默认 5 次（约 15 秒）；填 0 不重试，限流与 5xx 的重试不受影响。"
+   },
+   "offloadSeenImagesForCache": {
+    "en": "Stop replaying images already seen",
+    "zh": "已看过的图片不再重复发送"
+   },
+   "offloadSeenImagesForCacheHint": {
+    "en": "CLI transport only. Images the model already answered become text placeholders, so a new image no longer rolls back the cache; to see one again, reread or reattach it.",
+    "zh": "仅 CLI 传输。模型回复过的旧图片改用文字占位，减少新增图片时的缓存回退；重看需重新读取或附加。"
+   },
+   "advancedSettings": {
+    "en": "Advanced",
+    "zh": "高级设置"
+   },
+   "advancedSettingsHint": {
+    "en": "Privacy, web search and display options.",
+    "zh": "隐私、联网与显示选项。"
+   },
+   "groupOverriddenOne": {
+    "en": "1 customized",
+    "zh": "已自定义 1 项"
+   },
+   "groupOverriddenMany": {
+    "en": "{count} customized",
+    "zh": "已自定义 {count} 项"
+   },
+   "groupInvalid": {
+    "en": "Needs a fix",
+    "zh": "有未填好的数字"
+   },
+   "saveLocate": {
+    "en": "Show",
+    "zh": "定位"
+   },
+   "accountsSummaryOne": {
+    "en": "1 account",
+    "zh": "1 个账户"
+   },
+   "accountsSummaryMany": {
+    "en": "{count} accounts",
+    "zh": "{count} 个账户"
+   },
+   "accountsSummaryIssues": {
+    "en": "{count} need attention",
+    "zh": "{count} 个异常"
+   },
+   "visibleModelsSummary": {
+    "en": "{count} in display range",
+    "zh": "显示范围 {count} 个"
+   },
+   "visibleModelsSummaryAll": {
+    "en": "All models shown",
+    "zh": "显示全部模型"
+   },
+   "filterModelsByPlan": {
+    "en": "Hide out-of-plan models",
+    "zh": "隐藏套餐外模型"
+   },
+   "filterModelsByPlanHint": {
+    "en": "Show only models in your plan; on-demand credit accounts still see the full catalog.",
+    "zh": "只显示套餐内模型；按需余额账户仍显示全部。"
+   },
+   "webSearch": {
+    "en": "Serve dsh web search with Command Code",
+    "zh": "用 Command Code 承载联网搜索"
+   },
+   "webSearchHint": {
+    "en": "Use the same key for dsh web search. No effect while the Web search settings pin another backend.",
+    "zh": "用同一密钥承载 dsh 的 web_search；「网页搜索」里已指定其他后端时本开关不生效。"
+   },
+   "showSidebarQuota": {
+    "en": "Show the quota card in the sidebar",
+    "zh": "在侧边栏显示额度卡片"
+   },
+   "showSidebarQuotaHint": {
+    "en": "Show a plan and quota card at the bottom of the sidebar that opens the full dashboard; while off, nothing refreshes in the background.",
+    "zh": "在侧边栏底部显示套餐与额度卡片，点击打开完整仪表盘；关闭时不在后台刷新用量。"
+   },
+   "zdr": {
+    "en": "Zero data retention (ZDR)",
+    "zh": "零数据保留（ZDR）"
+   },
+   "zdrHint": {
+    "en": "Use only upstreams that retain no data and do not train on requests; availability and pricing may differ.",
+    "zh": "仅使用不留存、不训练的上游；可用模型可能更少且价格通常更高。"
+   },
+   "zdrOverridesTitle": {
+    "en": "ZDR exception models",
+    "zh": "ZDR 例外模型"
+   },
+   "zdrOverridesHint": {
+    "en": "Only applies while ZDR is on; selected models don't use ZDR.",
+    "zh": "仅 ZDR 开启时生效；选中的模型不使用 ZDR。"
+   },
+   "zdrSupportedTag": {
+    "en": "Supports ZDR",
+    "zh": "支持 ZDR"
+   },
+   "zdrUnsupportedTag": {
+    "en": "No ZDR",
+    "zh": "不支持 ZDR"
+   },
+   "accountsTitle": {
+    "en": "Accounts",
+    "zh": "账户"
+   },
+   "accountsHint": {
+    "en": "Add more accounts and requests switch to the next one when the current account hits its usage limit or its key stops working.",
+    "zh": "可以添加多个账户：当前账户达到用量限额或密钥失效时，请求会自动切换到下一个。"
+   },
+   "accountAdd": {
+    "en": "Add account",
+    "zh": "添加账户"
+   },
+   "accountDefault": {
+    "en": "Default account",
+    "zh": "默认账户"
+   },
+   "modelSearchPlaceholder": {
+    "en": "Search models…",
+    "zh": "搜索模型…"
+   },
+   "modelSearchEmpty": {
+    "en": "No matching models.",
+    "zh": "没有匹配的模型。"
+   },
+   "modelSearchClear": {
+    "en": "Clear search",
+    "zh": "清除搜索"
+   },
+   "modelSelectAll": {
+    "en": "Select all ({count})",
+    "zh": "全选当前列表（{count}）"
+   },
+   "modelDeselectAll": {
+    "en": "Deselect all ({count})",
+    "zh": "取消全选（{count}）"
+   },
+   "modelInvertSelection": {
+    "en": "Invert selection ({count})",
+    "zh": "反选当前列表（{count}）"
+   },
+   "modelGroupToggleAll": {
+    "en": "Select all",
+    "zh": "全选"
+   },
+   "modelGroupToggleNone": {
+    "en": "Deselect",
+    "zh": "取消"
+   },
+   "modelStale": {
+    "en": "Retired",
+    "zh": "已下架"
+   },
+   "modelAllowance": {
+    "en": "${amount}/mo",
+    "zh": "${amount}/月"
+   },
+   "modelAllowanceTitle": {
+    "en": "Monthly usage this model can draw, in USD. Every model shares one monthly pool — this is not extra credit on top of the plan.",
+    "zh": "该模型每月可用的额度（美元）。套餐内所有模型共用同一个月度额度池，这不是额外赠送的额度。"
+   },
+   "visibleModelsTitle": {
+    "en": "Custom display range",
+    "zh": "自定义显示范围"
+   },
+   "visibleModelsHint": {
+    "en": "Only checked models are listed; none checked shows all. Web and terminal share this.",
+    "zh": "只列出勾选的模型，都不勾选＝显示全部。网页与终端共用。"
+   },
+   "visibleModelsPick": {
+    "en": "Select models to keep…",
+    "zh": "选择要保留的模型…"
+   },
+   "visibleModelsCount": {
+    "en": "{count} model(s) selected",
+    "zh": "已选 {count} 个模型"
+   },
+   "visibleModelsCountOf": {
+    "en": "{count} of {total} models selected",
+    "zh": "已选 {count} / {total} 个模型"
+   },
+   "visibleModelsShowAll": {
+    "en": "Show all",
+    "zh": "显示全部"
+   },
+   "visibleModelsStaleHint": {
+    "en": "{count} selected model(s) are no longer in the catalog (possibly retired); other models are unaffected. Clean them up or keep them.",
+    "zh": "有 {count} 个已选模型在目录中找不到了（可能已下架），不影响其他模型；可清理或保留。"
+   },
+   "visibleModelsCleanStale": {
+    "en": "Clean stale ({count})",
+    "zh": "清理失效（{count}）"
+   },
+   "contextWindow": {
+    "en": "Custom context length",
+    "zh": "自定义上下文长度"
+   },
+   "contextWindowHint": {
+    "en": "Overrides the catalog’s context window; the context meter and auto-compaction follow it. Empty follows the catalog; 32K or 1M accepted.",
+    "zh": "覆盖目录公布的上下文窗口，影响上下文计量与自动压缩；留空跟随目录，支持 32K、1M。"
+   },
+   "contextOverridesTitle": {
+    "en": "Dedicated context length",
+    "zh": "专属上下文长度"
+   },
+   "contextOverridesHint": {
+    "en": "Set one model’s context length; it wins over the global value above. Only models in the custom display range can be picked.",
+    "zh": "为单个模型设置上下文长度，优先于上面的全局值；只能选自定义显示范围内的模型。"
+   },
+   "contextOverrideAdd": {
+    "en": "Add",
+    "zh": "添加"
+   },
+   "contextOverrideRemove": {
+    "en": "Remove this model’s context override",
+    "zh": "移除该模型的上下文覆盖"
+   },
+   "contextOverrideModel": {
+    "en": "Model",
+    "zh": "模型"
+   },
+   "contextOverrideValue": {
+    "en": "Context length",
+    "zh": "上下文长度"
+   },
+   "contextOverrideNoCatalog": {
+    "en": "The model catalog has not loaded yet; dedicated context lengths cannot be added right now.",
+    "zh": "模型目录尚未加载，暂时无法添加专属上下文长度。"
+   },
+   "contextOverrideEmpty": {
+    "en": "No overrides yet · every model follows the catalog default",
+    "zh": "暂无覆盖 · 所有模型跟随目录默认"
+   },
+   "modelNamesTitle": {
+    "en": "Custom display names",
+    "zh": "自定义显示名称"
+   },
+   "modelNamesHint": {
+    "en": "Set the name a model shows in the picker so plugins that match on the name can identify it. Leave empty to use the catalog name.",
+    "zh": "为单个模型指定选择器里显示的名称，便于按名称判断条件的插件匹配；留空沿用目录名。"
+   },
+   "modelNamesAdd": {
+    "en": "Add",
+    "zh": "添加"
+   },
+   "modelNamesRemove": {
+    "en": "Remove this model’s name",
+    "zh": "移除该模型的名称"
+   },
+   "modelNamesModel": {
+    "en": "Model",
+    "zh": "模型"
+   },
+   "modelNamesValue": {
+    "en": "Display name",
+    "zh": "显示名称"
+   },
+   "modelNamesNoCatalog": {
+    "en": "The model catalog has not loaded yet; custom display names cannot be added right now.",
+    "zh": "模型目录尚未加载，暂时无法添加自定义显示名称。"
+   },
+   "modelNamesEmpty": {
+    "en": "No custom names yet · the list uses catalog names",
+    "zh": "暂无重命名 · 列表使用目录给出的名称"
+   },
+   "listCountOne": {
+    "en": "1 item",
+    "zh": "1 项"
+   },
+   "listCountMany": {
+    "en": "{count} items",
+    "zh": "{count} 项"
+   },
+   "contextWindowTooSmall": {
+    "en": "Context length must be at least 1",
+    "zh": "上下文长度不能小于 1"
+   },
+   "contextWindowTooLarge": {
+    "en": "Context length must not exceed 10,000,000",
+    "zh": "上下文长度不能大于 10,000,000"
+   },
+   "contextWindowInvalid": {
+    "en": "Enter a valid whole-token count",
+    "zh": "请输入有效的整数 token 数"
+   },
+   "maxOutputTokens": {
+    "en": "Output limit per turn",
+    "zh": "单轮输出上限"
+   },
+   "maxOutputTokensHint": {
+    "en": "Empty derives it from the model. 0 omits the field (CLI and OpenAI only; Claude’s Messages endpoint requires it). Capped at 131,072; 64K accepted.",
+    "zh": "留空按模型推导；0＝不发送该字段（仅 CLI 与 OpenAI，Claude 的 Messages 端点必填）。上限 131072，支持 64K。"
+   },
+   "maxOutputTokensTooSmall": {
+    "en": "Output limit must be at least 0 (0 omits the field)",
+    "zh": "输出上限不能小于 0（0 表示不发送该字段）"
+   },
+   "maxOutputTokensTooLarge": {
+    "en": "Output limit must not exceed 131,072 (the gateway cap)",
+    "zh": "输出上限不能大于 131072（网关上限）"
+   },
+   "maxOutputTokensInvalid": {
+    "en": "Enter 0 or a valid whole-token count",
+    "zh": "请输入 0 或有效的整数 token 数"
+   },
+   "overridden": {
+    "en": "Customized",
+    "zh": "已自定义"
+   },
+   "helpShowFor": {
+    "en": "Show help for {label}",
+    "zh": "查看{label}说明"
+   },
+   "reset": {
+    "en": "Reset",
+    "zh": "重置"
+   },
+   "unitSeconds": {
+    "en": "s",
+    "zh": "秒"
+   },
+   "unitTokens": {
+    "en": "tokens",
+    "zh": "tokens"
+   },
+   "unitRetries": {
+    "en": "times",
+    "zh": "次"
+   },
+   "placeholderCatalog": {
+    "en": "Catalog",
+    "zh": "跟随目录"
+   },
+   "placeholderAuto": {
+    "en": "Auto",
+    "zh": "自动"
+   },
+   "invalidNumber": {
+    "en": "Invalid number",
+    "zh": "无效数字"
+   },
+   "numberTooSmall": {
+    "en": "Retries must be at least 0",
+    "zh": "重试次数不能小于 0"
+   },
+   "numberTooLarge": {
+    "en": "Retries must not exceed 50",
+    "zh": "重试次数不能大于 50"
+   },
+   "durationTooSmall": {
+    "en": "Must be at least 0.001 seconds (1 ms)",
+    "zh": "不能小于 0.001 秒（1 毫秒）"
+   },
+   "durationTooLarge": {
+    "en": "Must not exceed 3600 seconds",
+    "zh": "不能大于 3600 秒"
+   },
+   "durationInvalid": {
+    "en": "Enter seconds with at most three decimal places",
+    "zh": "请输入秒数，最多保留三位小数"
+   },
+   "readOnly": {
+    "en": "Settings are read-only.",
+    "zh": "当前配置为只读。"
+   },
+   "save": {
+    "en": "Save",
+    "zh": "保存"
+   },
+   "saving": {
+    "en": "Saving",
+    "zh": "保存中"
+   },
+   "saved": {
+    "en": "Settings saved",
+    "zh": "设置已保存"
+   },
+   "saveFailed": {
+    "en": "Save failed, please retry.",
+    "zh": "保存失败，请重试。"
+   },
+   "writeConflict": {
+    "en": "Pending fields were modified by another operation; the configuration was not written. Please review and save again.",
+    "zh": "待提交字段已被其他操作修改，配置未写入；请核对后再保存。"
+   },
+   "writeConfigUnconfirmed": {
+    "en": "Failed to save configuration; nothing was written. Please try again.",
+    "zh": "配置保存失败，未写入宿主；请稍后重试。"
+   },
+   "writeConfigUnconfirmedKey": {
+    "en": "Save failed; neither the configuration nor the key was written. Please try again.",
+    "zh": "保存失败，配置与密钥均未写入宿主；请稍后重试。"
+   },
+   "writeConfigLockTimeout": {
+    "en": "Another plugin update or write holds the configuration lock; nothing was written. Wait for it to finish and retry (if it persists, restart DSH or remove the .lock file shown below).",
+    "zh": "其他插件正在更新或有写入占用配置锁，本次未写入；请等待完成后重试（若持续出现，可重启 DSH 或删除报错中的 .lock 文件）。"
+   },
+   "writeConfigLockTimeoutKey": {
+    "en": "Another plugin update or write holds the configuration lock; neither the configuration nor the key was written. Wait for it to finish and retry (if it persists, restart DSH or remove the .lock file shown below).",
+    "zh": "其他插件正在更新或有写入占用配置锁，配置与密钥均未写入；请等待完成后重试（若持续出现，可重启 DSH 或删除报错中的 .lock 文件）。"
+   },
+   "writeConfigPermission": {
+    "en": "No write permission to the configuration file or directory (or blocked by system/security software); nothing was written. Check .dsh directory permissions and retry.",
+    "zh": "配置文件或目录无写入权限（或被系统/安全软件拦截），本次未写入；请检查 .dsh 目录权限后重试。"
+   },
+   "writeConfigPermissionKey": {
+    "en": "No write permission to the configuration file or directory (or blocked by system/security software); neither the configuration nor the key was written. Check .dsh directory permissions and retry.",
+    "zh": "配置文件或目录无写入权限（或被系统/安全软件拦截），配置与密钥均未写入；请检查 .dsh 目录权限后重试。"
+   },
+   "writeConfigOverridden": {
+    "en": "This setting is overridden by a home patch or command-line option and cannot be changed here. Update the higher-priority config and retry.",
+    "zh": "该配置正被全局配置或启动参数覆盖，无法在当前页面修改；请先调整上层配置后重试。"
+   },
+   "writeConfigOverriddenKey": {
+    "en": "This setting is overridden by a home patch or command-line option; neither the configuration nor the key was written. Update the higher-priority config and retry.",
+    "zh": "该配置正被全局配置或启动参数覆盖，配置与密钥均未写入；请先调整上层配置后重试。"
+   },
+   "writeConfigReloaded": {
+    "en": "The plugin or configuration entry just reloaded; nothing was written. Refresh the page and retry.",
+    "zh": "插件或配置项刚发生重载，本次未写入；请刷新页面后重试。"
+   },
+   "writeConfigReloadedKey": {
+    "en": "The plugin or configuration entry just reloaded; neither the configuration nor the key was written. Refresh the page and retry.",
+    "zh": "插件或配置项刚发生重载，配置与密钥均未写入；请刷新页面后重试。"
+   },
+   "writeHostError": {
+    "en": "Host returned: {message}",
+    "zh": "宿主返回：{message}"
+   },
+   "writeConfigSaved": {
+    "en": "Configuration saved.",
+    "zh": "配置已保存。"
+   },
+   "writeKeyNotIssued": {
+    "en": "The key operation has not been issued; please review and retry.",
+    "zh": "密钥操作尚未发出；请核对后重试。"
+   },
+   "writeKeyUnconfirmed": {
+    "en": "The key operation was not confirmed; please review and retry manually.",
+    "zh": "密钥操作未获确认；请核对后手动重试。"
+   },
+   "writeKeyConfirmed": {
+    "en": "The key operation on the original reference has been confirmed.",
+    "zh": "原引用的密钥操作已获确认。"
+   },
+   "writeTargetBefore": {
+    "en": "The default key slot changed, so this key change was not issued. Check the current target and retry.",
+    "zh": "默认密钥的目标槽位已变更，本次密钥修改未发出；请确认当前账户后重试。"
+   },
+   "writeTargetAfter": {
+    "en": "The key change was issued to the previous slot, then the default slot changed. Please check both slots.",
+    "zh": "旧密钥槽位的修改已发出，但默认密钥槽位随后发生变更；请核对新旧两个槽位。"
+   },
+   "writeClosed": {
+    "en": "The page closed or reloaded; unissued operations were cancelled. Confirmed changes are kept.",
+    "zh": "页面已关闭或刷新，尚未发出的操作已取消；已完成保存的修改仍保留。"
+   },
+   "writeCleanupPending": {
+    "en": "The account change was saved, but old-key cleanup has not finished yet. Please retry cleanup.",
+    "zh": "账号修改已保存，旧密钥的清理尚未完成，请点重试清理。"
+   },
+   "writeRefreshFailed": {
+    "en": "Key status refresh failed; confirmed writes remain valid.",
+    "zh": "密钥状态刷新失败；已获确认的写入仍有效。"
+   },
+   "writeRefreshRetry": {
+    "en": "Refresh key status only",
+    "zh": "仅刷新密钥状态"
+   },
+   "writeStateUnknown": {
+    "en": "Key status not yet confirmed",
+    "zh": "密钥状态尚未确认"
+   },
+   "writeCredentialRefNote": {
+    "en": "(original ref: {ref})",
+    "zh": "（原引用：{ref}）"
+   },
+   "unsavedChanges": {
+    "en": "You have unsaved changes",
+    "zh": "有未保存的更改"
+   },
+   "saveInvalid": {
+    "en": "Fix the highlighted field before saving",
+    "zh": "有字段填写不正确，修正后才能保存"
+   },
+   "discard": {
+    "en": "Discard",
+    "zh": "放弃"
+   },
+   "cancel": {
+    "en": "Cancel",
+    "zh": "取消"
+   },
+   "show": {
+    "en": "Show",
+    "zh": "显示"
+   },
+   "hide": {
+    "en": "Hide",
+    "zh": "隐藏"
+   },
+   "usageRefresh": {
+    "en": "Refresh",
+    "zh": "刷新"
+   },
+   "usageRefreshing": {
+    "en": "Refreshing…",
+    "zh": "刷新中…"
+   },
+   "usageLoading": {
+    "en": "Fetching account usage…",
+    "zh": "正在获取账户用量…"
+   },
+   "usageError": {
+    "en": "Could not fetch usage",
+    "zh": "用量获取失败"
+   },
+   "usageRequests": {
+    "en": "Requests",
+    "zh": "请求"
+   },
+   "usageFailed": {
+    "en": "failed",
+    "zh": "失败"
+   },
+   "usageSuccessRate": {
+    "en": "Success rate",
+    "zh": "成功率"
+   },
+   "usageCost": {
+    "en": "Spend",
+    "zh": "花费"
+   },
+   "usageCompleted": {
+    "en": "Completed",
+    "zh": "成功"
+   },
+   "usageBillingPeriod": {
+    "en": "Official billing-period usage",
+    "zh": "官方账期用量"
+   },
+   "usageToday": {
+    "en": "Today",
+    "zh": "今日"
+   },
+   "usageTodaySpend": {
+    "en": "Today's spend",
+    "zh": "今日花费"
+   },
+   "usagePeriodSection": {
+    "en": "Period",
+    "zh": "本账期"
+   },
+   "usageTokens": {
+    "en": "Tokens",
+    "zh": "Token"
+   },
+   "usageTokensIn": {
+    "en": "in",
+    "zh": "入"
+   },
+   "usageTokensOut": {
+    "en": "out",
+    "zh": "出"
+   },
+   "usagePurchased": {
+    "en": "Purchased",
+    "zh": "已购"
+   },
+   "usageFree": {
+    "en": "Free",
+    "zh": "赠送"
+   },
+   "usageFiveHour": {
+    "en": "5-hour window",
+    "zh": "5 小时窗口"
+   },
+   "usageWeekly": {
+    "en": "Weekly window",
+    "zh": "每周窗口"
+   },
+   "usageMonthlyLeft": {
+    "en": "Monthly left",
+    "zh": "月额度剩余"
+   },
+   "usageMonthlyDepleted": {
+    "en": "Monthly credit is used up; purchased and free credit can no longer be spent.",
+    "zh": "月额度已用完，已购与赠送余额将无法使用。"
+   },
+   "usageExceeded": {
+    "en": "Exceeded",
+    "zh": "已超限"
+   },
+   "usageReset": {
+    "en": "Resets",
+    "zh": "重置于"
+   },
+   "usagePartial": {
+    "en": "Some endpoint data unavailable",
+    "zh": "部分端点数据不可用"
+   },
+   "usageKeyInvalid": {
+    "en": "API key invalid or expired",
+    "zh": "API 密钥无效或已过期"
+   },
+   "usageKeyInvalidHint": {
+    "en": "The server rejects every request (401). Check the key configured for this account, or generate a new one in the commandcode.ai console.",
+    "zh": "服务端拒绝了全部请求（401）。请检查该账户配置的密钥，或到 commandcode.ai 控制台重新生成。"
+   },
+   "usageServiceUnavailable": {
+    "en": "The Command Code service is temporarily unavailable",
+    "zh": "Command Code 服务暂时不可用"
+   },
+   "usageServiceUnavailableHint": {
+    "en": "The server returned errors (5xx); try Refresh again later.",
+    "zh": "服务端返回了错误（5xx），稍后点击刷新重试。"
+   },
+   "usageNetworkError": {
+    "en": "Could not reach the Command Code service",
+    "zh": "无法连接 Command Code 服务"
+   },
+   "usageNetworkHint": {
+    "en": "No request reached the server. Check your network connection or the service address in the plugin configuration.",
+    "zh": "所有请求都没有到达服务端。请检查网络连接或插件配置中的服务地址。"
+   },
+   "usageInvalidResponse": {
+    "en": "Could not read the Command Code response",
+    "zh": "Command Code 响应无法读取"
+   },
+   "usageInvalidResponseHint": {
+    "en": "Responses arrived, but reading or parsing their bodies failed. Details below distinguish timeouts, interrupted reads, and invalid formats. Try Refresh again.",
+    "zh": "已收到响应，但正文读取或解析失败。下方详情可区分读取超时、中断与格式异常；可先点击刷新重试。"
+   },
+   "usageUpdated": {
+    "en": "Updated",
+    "zh": "更新于"
+   },
+   "usagePeriodEnd": {
+    "en": "Period ends",
+    "zh": "账期截止"
+   },
+   "usageActive": {
+    "en": "Active",
+    "zh": "当前使用"
+   },
+   "usageCooldown": {
+    "en": "Cooling down",
+    "zh": "限额冷却中"
+   },
+   "usageInvalidKey": {
+    "en": "Invalid key",
+    "zh": "密钥无效"
+   },
+   "usageUnconfigured": {
+    "en": "No API key configured for this account yet.",
+    "zh": "该账户尚未配置 API 密钥。"
+   },
+   "pluginDetails": {
+    "en": "Plugin details",
+    "zh": "插件详情"
+   },
+   "pluginUpdateTo": {
+    "en": "Update to v{version}",
+    "zh": "更新到 v{version}"
+   },
+   "pluginReleaseNotes": {
+    "en": "See v{version} release notes",
+    "zh": "查看 v{version} 发布说明"
+   },
+   "pluginSaveBeforeUpdate": {
+    "en": "Save or discard your settings changes before updating.",
+    "zh": "更新前请先保存或放弃设置修改。"
+   },
+   "pluginAccountBusyBeforeUpdate": {
+    "en": "Finish or cancel the current account operation before updating.",
+    "zh": "请先完成或取消正在进行的账号操作。"
+   },
+   "pluginNavigationFailed": {
+    "en": "Could not open plugin details. Try again.",
+    "zh": "暂时无法打开插件详情，请重试。"
+   },
+   "pluginUpdateTitle": {
+    "en": "Update Command Code from v{from} to v{version}",
+    "zh": "将 Command Code 从 v{from} 更新到 v{version}"
+   },
+   "pluginUpdateDescription": {
+    "en": "DSH will try {registry} first. This settings page may disappear during the update. If the plugin does not return, reinstall it from Plugins in the sidebar.",
+    "zh": "DSH 将优先使用 {registry}。更新期间此设置页可能暂时消失；若未恢复，可从侧栏「插件」重新安装。"
+   },
+   "pluginUpdateDefaultRegistry": {
+    "en": "the default npm registry",
+    "zh": "默认 npm 源"
+   },
+   "pluginUpdateConfirm": {
+    "en": "Confirm update",
+    "zh": "确认更新"
+   },
+   "pluginUpdateChecking": {
+    "en": "Checking v{version}…",
+    "zh": "正在检查 v{version}…"
+   },
+   "pluginUpdateRemoving": {
+    "en": "Removing the current version…",
+    "zh": "正在卸载当前版本…"
+   },
+   "pluginUpdateInstalling": {
+    "en": "Installing v{version}…",
+    "zh": "正在安装 v{version}…"
+   },
+   "pluginUpdateRestoring": {
+    "en": "The update failed. Restoring the previous version…",
+    "zh": "更新失败，正在恢复原版本…"
+   },
+   "pluginUpdateApplied": {
+    "en": "Updated to v{version}.",
+    "zh": "已更新到 v{version}。"
+   },
+   "pluginUpdateRestart": {
+    "en": "Installed v{version}. Restart DSH to apply the update.",
+    "zh": "已安装 v{version}，重启 DSH 后生效。"
+   },
+   "pluginUpdateOverridden": {
+    "en": "Installed v{version}. Higher-priority settings control its activation. See plugin details.",
+    "zh": "已安装 v{version}。运行状态受更高优先级配置控制，请查看插件详情。"
+   },
+   "pluginUpdateRestored": {
+    "en": "The update failed and v{from} was reinstalled.",
+    "zh": "更新失败，已重新安装 v{from}。"
+   },
+   "pluginUpdateRestoreFailed": {
+    "en": "The update and restore both failed. Check the installation in Plugins in the sidebar.",
+    "zh": "更新和恢复均失败，请在侧栏「插件」核对安装状态。"
+   },
+   "pluginUpdateFailed": {
+    "en": "Could not update to v{version}. See plugin details for available versions.",
+    "zh": "未能更新到 v{version}，请在插件详情查看可用版本。"
+   },
+   "pluginUpdateUnknown": {
+    "en": "The update result is unknown. Check the installed version in plugin details before trying again.",
+    "zh": "更新结果未确认，请先在插件详情核对已安装版本。"
+   },
+   "pluginUpdateStartFailed": {
+    "en": "Could not start the update. Check plugin details and try again.",
+    "zh": "未能开始更新，请核对插件详情后重试。"
+   },
+   "loginTitle": {
+    "en": "Sign in to fetch a key",
+    "zh": "通过官方登录获取密钥"
+   },
+   "loginHintIdle": {
+    "en": "Alternatively, sign in to fetch and store a key automatically.",
+    "zh": "也可通过网页授权自动获取并保存密钥。"
+   },
+   "loginButton": {
+    "en": "Sign in to Command Code",
+    "zh": "登录 Command Code"
+   },
+   "loginStarting": {
+    "en": "Starting the local callback server…",
+    "zh": "正在启动本地回调服务…"
+   },
+   "loginWaiting": {
+    "en": "Waiting for authorization in your browser. If the page did not open automatically, use the authorization link.",
+    "zh": "等待在浏览器中完成授权；若页面未自动打开，请点击授权链接。"
+   },
+   "loginOpenLink": {
+    "en": "Open the authorization page",
+    "zh": "打开授权页面"
+   },
+   "loginCancel": {
+    "en": "Cancel sign-in",
+    "zh": "取消登录"
+   },
+   "loginSuccess": {
+    "en": "Signed in as",
+    "zh": "已登录为"
+   },
+   "loginUnavailable": {
+    "en": "Sign-in is unavailable in this environment; paste the API key instead.",
+    "zh": "此环境暂不支持登录流程，请手动粘贴密钥。"
+   },
+   "loginDenied": {
+    "en": "Authorization was denied. Try again or paste the key manually.",
+    "zh": "授权被拒绝。可重试，或手动粘贴密钥。"
+   },
+   "loginTimeout": {
+    "en": "Sign-in timed out before browser authorization finished. Please retry.",
+    "zh": "登录超时：未在规定时间内完成浏览器授权，请重试。"
+   },
+   "loginInvalidKey": {
+    "en": "The delivered key failed validation (401). Try again or paste it manually.",
+    "zh": "获取到的密钥未通过校验（401），请重试或手动粘贴。"
+   },
+   "loginNetwork": {
+    "en": "Could not reach the Command Code service to validate the key; check your network and retry.",
+    "zh": "无法连接 Command Code 服务校验密钥，请检查网络后重试。"
+   },
+   "loginStoreFailed": {
+    "en": "Signed in, but the key could not be stored in the local credential store; please paste it manually.",
+    "zh": "登录成功，但无法将密钥写入本机凭据库，请手动复制并粘贴密钥。"
+   },
+   "loginCancelled": {
+    "en": "Sign-in cancelled.",
+    "zh": "登录已取消。"
+   },
+   "loginTargetChangedAfterWrite": {
+    "en": "The key was stored for the original account, but the login target changed. Check that account and sign in again.",
+    "zh": "凭据已写入原引用，但登录目标已变更。请核对原账号并重新登录。"
+   },
+   "loginTargetChanged": {
+    "en": "The gateway or credential reference changed. Please sign in again.",
+    "zh": "网关或凭据引用已变更，请重新登录。"
+   },
+   "loginFailedGeneric": {
+    "en": "Sign-in failed; try again or paste the key manually.",
+    "zh": "登录失败，请重试或手动粘贴密钥。"
+   },
+   "cardTitle": {
+    "en": "Command Code",
+    "zh": "Command Code"
+   },
+   "cardRouteActive": {
+    "en": "Active",
+    "zh": "已启用"
+   },
+   "cardLoadingHint": {
+    "en": "Loading the Command Code configuration…",
+    "zh": "正在读取 Command Code 配置…"
+   },
+   "cardRegistrationHint": {
+    "en": "This card is contributed by the Command Code plugin and is waiting for the settings page to finish assembling.",
+    "zh": "此卡片由 Command Code 插件提供，正在等待设置页装配，稍后即可显示完整内容。"
+   },
+   "accountsRotationHint": {
+    "en": "When the current account hits its limit or its key stops working, requests switch to the next usable account in list order.",
+    "zh": "当前账户达到限额或密钥失效时，请求会按列表顺序切换到下一个可用账户。"
+   },
+   "accountModeAuto": {
+    "en": "Mode: switch automatically (list order)",
+    "zh": "使用方式：自动切换（按列表顺序）"
+   },
+   "accountModePinned": {
+    "en": "Mode: pinned to \"{name}\", still switching when it is unavailable",
+    "zh": "使用方式：固定使用「{name}」，不可用时仍会自动切换"
+   },
+   "accountStatusPinned": {
+    "en": "Pinned",
+    "zh": "已固定"
+   },
+   "accountActions": {
+    "en": "Account actions",
+    "zh": "账户操作"
+   },
+   "accountActionPin": {
+    "en": "Pin this account",
+    "zh": "固定使用此账户"
+   },
+   "accountActionUnpin": {
+    "en": "Switch automatically",
+    "zh": "恢复自动切换"
+   },
+   "accountActionLogin": {
+    "en": "Sign in for a new key",
+    "zh": "网页登录获取新密钥"
+   },
+   "accountActionKey": {
+    "en": "Paste a new key",
+    "zh": "粘贴新密钥"
+   },
+   "accountActionRename": {
+    "en": "Rename",
+    "zh": "重命名"
+   },
+   "accountActionClearKey": {
+    "en": "Delete key",
+    "zh": "删除密钥"
+   },
+   "accountActionRemove": {
+    "en": "Remove account",
+    "zh": "移除账户"
+   },
+   "accountRemoveConfirm": {
+    "en": "Remove \"{name}\"? Its stored key and model-binding settings are deleted with it.",
+    "zh": "移除「{name}」？它保存的密钥和模型绑定设置会一起删除。"
+   },
+   "accountClearKeyConfirm": {
+    "en": "Delete the default account's stored key? The provider then falls back to the environment or the official CLI sign-in.",
+    "zh": "删除默认账户保存的密钥？之后会回退到环境变量或官方 CLI 的登录信息。"
+   },
+   "accountConfirmRemove": {
+    "en": "Remove",
+    "zh": "移除"
+   },
+   "accountConfirmClear": {
+    "en": "Delete",
+    "zh": "删除"
+   },
+   "accountApply": {
+    "en": "Apply",
+    "zh": "确定"
+   },
+   "accountNoKeyHint": {
+    "en": "No key yet: sign in through the browser, or paste an API key created in the commandcode.ai console.",
+    "zh": "还没有密钥：通过网页登录自动获取，或粘贴在 commandcode.ai 控制台创建的 API 密钥。"
+   },
+   "accountAddHint": {
+    "en": "Sign-in opens the Command Code authorization page and adds the account once you approve; you can also paste an API key.",
+    "zh": "网页登录会打开 Command Code 授权页，授权完成后账户自动添加；也可以直接粘贴 API 密钥。"
+   },
+   "accountAddLogin": {
+    "en": "Sign in",
+    "zh": "网页登录"
+   },
+   "accountAddPaste": {
+    "en": "Paste key",
+    "zh": "粘贴密钥"
+   },
+   "accountAddConfirm": {
+    "en": "Add",
+    "zh": "添加"
+   },
+   "accountAddCancel": {
+    "en": "Cancel setup",
+    "zh": "取消开通"
+   },
+   "accountAddStart": {
+    "en": "Start sign-in",
+    "zh": "开始登录"
+   },
+   "accountAddMethod": {
+    "en": "Method",
+    "zh": "添加方式"
+   },
+   "accountAddLinkHint": {
+    "en": "If the sign-in page did not open automatically, use the link below.",
+    "zh": "若登录页面未自动打开，请点击下方链接。"
+   },
+   "accountAddOpenLink": {
+    "en": "Open the sign-in page",
+    "zh": "打开浏览器登录"
+   },
+   "accountNamePlaceholder": {
+    "en": "Name (optional; sign-in uses the account name)",
+    "zh": "备注名（可选，网页登录时默认使用账户名）"
+   },
+   "accountNameN": {
+    "en": "Account {n}",
+    "zh": "账户 {n}"
+   },
+   "accountNameSaveRetry": {
+    "en": "Retry saving the name",
+    "zh": "重试保存名称"
+   },
+   "accountNameAcceptExisting": {
+    "en": "Accept the existing name",
+    "zh": "接受已有名称"
+   },
+   "accountKeyPlaceholder": {
+    "en": "Paste an API key",
+    "zh": "粘贴 API 密钥"
+   },
+   "accountOpFailed": {
+    "en": "The account change did not complete. Try again.",
+    "zh": "账户操作未能完成，请重试。"
+   },
+   "accountCleanupPending": {
+    "en": "The account was removed, but credential cleanup is still pending. Retry without affecting other accounts.",
+    "zh": "账户已移除，但有密钥尚未清理。可重试，不影响其他账户。"
+   },
+   "accountCleanupRetry": {
+    "en": "Retry credential cleanup",
+    "zh": "重试清理密钥"
+   },
+   "accountEnrollmentCleanupRetry": {
+    "en": "Retry cleanup",
+    "zh": "重试清理"
+   },
+   "accountRefSeparator": {
+    "en": ": ",
+    "zh": "："
+   },
+   "accountModels": {
+    "en": "Model binding",
+    "zh": "模型绑定"
+   },
+   "accountModelsHint": {
+    "en": "Automatically switches to this account when one of those models is used",
+    "zh": "当使用所选模型时自动切换到当前账户"
+   },
+   "accountModelOwner": {
+    "en": "on {name}",
+    "zh": "属于 {name}"
+   },
+   "modelPick": {
+    "en": "Choose models…",
+    "zh": "选择模型…"
+   },
+   "modelCount": {
+    "en": "{count} models selected",
+    "zh": "已选 {count} 个模型"
+   },
+   "modelCatalogFailed": {
+    "en": "The model catalog could not be loaded; saved settings still apply.",
+    "zh": "模型目录获取失败，暂时无法选择模型；已保存的设置仍会生效。"
+   },
+   "modelsTitle": {
+    "en": "Model display",
+    "zh": "模型显示配置"
+   },
+   "contextTitle": {
+    "en": "Context",
+    "zh": "上下文配置"
+   },
+   "privacyTitle": {
+    "en": "Privacy & security",
+    "zh": "隐私与安全"
+   },
+   "enrollmentCreating": {
+    "en": "Creating the account",
+    "zh": "正在创建账号"
+   },
+   "enrollmentWaiting": {
+    "en": "Waiting for the browser sign-in",
+    "zh": "等待浏览器登录"
+   },
+   "enrollmentWriting": {
+    "en": "Saving the credential",
+    "zh": "正在保存凭据"
+   },
+   "enrollmentNaming": {
+    "en": "Signed in. Saving the name",
+    "zh": "账号已登录，正在保存名称"
+   },
+   "enrollmentNameFailed": {
+    "en": "Signed in, but saving the name failed. Retry, or accept the existing name.",
+    "zh": "账号已登录，名称保存失败，请重试或接受已有名称"
+   },
+   "enrollmentFinished": {
+    "en": "Account setup complete",
+    "zh": "账号开通完成"
+   },
+   "enrollmentCancelling": {
+    "en": "Waiting for the write to finish, then cleaning up",
+    "zh": "正在等待写入结束并清理"
+   },
+   "enrollmentCancelled": {
+    "en": "Cancelled",
+    "zh": "已取消"
+   },
+   "enrollmentCancelledCleaned": {
+    "en": "Cancelled and cleaned up",
+    "zh": "已取消并清理"
+   },
+   "enrollmentFailed": {
+    "en": "Account setup failed. No account was created.",
+    "zh": "账号开通失败，未创建账号"
+   },
+   "enrollmentTargetChanged": {
+    "en": "The gateway, temporary account, or credential changed. Check the account and sign in again.",
+    "zh": "网关、临时账号或凭据已变更，请核对账号后重新登录。"
+   },
+   "enrollmentFailedCleaned": {
+    "en": "Setup failed; the temporary account was cleaned up.",
+    "zh": "开通失败，已清理临时账号"
+   },
+   "enrollmentCleanupPending": {
+    "en": "Temporary account cleanup is not finished. Please retry.",
+    "zh": "临时账号清理未完成，请点击重试"
+   },
+   "enrollmentCleanupFailed": {
+    "en": "Temporary account cleanup failed. Please retry.",
+    "zh": "临时账号清理失败，请点击重试"
+   },
+   "enrollmentRecordNaming": {
+    "en": "Signed-in account waiting for its name to be confirmed",
+    "zh": "已登录账号等待确认名称"
+   },
+   "enrollmentRecordCleanup": {
+    "en": "The previous account setup did not finish cleanup. Please retry.",
+    "zh": "上次账号添加未完成清理，请点击重试"
+   },
+   "enrollmentBeginFailed": {
+    "en": "The account setup request failed. Check the connection and retry.",
+    "zh": "账号开通请求失败，请检查连接后重试"
+   },
+   "enrollmentCancelUnconfirmed": {
+    "en": "The cancel request was not confirmed. After reconnecting, check the account list.",
+    "zh": "取消请求暂未收到确认；恢复连接后请检查账户列表"
+   },
+   "enrollmentNameRequestFailed": {
+    "en": "Saving the name failed. Retry, or accept the existing name.",
+    "zh": "名称保存失败，请重试或接受已有名称"
+   },
+   "enrollmentCleanupRequestFailed": {
+    "en": "The cleanup request failed. Check the connection and retry.",
+    "zh": "收尾请求失败，请检查连接后重试"
+   },
+   "enrollmentDisconnected": {
+    "en": "The connection dropped while the host finishes cleanup. After reconnecting, check the account list.",
+    "zh": "连接已断开，后台仍在处理收尾；恢复连接后请检查账户列表"
+   },
+   "enrollmentHostUnavailable": {
+    "en": "The host could not complete the account setup. Check the connection and write permissions.",
+    "zh": "宿主无法完成账号开通，请检查连接与写入权限"
+   },
+   "enrollmentStatusUnavailable": {
+    "en": "Setup status is unavailable; waiting to reconnect.",
+    "zh": "开通状态暂不可用，正在等待重新连接"
+   }
+  },
+  "panel.commandcode": {
+   "analyticsNav": {
+    "en": "Model analysis",
+    "zh": "模型分析"
+   },
+   "quotaNav": {
+    "en": "Account quota",
+    "zh": "账号额度"
+   },
+   "analysisRecent": {
+    "en": "Recent sessions",
+    "zh": "最近会话"
+   },
+   "analysisRange": {
+    "en": "Date range",
+    "zh": "指定时间"
+   },
+   "analysisLimit": {
+    "en": "Session count",
+    "zh": "会话数量"
+   },
+   "analysisFrom": {
+    "en": "Start date",
+    "zh": "开始日期"
+   },
+   "analysisTo": {
+    "en": "End date",
+    "zh": "结束日期"
+   },
+   "analysisApply": {
+    "en": "Read statistics",
+    "zh": "读取统计"
+   },
+   "analysisLoading": {
+    "en": "正在读取历史记录…",
+    "zh": "正在读取历史记录…"
+   },
+   "analysisUnavailable": {
+    "en": "宿主未提供历史查询服务，无法统计关闭后的会话。",
+    "zh": "宿主未提供历史查询服务，无法统计关闭后的会话。"
+   },
+   "analysisEmpty": {
+    "en": "所选范围内没有 Command Code 请求记录。",
+    "zh": "所选范围内没有 Command Code 请求记录。"
+   },
+   "analysisInvalid": {
+    "en": "请输入 1–100 个会话，或不超过 366 天的有效日期范围。",
+    "zh": "请输入 1–100 个会话，或不超过 366 天的有效日期范围。"
+   },
+   "analysisScope": {
+    "en": "Scope",
+    "zh": "统计范围"
+   },
+   "analysisScanned": {
+    "en": "Sessions read",
+    "zh": "已读取会话"
+   },
+   "analysisMatched": {
+    "en": "Sessions with requests",
+    "zh": "含请求会话"
+   },
+   "analysisUnreadable": {
+    "en": "Read failures",
+    "zh": "读取失败"
+   },
+   "analysisSkipped": {
+    "en": "Skipped",
+    "zh": "已跳过"
+   },
+   "analysisPartial": {
+    "en": "结果不完整：历史超过读取上限，或部分记录不可读。金额只覆盖已读取且可计价的请求。",
+    "zh": "结果不完整：历史超过读取上限，或部分记录不可读。金额只覆盖已读取且可计价的请求。"
+   },
+   "analysisCatalog": {
+    "en": "模型目录暂不可用，历史统计仍可查看。",
+    "zh": "模型目录暂不可用，历史统计仍可查看。"
+   },
+   "analysisUnpriced": {
+    "en": "部分请求缺少用量或价格，金额与词元仅为已知小计。展开明细可查看样本覆盖。",
+    "zh": "部分请求缺少用量或价格，金额与词元仅为已知小计。展开明细可查看样本覆盖。"
+   },
+   "analysisOverview": {
+    "en": "Usage overview",
+    "zh": "用量总览"
+   },
+   "analysisSections": {
+    "en": "Analysis sections",
+    "zh": "分析内容"
+   },
+   "analysisHistory": {
+    "en": "Recorded usage",
+    "zh": "历史用量"
+   },
+   "analysisSimulation": {
+    "en": "Price simulation",
+    "zh": "价格试算"
+   },
+   "analysisByModel": {
+    "en": "Model usage comparison",
+    "zh": "模型用量比较"
+   },
+   "analysisModelHint": {
+    "en": "Bars show each share of the known cost subtotal; expand for details.",
+    "zh": "比例条表示占已知成本小计的份额；展开查看明细。"
+   },
+   "analysisIntro": {
+    "en": "Review recorded usage and compare model cost and response times.",
+    "zh": "查看历史用量，比较模型成本与响应表现。"
+   },
+   "analysisModel": {
+    "en": "Model",
+    "zh": "模型"
+   },
+   "analysisCostShare": {
+    "en": "Known cost / share",
+    "zh": "已知成本 / 占比"
+   },
+   "analysisNoShare": {
+    "en": "无占比",
+    "zh": "无占比"
+   },
+   "analysisShareHint": {
+    "en": "Share of the known cost subtotal",
+    "zh": "占全部已知成本小计"
+   },
+   "analysisSimulationHeading": {
+    "en": "Price simulation for the same workload",
+    "zh": "相同工作量价格试算"
+   },
+   "analysisSimulationHint": {
+    "en": "Differences use all selected recorded requests repriced at current rates as the baseline. Negative means lower cost; only complete coverage is compared.",
+    "zh": "差额以所选历史全部请求的当前价估算为基准；负数表示成本更低，仅比较完整覆盖的相同工作量。"
+   },
+   "analysisSimulationCost": {
+    "en": "Simulated cost",
+    "zh": "试算成本"
+   },
+   "analysisCoverage": {
+    "en": "Priced coverage",
+    "zh": "计价覆盖"
+   },
+   "analysisUsd": {
+    "en": "USD",
+    "zh": "美元"
+   },
+   "analysisTokenUnit": {
+    "en": "tokens",
+    "zh": "词元"
+   },
+   "analysisScenarioMonthly": {
+    "en": "30-day estimate",
+    "zh": "折算 30 天"
+   },
+   "analysisDifference": {
+    "en": "vs. recorded baseline",
+    "zh": "较历史基准"
+   },
+   "analysisBaseline": {
+    "en": "Recorded cost baseline",
+    "zh": "历史成本基准"
+   },
+   "analysisZeroBaseline": {
+    "en": "基准为零，不计算比例",
+    "zh": "基准为零，不计算比例"
+   },
+   "analysisNeedRange": {
+    "en": "请选择日期范围",
+    "zh": "请选择日期范围"
+   },
+   "analysisShortRange": {
+    "en": "观察范围不足一天",
+    "zh": "观察范围不足一天"
+   },
+   "analysisIncomplete": {
+    "en": "历史读取不完整",
+    "zh": "历史读取不完整"
+   },
+   "analysisNoRequests": {
+    "en": "没有请求记录",
+    "zh": "没有请求记录"
+   },
+   "analysisScenarioExcluded": {
+    "en": "存在超上下文请求",
+    "zh": "存在超上下文请求"
+   },
+   "analysisScenarioUnpriced": {
+    "en": "存在未知用量或价格",
+    "zh": "存在未知用量或价格"
+   },
+   "analysisBaselineUnpriced": {
+    "en": "历史基准未全部计价",
+    "zh": "历史基准未全部计价"
+   },
+   "analysisCost": {
+    "en": "Known cost · USD",
+    "zh": "已知成本 · 美元"
+   },
+   "analysisRequests": {
+    "en": "Model requests",
+    "zh": "模型请求"
+   },
+   "analysisSessionCount": {
+    "en": "Sessions",
+    "zh": "会话数"
+   },
+   "analysisResponse": {
+    "en": "Mean response",
+    "zh": "平均响应"
+   },
+   "analysisFirstToken": {
+    "en": "Mean first token",
+    "zh": "平均首词元"
+   },
+   "analysisSpeed": {
+    "en": "Output speed",
+    "zh": "输出速度"
+   },
+   "analysisSeconds": {
+    "en": "s",
+    "zh": "秒"
+   },
+   "analysisSpeedUnit": {
+    "en": "tokens/s",
+    "zh": "词元/秒"
+   },
+   "analysisPriced": {
+    "en": "Priced requests",
+    "zh": "计价请求"
+   },
+   "analysisTimed": {
+    "en": "Response samples",
+    "zh": "响应样本"
+   },
+   "analysisFirstTokenSamples": {
+    "en": "First-token samples",
+    "zh": "首词元样本"
+   },
+   "analysisDecodeSamples": {
+    "en": "Decode samples",
+    "zh": "解码样本"
+   },
+   "analysisUsageSamples": {
+    "en": "Usage samples",
+    "zh": "用量样本"
+   },
+   "analysisAverage": {
+    "en": "Per session",
+    "zh": "每会话均摊"
+   },
+   "analysisMissing": {
+    "en": "无数据",
+    "zh": "无数据"
+   },
+   "analysisDetails": {
+    "en": "View aggregate details",
+    "zh": "查看汇总明细"
+   },
+   "analysisTokens": {
+    "en": "Tokens and cache",
+    "zh": "词元与缓存"
+   },
+   "analysisInput": {
+    "en": "Uncached input",
+    "zh": "未缓存输入"
+   },
+   "analysisOutput": {
+    "en": "Output",
+    "zh": "输出"
+   },
+   "analysisCacheRead": {
+    "en": "Cache read",
+    "zh": "缓存读取"
+   },
+   "analysisCacheWrite": {
+    "en": "Cache write",
+    "zh": "缓存写入"
+   },
+   "analysisOutcome": {
+    "en": "Request outcomes",
+    "zh": "请求状态"
+   },
+   "analysisCompleted": {
+    "en": "Completed",
+    "zh": "完成"
+   },
+   "analysisFailed": {
+    "en": "Failed",
+    "zh": "失败"
+   },
+   "analysisRetries": {
+    "en": "Host retries",
+    "zh": "宿主重试"
+   },
+   "analysisCancelled": {
+    "en": "Cancelled",
+    "zh": "取消"
+   },
+   "analysisUnknown": {
+    "en": "Unknown outcome",
+    "zh": "未知状态"
+   },
+   "analysisSamples": {
+    "en": "Samples",
+    "zh": "统计样本"
+   },
+   "analysisSessionCost": {
+    "en": "Sessions and cost",
+    "zh": "会话与成本"
+   },
+   "analysisMonthly": {
+    "en": "30-day extrapolation from this range",
+    "zh": "按该时间段折算 30 天"
+   },
+   "analysisMonthlyHint": {
+    "en": "Requires a complete, fully priced date range spanning at least one day.",
+    "zh": "仅完整、全部计价且跨度至少一天的日期范围提供折算。"
+   },
+   "analysisRules": {
+    "en": "Statistics and simulation notes",
+    "zh": "统计口径与试算说明"
+   },
+   "analysisShortBasis": {
+    "en": "Estimated at current prices, not an invoice. Missing usage and timing stay unknown.",
+    "zh": "按当前价格估算，非历史账单。缺失用量与耗时不会补零。"
+   },
+   "analysisBasis": {
+    "en": "Repriced with the current snapshot; not an invoice. Excludes subscriptions and top-ups. Tokens are not account credits. Requests have no task boundaries; no task quality or intelligence scores. Missing usage and timing stay unknown.",
+    "zh": "按当前价格快照重算；不是历史账单，不含订阅费和充值，词元用量不等于账号积分。仅有请求数量、没有任务边界；不计算任务质量或智能评分。旧记录缺失的用量和耗时不会补零。"
+   },
+   "analysisAssumption": {
+    "en": "Compares model prices using original tokens and request times. Output length, cache hits, retries and quality may change with another model. Makes no model calls or automatic recommendations.",
+    "zh": "沿用原请求的词元与时段，对比不同模型的价格。换模型后的生成长度、缓存命中、重试和质量可能变化；不会调用模型或自动推荐。"
+   },
+   "analysisContext": {
+    "en": "Context tokens",
+    "zh": "上下文词元"
+   },
+   "analysisCapabilities": {
+    "en": "Model capabilities",
+    "zh": "模型能力"
+   },
+   "analysisInputType": {
+    "en": "Input type",
+    "zh": "输入类型"
+   },
+   "analysisEfforts": {
+    "en": "Reasoning efforts",
+    "zh": "推理力度"
+   },
+   "analysisExcluded": {
+    "en": "Over context limit",
+    "zh": "超出上下文"
+   },
+   "analysisUnknownPrice": {
+    "en": "Unknown usage or price",
+    "zh": "未知用量或价格"
+   },
+   "analysisSearch": {
+    "en": "Filter simulation models",
+    "zh": "筛选试算模型"
+   },
+   "analysisSearchPlaceholder": {
+    "en": "Model name or ID",
+    "zh": "输入模型名称或标识"
+   },
+   "analysisNoMatches": {
+    "en": "没有匹配的模型，请调整筛选条件。",
+    "zh": "没有匹配的模型，请调整筛选条件。"
+   },
+   "analysisImages": {
+    "en": "Images supported",
+    "zh": "支持图片"
+   },
+   "analysisTextOnly": {
+    "en": "Text only",
+    "zh": "仅文本"
+   },
+   "analysisNoEfforts": {
+    "en": "No reasoning efforts listed",
+    "zh": "未提供推理力度"
+   },
+   "analysisCoverageHint": {
+    "en": "Response time runs from step/retry start to model settlement, includes preparation and excludes subsequent tools. First token includes reasoning and tool arguments. Speed uses output tokens with decode timing. Simulation does not validate image/tool compatibility or prove account entitlement.",
+    "zh": "耗时从步骤或重试开始计至模型结算；包含前置处理，不含后续工具执行。首词元包含推理与工具参数。速度按有解码计时的输出词元总量计算。试算未校验图片及工具兼容性，也不代表账号已获授权。"
+   },
+   "effortNone": {
+    "en": "None",
+    "zh": "关闭 (none)"
+   },
+   "effortLow": {
+    "en": "Low",
+    "zh": "低 (low)"
+   },
+   "effortMedium": {
+    "en": "Medium",
+    "zh": "中 (medium)"
+   },
+   "effortHigh": {
+    "en": "High",
+    "zh": "高 (high)"
+   },
+   "effortXhigh": {
+    "en": "Extra high",
+    "zh": "极高 (xhigh)"
+   },
+   "effortMax": {
+    "en": "Max",
+    "zh": "最高 (max)"
+   },
+   "serviceStatusTitle": {
+    "en": "Service status",
+    "zh": "服务状态"
+   },
+   "serviceStatusPillLabel": {
+    "en": "Service status: {official}. This device: {local}",
+    "zh": "服务状态：{official}。本机：{local}"
+   },
+   "serviceStatusHint": {
+    "en": "Published data comes from the official status page and is only written on a status change or the daily summary; anything older than a day is flagged as expired. Local connectivity is probed by the host just now and can be retried.",
+    "zh": "官方数据来自状态页的公开记录，仅在状态变化或每日汇总时发布；超过一天未更新会标记为已过期。本机连通由宿主刚探测，失败可重试。"
+   },
+   "serviceStatusChecking": {
+    "en": "Checking…",
+    "zh": "正在检查…"
+   },
+   "serviceStatusUp": {
+    "en": "Operational",
+    "zh": "服务正常"
+   },
+   "serviceStatusDegraded": {
+    "en": "Degraded performance",
+    "zh": "部分降级"
+   },
+   "serviceStatusDown": {
+    "en": "Service outage",
+    "zh": "服务中断"
+   },
+   "serviceStatusUnknown": {
+    "en": "Status unknown",
+    "zh": "状态未知"
+   },
+   "serviceStatusOfficial": {
+    "en": "Official",
+    "zh": "官方"
+   },
+   "serviceStatusLocal": {
+    "en": "This device",
+    "zh": "本机"
+   },
+   "serviceStatusUptime": {
+    "en": "uptime {value}",
+    "zh": "可用率 {value}"
+   },
+   "serviceStatusUptimeWeek": {
+    "en": "7d {value}",
+    "zh": "7 天 {value}"
+   },
+   "serviceStatusUptimeMonth": {
+    "en": "30d {value}",
+    "zh": "30 天 {value}"
+   },
+   "serviceStatusResponseWeek": {
+    "en": "avg {value}",
+    "zh": "平均响应 {value}"
+   },
+   "serviceStatusStaleAt": {
+    "en": "Data stops at {date}",
+    "zh": "数据停在 {date}"
+   },
+   "serviceStatusUpdatedJustNow": {
+    "en": "updated just now",
+    "zh": "刚刚更新"
+   },
+   "serviceStatusUpdatedMinutes": {
+    "en": "updated {count} min ago",
+    "zh": "{count} 分钟前更新"
+   },
+   "serviceStatusUpdatedHours": {
+    "en": "updated {count} h ago",
+    "zh": "{count} 小时前更新"
+   },
+   "serviceStatusUpdatedUnknown": {
+    "en": "update time unknown",
+    "zh": "更新时间未知"
+   },
+   "serviceStatusLag": {
+    "en": "Official data is only published on a status change or the daily summary, so it may lag by hours.",
+    "zh": "官方数据仅在状态变化或每日汇总时发布，可能滞后数小时。"
+   },
+   "serviceStatusLocalChecking": {
+    "en": "Probing…",
+    "zh": "正在探测…"
+   },
+   "serviceStatusLocalOk": {
+    "en": "Reachable · {latency} ms",
+    "zh": "连通正常 · {latency} ms"
+   },
+   "serviceStatusLocalHttp": {
+    "en": "Probe failed (HTTP {status})",
+    "zh": "本次探测未成功（HTTP {status}）"
+   },
+   "serviceStatusLocalTimeout": {
+    "en": "Probe failed (timed out)",
+    "zh": "本次探测未成功（超时）"
+   },
+   "serviceStatusLocalUnreachable": {
+    "en": "Probe failed (unreachable)",
+    "zh": "本次探测未成功（无法连接）"
+   },
+   "serviceStatusLocalUnavailable": {
+    "en": "Unknown (host provides no probe)",
+    "zh": "未知（宿主未提供探测）"
+   },
+   "serviceStatusLocalRetry": {
+    "en": "Probe again",
+    "zh": "重新探测"
+   },
+   "serviceStatusStale": {
+    "en": "Status data unavailable; showing the last known result.",
+    "zh": "无法获取状态数据，以下为上次成功获取的结果。"
+   },
+   "serviceStatusUnavailable": {
+    "en": "Status data unavailable.",
+    "zh": "无法获取状态数据。"
+   },
+   "serviceStatusOpen": {
+    "en": "Open status page",
+    "zh": "打开状态页"
+   },
+   "nav": {
+    "en": "Command Code",
+    "zh": "Command Code"
+   },
+   "subtitle": {
+    "en": "Plans, credits and quota windows",
+    "zh": "套餐、额度与配额窗口"
+   },
+   "refresh": {
+    "en": "Refresh",
+    "zh": "刷新"
+   },
+   "refreshing": {
+    "en": "Refreshing…",
+    "zh": "刷新中…"
+   },
+   "close": {
+    "en": "Close",
+    "zh": "关闭"
+   },
+   "closeHint": {
+    "en": "Back to the conversation",
+    "zh": "返回会话"
+   },
+   "panelRenderFailed": {
+    "en": "The Command Code usage panel could not be displayed.",
+    "zh": "Command Code 用量面板无法显示。"
+   },
+   "loading": {
+    "en": "Loading account usage…",
+    "zh": "正在获取账户用量…"
+   },
+   "noKey": {
+    "en": "No API key configured",
+    "zh": "尚未配置 API 密钥"
+   },
+   "noKeyHint": {
+    "en": "Paste a key — or sign in — under Settings → Command Code, then refresh.",
+    "zh": "在 设置 → Command Code 中粘贴密钥或登录后，点击刷新。"
+   },
+   "plan": {
+    "en": "Plan",
+    "zh": "套餐"
+   },
+   "credits": {
+    "en": "Credits",
+    "zh": "额度"
+   },
+   "limits": {
+    "en": "Quota windows",
+    "zh": "配额窗口"
+   },
+   "today": {
+    "en": "Today",
+    "zh": "今日"
+   },
+   "todaySpend": {
+    "en": "Today's spend",
+    "zh": "今日花费"
+   },
+   "remainingSpend": {
+    "en": "Remaining",
+    "zh": "剩余额度"
+   },
+   "todayUsage": {
+    "en": "Today's usage",
+    "zh": "今日用量"
+   },
+   "todayUsagePeriod": {
+    "en": "Official today summary",
+    "zh": "官方今日汇总"
+   },
+   "billingPeriodShort": {
+    "en": "Period",
+    "zh": "本账期"
+   },
+   "usage": {
+    "en": "Usage",
+    "zh": "用量"
+   },
+   "completed": {
+    "en": "completed",
+    "zh": "成功"
+   },
+   "usageBillingPeriod": {
+    "en": "Official billing-period usage",
+    "zh": "官方账期用量"
+   },
+   "usagePeriodUnknown": {
+    "en": "Official usage summary; the billing period is unconfirmed",
+    "zh": "官方用量汇总，统计周期未确认"
+   },
+   "monthly": {
+    "en": "Monthly",
+    "zh": "月额度"
+   },
+   "monthlyLimit": {
+    "en": "Monthly limit",
+    "zh": "月额度上限"
+   },
+   "monthlyUsed": {
+    "en": "Monthly used",
+    "zh": "本月已用"
+   },
+   "remaining": {
+    "en": "Remaining",
+    "zh": "剩余"
+   },
+   "purchased": {
+    "en": "Purchased",
+    "zh": "已购"
+   },
+   "free": {
+    "en": "Free",
+    "zh": "赠送"
+   },
+   "fiveHour": {
+    "en": "5-hour window",
+    "zh": "5 小时窗口"
+   },
+   "weekly": {
+    "en": "Weekly window",
+    "zh": "每周窗口"
+   },
+   "fiveHourShort": {
+    "en": "5-hour",
+    "zh": "5 小时"
+   },
+   "weeklyShort": {
+    "en": "Weekly",
+    "zh": "每周"
+   },
+   "pricingPeak": {
+    "en": "Peak",
+    "zh": "高峰"
+   },
+   "pricingOffPeak": {
+    "en": "Off-peak",
+    "zh": "低谷"
+   },
+   "pricingSwitch": {
+    "en": "{rate} at {time} ({duration} left)",
+    "zh": "{time} 切换至{rate}（剩 {duration}）"
+   },
+   "pricingMinutes": {
+    "en": "{minutes}m",
+    "zh": "{minutes} 分"
+   },
+   "pricingHoursMinutes": {
+    "en": "{hours}h {minutes}m",
+    "zh": "{hours} 小时 {minutes} 分"
+   },
+   "turnCostEstimate": {
+    "en": "Estimated Command Code cost {amount}",
+    "zh": "Command Code 估算费用 {amount}"
+   },
+   "turnCostFree": {
+    "en": "Free",
+    "zh": "免费"
+   },
+   "windowUnlimited": {
+    "en": "unlimited",
+    "zh": "不限"
+   },
+   "exceeded": {
+    "en": "Exceeded",
+    "zh": "已超限"
+   },
+   "exhausted": {
+    "en": "Used up",
+    "zh": "已用尽"
+   },
+   "resets": {
+    "en": "Resets",
+    "zh": "重置于"
+   },
+   "requests": {
+    "en": "Requests",
+    "zh": "请求"
+   },
+   "failed": {
+    "en": "failed",
+    "zh": "失败"
+   },
+   "successRate": {
+    "en": "Success rate",
+    "zh": "成功率"
+   },
+   "spend": {
+    "en": "Spend",
+    "zh": "花费"
+   },
+   "tokens": {
+    "en": "Tokens",
+    "zh": "Token"
+   },
+   "tokensIn": {
+    "en": "in",
+    "zh": "入"
+   },
+   "tokensOut": {
+    "en": "out",
+    "zh": "出"
+   },
+   "periodEnds": {
+    "en": "Period ends",
+    "zh": "账期截止"
+   },
+   "updated": {
+    "en": "Updated",
+    "zh": "更新于"
+   },
+   "partial": {
+    "en": "Some endpoint data unavailable",
+    "zh": "部分端点数据不可用"
+   },
+   "active": {
+    "en": "Active",
+    "zh": "当前使用"
+   },
+   "coolingDown": {
+    "en": "Cooling down",
+    "zh": "限额冷却中"
+   },
+   "invalidKey": {
+    "en": "Invalid key",
+    "zh": "密钥无效"
+   },
+   "unconfigured": {
+    "en": "Not configured",
+    "zh": "未配置"
+   },
+   "unavailable": {
+    "en": "No data",
+    "zh": "无数据"
+   },
+   "errorInvalidKey": {
+    "en": "API key invalid or expired",
+    "zh": "API 密钥无效或已过期"
+   },
+   "errorInvalidKeyHint": {
+    "en": "The server rejected every request (401). Check the key for this account, or generate a new one in the commandcode.ai console.",
+    "zh": "服务端拒绝了全部请求（401）。请检查该账户的密钥，或到 commandcode.ai 控制台重新生成。"
+   },
+   "errorServiceUnavailable": {
+    "en": "The Command Code service is temporarily unavailable",
+    "zh": "Command Code 服务暂时不可用"
+   },
+   "errorServiceUnavailableHint": {
+    "en": "The server returned errors (5xx). Try Refresh again in a moment.",
+    "zh": "服务端返回错误（5xx），请稍后点击刷新重试。"
+   },
+   "errorNetwork": {
+    "en": "Could not reach the Command Code service",
+    "zh": "无法连接 Command Code 服务"
+   },
+   "errorNetworkHint": {
+    "en": "No request reached the server. Check your network connection or the API base setting.",
+    "zh": "所有请求都没有到达服务端。请检查网络连接或插件配置中的服务地址。"
+   },
+   "errorInvalidResponse": {
+    "en": "Could not read the Command Code response",
+    "zh": "Command Code 响应无法读取"
+   },
+   "errorInvalidResponseHint": {
+    "en": "Responses arrived, but reading or parsing their bodies failed. Details below distinguish timeouts, interrupted reads, and invalid formats. Try Refresh again.",
+    "zh": "已收到响应，但正文读取或解析失败。下方详情可区分读取超时、中断与格式异常；可先点击刷新重试。"
+   },
+   "errorGeneric": {
+    "en": "Could not fetch account usage",
+    "zh": "用量获取失败"
+   }
+  }
+ },
+ "englishText": {
+  "Unofficial Command Code provider: live model catalog, multi-account rotation, usage dashboard, and a plans & quota panel.": {
+   "zh": "非官方 Command Code 提供方：实时模型目录、多账号轮换、用量面板与套餐配额面板。",
+   "ja": ""
+  }
+ }
+}

@@ -1,0 +1,1141 @@
+{
+ "package": "@michengai/dsh-archive-manager",
+ "version": "1.8.2",
+ "mode": "dictionaries",
+ "ui": {
+  "archive-manager-workspace": {
+   "organizer.cacheMissing": {
+    "ja": "{n} 件をスキップ：元のログが存在しません",
+    "en": "Skipped {n}: original log not found",
+    "zh": "跳过 {n} 条：原始日志不存在"
+   },
+   "organizer.cacheFailure.lookup": {
+    "ja": "元のログを検索",
+    "en": "Locate original log",
+    "zh": "查找原始日志"
+   },
+   "organizer.cacheFailure.read": {
+    "ja": "元のログを読み取り",
+    "en": "Read original log",
+    "zh": "读取原始日志"
+   },
+   "organizer.cacheFailure.save": {
+    "ja": "キャッシュの書き込みを確認",
+    "en": "Confirm cache write",
+    "zh": "确认缓存写入"
+   },
+   "organizer.cacheFailure.request": {
+    "ja": "再構築を要求",
+    "en": "Request rebuild",
+    "zh": "请求重建"
+   },
+   "organizer.cacheCopyFailures": {
+    "ja": "失敗の詳細をコピー",
+    "en": "Copy failure details",
+    "zh": "复制失败详情"
+   },
+   "organizer.cacheCopied": {
+    "ja": "失敗の詳細をコピーしました",
+    "en": "Failure details copied",
+    "zh": "已复制失败详情"
+   },
+   "organizer.cacheTitle": {
+    "ja": "{n} 件のセッションに利用可能な一覧キャッシュがありません",
+    "en": "Found {n} sessions without usable list caches",
+    "zh": "发现 {n} 个会话缺少可用列表缓存"
+   },
+   "organizer.cacheDesc": {
+    "ja": "ワークスペース、未分類、アーカイブ内の通常セッションのヘッダーと公式キャッシュを検査します。クリックするとログを順次読み取り、公式一覧キャッシュを再構築します。実行中のセッションはスキップされ、セッションを開いたり、モデルを呼び出したり、アーカイブやスケジュールを変更することはありません。タイムアウトした場合は未確認状態のため再試行できます。",
+    "en": "Checks headers and official caches for workspace, ungrouped, and archived ordinary sessions. On click, reads logs one at a time and rebuilds official caches. Skips active sessions; never opens sessions, calls models or changes archives or schedules. Timeout means persistence is unconfirmed and can be retried.",
+    "zh": "检查工作区、未分组及归档普通会话的头部与官方缓存。点击后逐条只读日志并重建官方列表缓存；跳过活动会话，不打开会话、不调用模型，也不改变归档或定时任务。超时表示保存未确认，可重试。"
+   },
+   "organizer.cacheRebuild": {
+    "ja": "一覧キャッシュを再構築",
+    "en": "Rebuild list caches",
+    "zh": "重建列表缓存"
+   },
+   "organizer.cacheRebuilding": {
+    "ja": "再構築中…",
+    "en": "Rebuilding…",
+    "zh": "重建中…"
+   },
+   "organizer.cacheRetry": {
+    "ja": "失敗した {n} 件を再試行",
+    "en": "Retry {n} failed",
+    "zh": "重试失败 {n} 条"
+   },
+   "organizer.cacheCheck": {
+    "ja": "一覧を更新して再検査",
+    "en": "Refresh lists and check again",
+    "zh": "刷新列表并重新检测"
+   },
+   "organizer.cacheError": {
+    "ja": "キャッシュ検査に失敗しました：{detail}",
+    "en": "Cache check failed: {detail}",
+    "zh": "缓存检测失败：{detail}"
+   },
+   "organizer.dismiss": {
+    "ja": "完了",
+    "en": "Done",
+    "zh": "完成"
+   },
+   "organizer.feedback": {
+    "ja": "操作結果",
+    "en": "Operation feedback",
+    "zh": "操作反馈"
+   },
+   "organizer.allSessions": {
+    "ja": "すべてのセッション",
+    "en": "All sessions",
+    "zh": "全部会话"
+   },
+   "organizer.favoriteFilter": {
+    "ja": "お気に入りフィルター",
+    "en": "Favorites filter",
+    "zh": "收藏筛选"
+   },
+   "organizer.archiveResult": {
+    "ja": "アーカイブ結果",
+    "en": "Archive results",
+    "zh": "归档结果"
+   },
+   "organizer.restoreResult": {
+    "ja": "復元結果",
+    "en": "Restore results",
+    "zh": "恢复结果"
+   },
+   "organizer.deleteResult": {
+    "ja": "削除結果",
+    "en": "Delete results",
+    "zh": "删除结果"
+   },
+   "organizer.undoResult": {
+    "ja": "取り消し結果",
+    "en": "Undo results",
+    "zh": "撤回结果"
+   },
+   "organizer.favorite": {
+    "ja": "お気に入り",
+    "en": "Favorite",
+    "zh": "收藏"
+   },
+   "organizer.unfavorite": {
+    "ja": "お気に入りを解除",
+    "en": "Unfavorite",
+    "zh": "取消收藏"
+   },
+   "organizer.favoritesOnly": {
+    "ja": "お気に入りのみ",
+    "en": "Favorites only",
+    "zh": "只看收藏"
+   },
+   "organizer.reloadFavorites": {
+    "ja": "お気に入りを再読み込み",
+    "en": "Reload favorites",
+    "zh": "重新加载收藏"
+   },
+   "organizer.idleDays": {
+    "ja": "アイドル日数",
+    "en": "Idle days",
+    "zh": "闲置天数"
+   },
+   "organizer.preview": {
+    "ja": "アイドル状態のアーカイブをプレビュー（{n}）",
+    "en": "Preview idle archives ({n})",
+    "zh": "预览闲置归档（{n}）"
+   },
+   "organizer.rules": {
+    "ja": "最終アクティビティ時間に基づき、現在の一覧フィルターを適用します。お気に入り、現在開いているセッション、実行中および待機中のセッションは除外されます。",
+    "en": "Uses last activity, the current list filters. Excludes favorites, open, running and waiting sessions.",
+    "zh": "按最后活动时间筛选，遵循当前列表筛选条件；排除收藏、当前打开、正在执行及等待交互的会话。"
+   },
+   "organizer.progress": {
+    "ja": "一括操作の進捗",
+    "en": "Batch progress",
+    "zh": "批量操作进度"
+   },
+   "organizer.progressCount": {
+    "ja": "処理済み {done} / {total}",
+    "en": "Processed {done} / {total}",
+    "zh": "已处理 {done} / {total}"
+   },
+   "organizer.result": {
+    "ja": "成功 {succeeded} · スキップ {skipped} · 失敗 {failed}",
+    "en": "Succeeded {succeeded} · Skipped {skipped} · Failed {failed}",
+    "zh": "成功 {succeeded} · 跳过 {skipped} · 失败 {failed}"
+   },
+   "organizer.failureDetails": {
+    "ja": "失敗の詳細を表示",
+    "en": "Failure details",
+    "zh": "查看失败详情"
+   },
+   "organizer.refreshError": {
+    "ja": "操作結果は保持されましたが、一覧の更新に失敗しました：{detail}",
+    "en": "Results retained, but refresh failed: {detail}",
+    "zh": "操作结果已保留，但列表刷新失败：{detail}"
+   },
+   "organizer.retry": {
+    "ja": "残りの {n} 件を再試行",
+    "en": "Retry remaining {n}",
+    "zh": "重试剩余 {n} 条"
+   },
+   "organizer.undo": {
+    "ja": "今回のアーカイブを取り消す（{n}）",
+    "en": "Undo this archive batch ({n})",
+    "zh": "撤回本次归档（{n}）"
+   },
+   "organizer.undoHint": {
+    "ja": "この管理ページを開いている間の直前のアーカイブ一括操作のみ保持されます。ページを閉じるか再読み込みするとクリアされます。削除されたセッションは復元できません。",
+    "en": "Only the latest archive batch while this page is open is retained. Closing or refreshing clears undo. Deleted sessions cannot be restored.",
+    "zh": "仅保留本次打开管理页期间最近一批归档；关闭页面或刷新后清除。撤回不会恢复已删除的会话。"
+   },
+   "organizer.idleConfirm": {
+    "ja": "以下の候補を確認してください（選択解除可能）。実行前にお気に入りとアクティブなセッションが再確認されます。",
+    "en": "Review and deselect candidates. Favorites and active sessions are checked again before archiving.",
+    "zh": "请检查以下候选，可取消勾选；执行前再次排除收藏及活跃会话。"
+   },
+   "organizer.manualConfirm": {
+    "ja": "以下の選択されたセッションのみアーカイブされます（個別に解除可能）。実行後にこのバッチ操作を取り消せます。",
+    "en": "Only checked sessions below will be archived. You can undo this batch afterward.",
+    "zh": "仅归档以下勾选会话；可逐条取消。归档后可撤回本批操作。"
+   },
+   "organizer.orphanTitle": {
+    "ja": "{n} 件の親のない孤立サブエージェントが見つかりました",
+    "en": "Found {n} orphan subagents",
+    "zh": "发现 {n} 个无主孤儿子代理"
+   },
+   "organizer.orphanDesc": {
+    "ja": "親セッションが外部で削除されたため、これらのサブエージェントは通常のチャット一覧に表示されず、約 {size} のディスク容量を消費しています。削除後は元に戻せません。",
+    "en": "Parent sessions were deleted externally. These subagents are hidden from normal chat lists and occupy ~{size} disk space. Removal cannot be undone.",
+    "zh": "母会话已被外部删除，这些子代理在日常聊天列表中不可见，共占用约 {size} 磁盘空间。清理不可撤销。"
+   },
+   "organizer.cleanOrphans": {
+    "ja": "すべての孤立サブエージェントをクリーンアップ",
+    "en": "Clean up all orphans",
+    "zh": "清理全部孤儿"
+   },
+   "organizer.cleaning": {
+    "ja": "クリーンアップ中…",
+    "en": "Cleaning up…",
+    "zh": "清理中…"
+   },
+   "organizer.orphanCleanSuccess": {
+    "ja": "{n} 件の孤立サブエージェントセッションを正常にクリーンアップしました。",
+    "en": "Successfully cleaned up {n} orphan subagent sessions.",
+    "zh": "已成功清理 {n} 个无主子代理会话。"
+   },
+   "organizer.deletedWorkspaceTitle": {
+    "ja": "ワークスペース未紐付けディレクトリ {n} 件の残留が見つかりました（{sessions} セッション · 約 {size}）",
+    "en": "Found leftovers for {n} unassociated directories ({sessions} sessions · ~{size})",
+    "zh": "发现 {n} 个未关联工作区的目录残留（共 {sessions} 条会话 · 约 {size}）"
+   },
+   "organizer.deletedWorkspaceDesc": {
+    "ja": "これらのディレクトリは現在サイドバーのワークスペースに登録されていません（削除済みワークスペースや単独ディレクトリセッションなど）。クリーンアップは DSH 内の会話記録とキャッシュのみを削除し、ローカルフォルダは削除しません。",
+    "en": "These directories are not currently registered as sidebar workspaces (for example, deleted workspaces or standalone directory sessions). Cleanup removes only DSH conversation records and caches, never your local project folders.",
+    "zh": "这些目录当前未登记在侧栏工作区中（可能来自已删除的工作区或独立目录会话）。清理仅删除 DSH 中的会话记录与缓存，绝不会删除本地项目文件夹。"
+   },
+   "organizer.deletedWorkspaceMissingBadge": {
+    "ja": "フォルダなし",
+    "en": "Folder missing",
+    "zh": "原目录已不存在"
+   },
+   "organizer.deletedWorkspacePresentBadge": {
+    "ja": "ローカルに存在",
+    "en": "Folder still on disk",
+    "zh": "原目录仍在本地"
+   },
+   "organizer.deletedWorkspaceActiveBadge": {
+    "ja": "実行中のセッションあり",
+    "en": "Active session",
+    "zh": "有会话运行中"
+   },
+   "organizer.deletedWorkspaceMeta": {
+    "ja": "未アーカイブ {unarchived} · アーカイブ済み {archived} · 非表示/サブエージェント {hidden} · 約 {size}",
+    "en": "Unarchived {unarchived} · Archived {archived} · Hidden/Subagent {hidden} · ~{size}",
+    "zh": "未归档 {unarchived} · 已归档 {archived} · 隐藏占位/子代理 {hidden} · 约 {size}"
+   },
+   "organizer.deletedWorkspaceCleanOne": {
+    "ja": "残留をクリーンアップ",
+    "en": "Clean leftovers",
+    "zh": "清理残留"
+   },
+   "organizer.deletedWorkspaceCleanMissing": {
+    "ja": "存在しないフォルダの残留をクリーンアップ（{n}）",
+    "en": "Clean missing-folder leftovers ({n})",
+    "zh": "清理已失效目录的残留（{n}）"
+   },
+   "organizer.deletedWorkspaceCollapse": {
+    "ja": "折りたたむ",
+    "en": "Collapse",
+    "zh": "收起明细"
+   },
+   "organizer.deletedWorkspaceExpand": {
+    "ja": "展開する",
+    "en": "Expand",
+    "zh": "展开明细"
+   },
+   "organizer.deletedWorkspaceActiveHint": {
+    "ja": "実行中のセッションがあるため、停止してからクリーンアップしてください",
+    "en": "A session under this directory is running; stop it before cleaning up",
+    "zh": "该目录下有会话正在运行，请先停止后再清理"
+   },
+   "organizer.deletedWorkspaceConfirmTitle": {
+    "ja": "ディレクトリ「{name}」の DSH 残留をクリーンアップ",
+    "en": "Clean DSH leftovers for directory \"{name}\"",
+    "zh": "清理目录「{name}」的 DSH 会话残留"
+   },
+   "organizer.deletedWorkspaceConfirmDesc": {
+    "ja": "DSH 内の {cwd} に関連付けられていない全 {n} 件の記録（未アーカイブ {unarchived}、アーカイブ済み {archived}、非表示/サブエージェント {hidden}）とキャッシュを完全に削除します。ローカルのプロジェクトフォルダは削除されません。この操作は元に戻せません。",
+    "en": "Permanently deletes all {n} unassociated records for {cwd} in DSH ({unarchived} unarchived, {archived} archived, {hidden} hidden/subagent) and their caches. Your local project folder (if any) will not be deleted. This cannot be undone.",
+    "zh": "将永久删除目录 {cwd} 在 DSH 中的全部 {n} 条未关联会话记录（含 {unarchived} 条未归档、{archived} 条已归档及 {hidden} 条隐藏空白/子代理记录）与相关缓存。本地项目文件夹（若仍存在）不会被删除，此操作不可恢复。"
+   },
+   "organizer.deletedWorkspaceConfirmMissingTitle": {
+    "ja": "存在しないディレクトリの残留をすべてクリーンアップ",
+    "en": "Clean all missing-directory leftovers",
+    "zh": "清理全部已失效目录的 DSH 残留"
+   },
+   "organizer.deletedWorkspaceConfirmMissingDesc": {
+    "ja": "ローカルに存在しない以下の {n} 件のディレクトリについて、DSH 内の全 {sessions} 件の記録とキャッシュを完全に削除します。この操作は元に戻せません。",
+    "en": "Permanently deletes all {sessions} records and caches in DSH across the {n} missing local directories listed below. This cannot be undone.",
+    "zh": "将永久删除以下 {n} 个本地目录已不存在的目录在 DSH 中的全部 {sessions} 条会话记录与相关缓存。此操作不可恢复。"
+   },
+   "organizer.deletedWorkspaceConfirmAction": {
+    "ja": "完全に削除",
+    "en": "Clean permanently",
+    "zh": "确认永久清理"
+   },
+   "organizer.deletedWorkspaceCleanSuccess": {
+    "ja": "{workspaces} 件のディレクトリから {sessions} 件の残留セッションをクリーンアップしました。",
+    "en": "Cleaned {sessions} leftover sessions across {workspaces} directories.",
+    "zh": "已清理 {workspaces} 个目录的 {sessions} 条残留会话。"
+   },
+   "organizer.deletedWorkspaceCleanSkipped": {
+    "ja": "選択された残留は対象外になったためスキップされました。",
+    "en": "Selected leftovers are no longer eligible and were skipped.",
+    "zh": "选中的残留记录已不在可清理状态，已跳过。"
+   },
+   "organizer.deletedWorkspaceActiveFailure": {
+    "ja": "{cwd}: 実行中のセッションが {count} 件あります。停止してからクリーンアップしてください",
+    "en": "{cwd}: {count} active session(s) running; stop them before cleaning up",
+    "zh": "{cwd}：存在 {count} 个正在运行的会话，请先停止后再清理"
+   },
+   "common.separator": {
+    "ja": "：",
+    "en": ": ",
+    "zh": "："
+   },
+   "copy.empty": {
+    "ja": "コピーできる内容がありません",
+    "en": "Nothing to copy",
+    "zh": "没有可复制的内容"
+   },
+   "copy.unavailable": {
+    "ja": "現在の環境ではクリップボードを利用できません。HTTPS またはローカル環境で開いてください",
+    "en": "Clipboard unavailable. Open the page over HTTPS or localhost.",
+    "zh": "当前环境不支持剪贴板，请在 HTTPS 或本机地址中打开页面"
+   },
+   "copy.denied": {
+    "ja": "コピーに失敗しました。ブラウザのクリップボードへのアクセスを許可して再試行してください",
+    "en": "Copy failed. Allow clipboard access and retry.",
+    "zh": "复制失败，请允许浏览器访问剪贴板后重试"
+   },
+   "discovery.you": {
+    "ja": "あなた",
+    "en": "You",
+    "zh": "你"
+   },
+   "discovery.ai": {
+    "ja": "AI",
+    "en": "AI",
+    "zh": "AI"
+   },
+   "discovery.readOnly": {
+    "ja": "読み取り専用プレビュー",
+    "en": "Read-only preview",
+    "zh": "只读预览"
+   },
+   "discovery.messageCount": {
+    "ja": "今回は {n} 件のメッセージを表示",
+    "en": "Showing {n} messages",
+    "zh": "本次显示 {n} 条消息"
+   },
+   "discovery.displayMode": {
+    "ja": "表示形式",
+    "en": "Display mode",
+    "zh": "显示方式"
+   },
+   "discovery.formatted": {
+    "ja": "整形表示",
+    "en": "Formatted",
+    "zh": "排版"
+   },
+   "discovery.raw": {
+    "ja": "原文と強調表示",
+    "en": "Source and highlights",
+    "zh": "原文与高亮"
+   },
+   "discovery.copyCode": {
+    "ja": "コードをコピー",
+    "en": "Copy code",
+    "zh": "复制代码"
+   },
+   "discovery.footnotes": {
+    "ja": "脚注",
+    "en": "Footnotes",
+    "zh": "注释"
+   },
+   "details.copyId": {
+    "ja": "セッション ID をコピー",
+    "en": "Copy session ID",
+    "zh": "复制会话 ID"
+   },
+   "details.copied": {
+    "ja": "コピーしました",
+    "en": "Copied",
+    "zh": "已复制"
+   },
+   "discovery.date": {
+    "ja": "日付",
+    "en": "Date",
+    "zh": "日期"
+   },
+   "discovery.timeRange": {
+    "ja": "期間",
+    "en": "Date range",
+    "zh": "时间范围"
+   },
+   "discovery.allTime": {
+    "ja": "すべての期間",
+    "en": "All time",
+    "zh": "全部时间"
+   },
+   "discovery.today": {
+    "ja": "今日",
+    "en": "Today",
+    "zh": "今天"
+   },
+   "discovery.last7Days": {
+    "ja": "過去 7 日間",
+    "en": "Past 7 days",
+    "zh": "近 7 天"
+   },
+   "discovery.last30Days": {
+    "ja": "過去 30 日間",
+    "en": "Past 30 days",
+    "zh": "近 30 天"
+   },
+   "discovery.last90Days": {
+    "ja": "過去 90 日間",
+    "en": "Past 90 days",
+    "zh": "近 90 天"
+   },
+   "discovery.customRange": {
+    "ja": "カスタム期間…",
+    "en": "Custom…",
+    "zh": "自定义…"
+   },
+   "discovery.dateActive": {
+    "ja": "日付・指定あり",
+    "en": "Date · Set",
+    "zh": "日期·已选"
+   },
+   "discovery.clearDate": {
+    "ja": "日付をクリア",
+    "en": "Clear dates",
+    "zh": "清除日期"
+   },
+   "discovery.active": {
+    "ja": "有効",
+    "en": "Active",
+    "zh": "已启用"
+   },
+   "discovery.scope": {
+    "ja": "検索対象",
+    "en": "Search in",
+    "zh": "查找范围"
+   },
+   "discovery.titleOnly": {
+    "ja": "タイトルのみ",
+    "en": "Titles",
+    "zh": "仅标题"
+   },
+   "discovery.titleAndContent": {
+    "ja": "タイトルと本文",
+    "en": "Titles and content",
+    "zh": "标题与正文"
+   },
+   "discovery.from": {
+    "ja": "更新日（開始）",
+    "en": "Updated from",
+    "zh": "更新时间从"
+   },
+   "discovery.to": {
+    "ja": "更新日（終了）",
+    "en": "To",
+    "zh": "至"
+   },
+   "discovery.clear": {
+    "ja": "条件をクリア",
+    "en": "Clear filters",
+    "zh": "清除条件"
+   },
+   "discovery.invalidDate": {
+    "ja": "開始日は終了日より前の日付を指定してください。",
+    "en": "Check the date range: the start must not be after the end.",
+    "zh": "开始日期不能晚于结束日期，请检查日期范围。"
+   },
+   "discovery.searching": {
+    "ja": "本文を検索中：{done} / {total}",
+    "en": "Searching content: {done} / {total}",
+    "zh": "正在检索正文：{done} / {total}"
+   },
+   "discovery.searched": {
+    "ja": "本文の検索完了：{done} / {total}",
+    "en": "Content search complete: {done} / {total}",
+    "zh": "正文检索完成：{done} / {total}"
+   },
+   "discovery.searchError": {
+    "ja": "本文の検索が未完了です。結果の一部が表示されていない可能性があります。",
+    "en": "Content search is incomplete; results may be missing.",
+    "zh": "正文检索未完成，当前结果可能不完整。"
+   },
+   "discovery.failed": {
+    "ja": "{n} 件のセッションの読み込みに失敗しました",
+    "en": "Could not read {n} conversations",
+    "zh": "{n} 条会话读取失败"
+   },
+   "discovery.retry": {
+    "ja": "再試行",
+    "en": "Retry",
+    "zh": "重试"
+   },
+   "discovery.preview": {
+    "ja": "クイックプレビュー",
+    "en": "Quick preview",
+    "zh": "快速预览"
+   },
+   "discovery.loading": {
+    "ja": "セッションを読み込み中…",
+    "en": "Reading conversation…",
+    "zh": "正在读取会话…"
+   },
+   "discovery.previewHint": {
+    "ja": "元の会話テキストを読み取り専用でプレビューします（復元は行われません）。ツール出力、添付ファイル、推論、システム内容は含まれません。",
+    "en": "Read-only original conversation text; keeps the conversation archived. Excludes tools, attachments, reasoning and system content.",
+    "zh": "只读预览原始对话文本，不恢复会话；不含工具输出、附件、推理和系统内容。"
+   },
+   "discovery.earlier": {
+    "ja": "これ以前のメッセージがあります。全内容を確認するにはセッションを開いてください。",
+    "en": "More messages before this preview. Open the full conversation to read them.",
+    "zh": "前面还有消息，可打开完整会话查看。"
+   },
+   "discovery.later": {
+    "ja": "これ以降のメッセージがあります。全内容を確認するにはセッションを開いてください。",
+    "en": "More messages after this preview. Open the full conversation to read them.",
+    "zh": "后面还有消息，可打开完整会话查看。"
+   },
+   "discovery.empty": {
+    "ja": "プレビューできるユーザーまたはアシスタントのメッセージがありません。",
+    "en": "No user or assistant text to preview.",
+    "zh": "没有可预览的用户或助手文本。"
+   },
+   "discovery.truncated": {
+    "ja": "一部のみ表示されています。",
+    "en": "Only part of this message is shown.",
+    "zh": "本条仅显示部分内容。"
+   },
+   "discovery.user": {
+    "ja": "ユーザー",
+    "en": "User",
+    "zh": "用户"
+   },
+   "discovery.assistant": {
+    "ja": "アシスタント",
+    "en": "Assistant",
+    "zh": "助手"
+   },
+   "discovery.openFull": {
+    "ja": "セッション全体を開く",
+    "en": "Open full conversation",
+    "zh": "打开完整会话"
+   },
+   "discovery.searchPlaceholder": {
+    "ja": "タイトルまたは本文を検索",
+    "en": "Search titles or content",
+    "zh": "搜索标题或正文"
+   },
+   "locale.language": {
+    "ja": "ja",
+    "en": "en",
+    "zh": "zh"
+   },
+   "service.unavailable": {
+    "ja": "サービスはまだ準備ができていません。再試行してください。",
+    "en": "The service is not ready. Please retry.",
+    "zh": "服务尚未就绪，请重试"
+   },
+   "common.close": {
+    "ja": "閉じる",
+    "en": "Close",
+    "zh": "关闭"
+   },
+   "entry.location.title": {
+    "ja": "入口の表示位置",
+    "en": "Entry placement",
+    "zh": "入口展示位置"
+   },
+   "entry.location.desc": {
+    "ja": "アーカイブ管理への入り口の表示位置を選択します（パネルを開けなくなるのを防ぐため、最低1つは保持されます）。",
+    "en": "Choose where to show the entry (at least one is retained to avoid losing access).",
+    "zh": "选择归档管理入口的展示位置（至少保留一处，防止无法打开面板）。"
+   },
+   "entry.location.both": {
+    "ja": "両方表示",
+    "en": "Both",
+    "zh": "两边显示"
+   },
+   "entry.location.sidebar": {
+    "ja": "サイドバーのみ",
+    "en": "Sidebar only",
+    "zh": "仅侧边栏"
+   },
+   "entry.location.settings": {
+    "ja": "設定のみ",
+    "en": "Settings only",
+    "zh": "仅设置"
+   },
+   "entry.location.saveFailed": {
+    "ja": "入口設定の保存に失敗しました。ネットワークを確認するか、ホストプロセスを再起動してください",
+    "en": "Failed to save entry location. Please check your network or restart the host.",
+    "zh": "保存入口设置失败，请检查网络或重启宿主进程"
+   },
+   "sidebar.favoriteStar.title": {
+    "ja": "サイドバーのお気に入り星標",
+    "en": "Sidebar favorite star",
+    "zh": "侧栏收藏星标"
+   },
+   "sidebar.favoriteStar.desc": {
+    "ja": "サイドバーセッション行でのお気に入り星標の表示モードを選択します。非表示時もコンテキストメニューから操作できます。",
+    "en": "Choose how favorite stars are displayed on sidebar session rows. When hidden, stars can still be toggled via context menu.",
+    "zh": "选择侧栏会话收藏星标的展示模式。隐藏后仍可通过右键菜单收藏和筛选。"
+   },
+   "sidebar.favoriteStar.all": {
+    "ja": "すべて表示",
+    "en": "Show all",
+    "zh": "全部显示"
+   },
+   "sidebar.favoriteStar.favorites": {
+    "ja": "お気に入りのみ",
+    "en": "Favorites only",
+    "zh": "仅已收藏"
+   },
+   "sidebar.favoriteStar.none": {
+    "ja": "完全に非表示",
+    "en": "Hide all",
+    "zh": "完全隐藏"
+   },
+   "archives.moreActions": {
+    "ja": "その他の操作",
+    "en": "More actions",
+    "zh": "更多操作"
+   },
+   "archives.archiveProject": {
+    "ja": "このプロジェクトの全チャットをアーカイブ",
+    "en": "Archive all chats in this project",
+    "zh": "归档该项目的全部聊天"
+   },
+   "archives.archiveUngrouped": {
+    "ja": "未分類チャットをすべてアーカイブ",
+    "en": "Archive all ungrouped chats",
+    "zh": "归档全部未分组聊天"
+   },
+   "archives.archiveProjectDesc": {
+    "ja": "現在の検索フィルターに関係なく、「{name}」内の未アーカイブセッション全 {n} 件をアーカイブします。後から「アーカイブ済み」で復元できます。",
+    "en": "Archive all {n} unarchived sessions in “{name}”, regardless of the current search filter. You can restore them in Archived.",
+    "zh": "将“{name}”中全部 {n} 条未归档会话归档，不受当前搜索筛选影响。之后可在“已归档”中恢复。"
+   },
+   "archives.archiveUngroupedDesc": {
+    "ja": "現在の検索フィルターに関係なく、未分類の未アーカイブセッション全 {n} 件をアーカイブします。後から「アーカイブ済み」で復元できます。",
+    "en": "Archive all {n} ungrouped, unarchived sessions, regardless of the current search filter. You can restore them in Archived.",
+    "zh": "将全部 {n} 条未分组的未归档会话归档，不受当前搜索筛选影响。之后可在“已归档”中恢复。"
+   },
+   "archives.tab.archived": {
+    "ja": "アーカイブ済み",
+    "en": "Archived",
+    "zh": "已归档"
+   },
+   "archives.tab.unarchived": {
+    "ja": "未アーカイブ",
+    "en": "Unarchived",
+    "zh": "未归档"
+   },
+   "archives.searchUnarchived": {
+    "ja": "未アーカイブチャットを検索",
+    "en": "Search unarchived chats",
+    "zh": "搜索未归档聊天"
+   },
+   "archives.emptyUnarchived": {
+    "ja": "未アーカイブのセッションはありません。",
+    "en": "No unarchived sessions.",
+    "zh": "暂无未归档会话。"
+   },
+   "archives.archiveSelected": {
+    "ja": "アーカイブ",
+    "en": "Archive",
+    "zh": "归档"
+   },
+   "archives.openSession": {
+    "ja": "開く",
+    "en": "Open session",
+    "zh": "打开"
+   },
+   "archives.archiveSelectedDesc": {
+    "ja": "選択したセッションをアーカイブします（現在のフィルターで非表示の選択項目を含みます）。後から「アーカイブ済み」で確認および復元できます。",
+    "en": "Archive the selected sessions, including selections hidden by the current filter. You can view and restore them in Archived.",
+    "zh": "将选中的会话归档，包含当前筛选隐藏的已选项。之后可在“已归档”中查看和恢复。"
+   },
+   "archives.archiveSuccess": {
+    "ja": "{n} 件のセッションをアーカイブしました。",
+    "en": "Archived {n} sessions.",
+    "zh": "已归档 {n} 条会话。"
+   },
+   "archives.archiveBatchFailed": {
+    "ja": "一括アーカイブに失敗しました：{detail}",
+    "en": "Batch archive failed: {detail}",
+    "zh": "批量归档失败：{detail}"
+   },
+   "archives.navigationUnavailable": {
+    "ja": "現在のホストは会話をアーカイブしたまま保持できません。「復元して開く」を使用してください。",
+    "en": "This host cannot keep the conversation archived while opening it. Use “Restore and open” instead.",
+    "zh": "当前宿主无法保持归档对话，请使用“恢复并打开”。"
+   },
+   "archives.sessionNotRetained": {
+    "ja": "ホストに対象の会話が保持されていませんでした。もう一度開くか、復元してからお試しください。",
+    "en": "The host did not keep the requested conversation open. Try again, or restore it before opening.",
+    "zh": "宿主未保留目标会话，请重新打开或恢复后再试。"
+   },
+   "archives.restoreOpen": {
+    "ja": "復元して開く",
+    "en": "Restore and open",
+    "zh": "恢复打开"
+   },
+   "archives.selectedCount": {
+    "ja": "{n} 件選択中",
+    "en": "{n} selected",
+    "zh": "已选 {n} 条"
+   },
+   "archives.selectionHiddenHint": {
+    "ja": "現在のフィルターで非表示の {hidden} 件を含み、操作の対象になります",
+    "en": "Includes {hidden} hidden by the current filter; actions apply to them too.",
+    "zh": "含当前未显示的 {hidden} 条，也将参与操作"
+   },
+   "archives.clearSelectionShort": {
+    "ja": "クリア",
+    "en": "Clear",
+    "zh": "清空"
+   },
+   "archives.restore": {
+    "ja": "復元",
+    "en": "Restore",
+    "zh": "恢复"
+   },
+   "archives.archiveTitle": {
+    "ja": "{n} 件のチャットをアーカイブしますか？",
+    "en": "Archive {n} chats?",
+    "zh": "归档 {n} 个聊天？"
+   },
+   "archives.deleteSelectionShort": {
+    "ja": "削除",
+    "en": "Delete",
+    "zh": "删除"
+   },
+   "archives.clearSelection": {
+    "ja": "選択を解除",
+    "en": "Clear selection",
+    "zh": "清空选择"
+   },
+   "group.ungrouped": {
+    "ja": "未分類",
+    "en": "Ungrouped",
+    "zh": "未分组"
+   },
+   "session.new": {
+    "ja": "新しいセッション",
+    "en": "New Session",
+    "zh": "新会话"
+   },
+   "menu.deleteSession": {
+    "ja": "セッションを削除",
+    "en": "Delete session",
+    "zh": "删除会话"
+   },
+   "archived.badge": {
+    "ja": "アーカイブセッション",
+    "en": "Archived sessions",
+    "zh": "归档会话"
+   },
+   "archives.title": {
+    "ja": "アーカイブセッション",
+    "en": "Archived sessions",
+    "zh": "归档会话"
+   },
+   "archives.description": {
+    "ja": "アーカイブ済みセッションの管理、または未アーカイブセッションを選択して一括アーカイブします。",
+    "en": "Manage archived sessions or select unarchived sessions to archive in bulk.",
+    "zh": "管理已归档会话，或选择未归档会话进行批量归档。"
+   },
+   "archives.viewProject": {
+    "ja": "GitHub",
+    "en": "GitHub",
+    "zh": "GitHub"
+   },
+   "archives.feedback": {
+    "ja": "フィードバック",
+    "en": "Issues",
+    "zh": "问题反馈"
+   },
+   "archives.empty": {
+    "ja": "アーカイブ済みセッションはありません",
+    "en": "No archived sessions.",
+    "zh": "暂无已归档会话"
+   },
+   "archives.emptyFiltered": {
+    "ja": "フィルター条件に一致するチャットはありません",
+    "en": "No chats match your filters.",
+    "zh": "没有符合筛选条件的聊天"
+   },
+   "archives.searchPlaceholder": {
+    "ja": "アーカイブ済みチャットを検索",
+    "en": "Search archived chats",
+    "zh": "搜索已归档聊天"
+   },
+   "archives.sortLabel": {
+    "ja": "並び替え",
+    "en": "Sort order",
+    "zh": "排序方式"
+   },
+   "archives.viewOptions": {
+    "ja": "表示オプション",
+    "en": "View options",
+    "zh": "视图选项"
+   },
+   "archives.sortArchived": {
+    "ja": "最近のアーカイブ順",
+    "en": "Recently archived",
+    "zh": "最近归档"
+   },
+   "archives.sortUpdated": {
+    "ja": "更新日時",
+    "en": "Last updated",
+    "zh": "更新时间"
+   },
+   "archives.sortCreated": {
+    "ja": "作成日時",
+    "en": "Created",
+    "zh": "创建时间"
+   },
+   "archives.sortAlphabetical": {
+    "ja": "アルファベット順",
+    "en": "Alphabetical",
+    "zh": "按字母顺序"
+   },
+   "archives.projectFilter": {
+    "ja": "プロジェクトで絞り込み",
+    "en": "Filter by project",
+    "zh": "按项目筛选"
+   },
+   "archives.allProjects": {
+    "ja": "すべてのプロジェクト",
+    "en": "All projects",
+    "zh": "所有项目"
+   },
+   "organizer.allChats": {
+    "ja": "すべてのチャット",
+    "en": "All chats",
+    "zh": "全部聊天"
+   },
+   "archives.sessionCount": {
+    "ja": "{n} 件のチャット",
+    "en": "{n} chats",
+    "zh": "{n} 个聊天"
+   },
+   "archives.selectAllFiltered": {
+    "ja": "現在の絞り込み結果をすべて選択",
+    "en": "Select all results",
+    "zh": "全选当前筛选结果"
+   },
+   "archives.selectSession": {
+    "ja": "セッション「{name}」を選択",
+    "en": "Select chat {name}",
+    "zh": "选择会话“{name}”"
+   },
+   "archives.restoreSelected": {
+    "ja": "選択項目を復元",
+    "en": "Restore selected",
+    "zh": "恢复所选"
+   },
+   "archives.deleteSelected": {
+    "ja": "選択項目を削除",
+    "en": "Delete selected",
+    "zh": "删除所选"
+   },
+   "archives.timestamp": {
+    "ja": "{date} {time}",
+    "en": "{date}, {time}",
+    "zh": "{date}，{time}"
+   },
+   "archives.restoreProject": {
+    "ja": "プロジェクトの全チャットを復元",
+    "en": "Restore all chats in this project",
+    "zh": "恢复项目全部聊天"
+   },
+   "archives.restoreUngrouped": {
+    "ja": "すべて復元",
+    "en": "Restore all",
+    "zh": "全部恢复"
+   },
+   "archives.deleteProject": {
+    "ja": "プロジェクトの全チャットを削除",
+    "en": "Delete all chats in this project",
+    "zh": "删除项目全部聊天"
+   },
+   "archives.deleteUngrouped": {
+    "ja": "すべて削除",
+    "en": "Delete all",
+    "zh": "全部删除"
+   },
+   "archives.projectActions": {
+    "ja": "プロジェクト「{name}」のアーカイブ操作",
+    "en": "Archive actions for project {name}",
+    "zh": "项目“{name}”的归档操作"
+   },
+   "archives.ungroupedActions": {
+    "ja": "未分類チャットのアーカイブ操作",
+    "en": "Archive actions for ungrouped chats",
+    "zh": "未分组聊天的归档操作"
+   },
+   "archives.restoreSuccess": {
+    "ja": "{n} 件のアーカイブ済みチャットを復元しました。",
+    "en": "Restored {n} archived chats.",
+    "zh": "已恢复 {n} 个已归档聊天。"
+   },
+   "archives.restoreBatchFailed": {
+    "ja": "一括復元に失敗しました：{detail}",
+    "en": "Could not restore the archived chats: {detail}",
+    "zh": "批量恢复失败：{detail}"
+   },
+   "archives.deleteSelectedTitle": {
+    "ja": "選択したアーカイブ済みチャットを削除",
+    "en": "Delete selected archived chats",
+    "zh": "删除所选已归档聊天"
+   },
+   "archives.deleteSelectedDesc": {
+    "ja": "選択した {n} 件のアーカイブ済みチャット、そのサブエージェント（実行中を含む）およびログを完全に削除します。他のチャットには影響しません。この操作は元に戻せません。",
+    "en": "This permanently deletes the selected {n} archived chats, their child agents (including any that are still running), and their records. Other chats are not affected. This cannot be undone.",
+    "zh": "将永久删除所选的 {n} 个已归档聊天及其子代理（含正在运行的）和记录。其他聊天不会受影响，此操作不可恢复。"
+   },
+   "archives.deleteSelectedConfirm": {
+    "ja": "選択したチャットを削除",
+    "en": "Delete selected chats",
+    "zh": "删除所选聊天"
+   },
+   "archives.deleteProjectTitle": {
+    "ja": "「{name}」内のアーカイブ済みチャットを削除",
+    "en": "Delete archived chats in {name}",
+    "zh": "删除“{name}”中的已归档聊天"
+   },
+   "archives.deleteProjectDesc": {
+    "ja": "「{name}」内の {n} 件のアーカイブ済みチャット、そのサブエージェントおよびログを完全に削除します。プロジェクトフォルダーや未アーカイブのチャットには影響しません。この操作は元に戻せません。",
+    "en": "This permanently deletes the {n} archived chats in {name}, their child agents, and their records. The project directory and unarchived chats are not affected. This cannot be undone.",
+    "zh": "将永久删除“{name}”中的 {n} 个已归档聊天及其子代理和记录。项目目录和未归档聊天不会受影响，此操作不可恢复。"
+   },
+   "archives.deleteProjectConfirm": {
+    "ja": "プロジェクトの全チャットを削除",
+    "en": "Delete all project chats",
+    "zh": "删除项目全部聊天"
+   },
+   "archives.deleteUngroupedTitle": {
+    "ja": "未分類のアーカイブ済みチャットを削除",
+    "en": "Delete ungrouped archived chats",
+    "zh": "删除未分组的已归档聊天"
+   },
+   "archives.deleteUngroupedDesc": {
+    "ja": "未分類の {n} 件のアーカイブ済みチャット、そのサブエージェントおよびログを完全に削除します。他のプロジェクトや未アーカイブのチャットには影響しません。この操作は元に戻せません。",
+    "en": "This permanently deletes the {n} ungrouped archived chats, their child agents, and their records. Other projects and unarchived chats are not affected. This cannot be undone.",
+    "zh": "将永久删除未分组中的 {n} 个已归档聊天及其子代理和记录。其他项目和未归档聊天不会受影响，此操作不可恢复。"
+   },
+   "archives.deleteUngroupedConfirm": {
+    "ja": "未分類の全チャットを削除",
+    "en": "Delete all ungrouped chats",
+    "zh": "删除未分组的全部聊天"
+   },
+   "archives.deleteBatchPending": {
+    "ja": "アーカイブ済みチャットを削除中…",
+    "en": "Deleting archived chats…",
+    "zh": "正在删除已归档聊天…"
+   },
+   "archives.deleteSuccess": {
+    "ja": "{n} 件のアーカイブ済みチャットを削除しました。",
+    "en": "Deleted {n} archived chats.",
+    "zh": "已删除 {n} 个已归档聊天。"
+   },
+   "archives.deleteSuccessWithSkipped": {
+    "ja": "{deleted} 件のアーカイブ済みチャットを削除し、存在しないセッションの古いアーカイブ記録 {skipped} 件を整理しました。",
+    "en": "Deleted {deleted} archived chats and cleared {skipped} stale archive entries for sessions that no longer exist.",
+    "zh": "已删除 {deleted} 个已归档聊天；另清理 {skipped} 个已不存在会话的归档记录。"
+   },
+   "archives.deleteSkipped": {
+    "ja": "存在しないセッションの古いアーカイブ記録 {n} 件を整理しました。",
+    "en": "Cleared {n} stale archive entries for sessions that no longer exist.",
+    "zh": "已清理 {n} 个已不存在会话的归档记录。"
+   },
+   "archives.deletePartial": {
+    "ja": "{deleted} 件のチャットを削除し、古い記録 {skipped} 件を整理しました。{failed} 件の削除に失敗しました：{detail}",
+    "en": "Deleted {deleted} chats and cleared {skipped} stale archive entries; {failed} could not be deleted: {detail}",
+    "zh": "已删除 {deleted} 个聊天，清理 {skipped} 个已不存在会话的归档记录；{failed} 个删除失败：{detail}"
+   },
+   "archives.unarchiveUnknown": {
+    "ja": "セッションが存在しないため、アーカイブを解除できません。",
+    "en": "This session no longer exists, so it cannot be unarchived.",
+    "zh": "会话已不存在，无法取消归档。"
+   },
+   "archives.unarchiveFailed": {
+    "ja": "アーカイブ解除に失敗しました：{detail}",
+    "en": "Could not unarchive the session: {detail}",
+    "zh": "取消归档失败：{detail}"
+   },
+   "archives.archiveUnknown": {
+    "ja": "セッションが存在しないため、アーカイブできません。",
+    "en": "This session no longer exists, so it cannot be archived.",
+    "zh": "会话已不存在，无法归档。"
+   },
+   "archives.archiveFailed": {
+    "ja": "アーカイブに失敗しました：{detail}",
+    "en": "Could not archive the session: {detail}",
+    "zh": "归档失败：{detail}"
+   },
+   "archives.archiveActive": {
+    "ja": "セッションはまだ実行中です（{kinds}）。",
+    "en": "This conversation is still running ({kinds}).",
+    "zh": "会话仍在运行（{kinds}）。"
+   },
+   "archiveActive.title": {
+    "ja": "停止してアーカイブ",
+    "en": "Stop and archive",
+    "zh": "停止并归档"
+   },
+   "archiveActive.desc": {
+    "ja": "「{name}」には進行中の処理があります：{kinds}。アーカイブする前にこれらを停止します。",
+    "en": "“{name}” still has work in progress: {kinds}. Archiving stops that work first.",
+    "zh": "“{name}”仍有正在进行的工作：{kinds}。归档前会停止这些工作。"
+   },
+   "archiveActive.confirm": {
+    "ja": "停止してアーカイブ",
+    "en": "Stop and archive",
+    "zh": "停止并归档"
+   },
+   "archives.forkFailed": {
+    "ja": "セッションの分岐に失敗しました：{detail}",
+    "en": "Could not fork the session: {detail}",
+    "zh": "分叉会话失败：{detail}"
+   },
+   "deleteSession.title": {
+    "ja": "セッションを削除",
+    "en": "Delete session",
+    "zh": "删除会话"
+   },
+   "deleteSession.confirmTitle": {
+    "ja": "セッションを削除しますか？",
+    "en": "Delete session?",
+    "zh": "删除会话？"
+   },
+   "deleteSession.desc": {
+    "ja": "セッション「{name}」、そのサブエージェント（実行中を含む）およびすべてのログ（対話内容、統計、キャッシュ）を完全に削除します。この操作は元に戻せません。",
+    "en": "This permanently deletes session “{name}”, its child agents (including any that are still running), and all of its records (conversation, stats, cache). This cannot be undone.",
+    "zh": "将永久删除会话“{name}”及其子代理（含正在运行的）和全部记录（对话内容、统计、缓存），此操作不可恢复。"
+   },
+   "deleteSession.pending": {
+    "ja": "セッションを削除中…",
+    "en": "Deleting session…",
+    "zh": "正在删除会话…"
+   },
+   "deleteSession.unknown": {
+    "ja": "セッションが存在しないか、既に削除されています。",
+    "en": "This session no longer exists or was already deleted.",
+    "zh": "会话已不存在或已被删除。"
+   },
+   "deleteSession.failed": {
+    "ja": "セッションの削除に失敗しました：{detail}",
+    "en": "Could not delete the session: {detail}",
+    "zh": "删除会话失败：{detail}"
+   },
+   "menu.archiveWorkspace": {
+    "ja": "ワークスペースをアーカイブ",
+    "en": "Archive workspace",
+    "zh": "归档工作区"
+   },
+   "menu.copyWorkspacePath": {
+    "ja": "フォルダーパスをコピー",
+    "en": "Copy folder path",
+    "zh": "复制目录"
+   },
+   "menu.openInExplorer": {
+    "ja": "フォルダーを開く",
+    "en": "Open folder",
+    "zh": "打开目录"
+   },
+   "menu.moveSession": {
+    "ja": "ワークスペースに移動",
+    "en": "Move to workspace",
+    "zh": "移动到工作区"
+   },
+   "moveSession.noOtherWorkspaces": {
+    "ja": "移動可能な他のワークスペースがありません",
+    "en": "No other workspaces available",
+    "zh": "暂无可移动的其他工作区"
+   },
+   "moveSession.success": {
+    "ja": "セッションを「{name}」に正常に移動しました",
+    "en": "Session successfully moved to “{name}”",
+    "zh": "会话已成功移动到“{name}”"
+   },
+   "archiveWorkspace.title": {
+    "ja": "{n} 件のセッションをアーカイブしますか？",
+    "en": "Archive {n} conversations?",
+    "zh": "归档 {n} 个会话？"
+   },
+   "archiveWorkspace.desc": {
+    "ja": "「{name}」内のすべてのセッションをアーカイブします。後から「アーカイブセッション」で確認できます。",
+    "en": "This archives all conversations in “{name}”. You can find them later in Archived sessions.",
+    "zh": "这会将“{name}”中的会话归档。之后可以在“设置 → 归档会话”中找到它们。"
+   },
+   "archiveWorkspace.confirm": {
+    "ja": "すべてアーカイブ",
+    "en": "Archive all",
+    "zh": "全部归档"
+   },
+   "archiveWorkspace.pending": {
+    "ja": "セッションをアーカイブ中…",
+    "en": "Archiving conversations…",
+    "zh": "正在归档会话…"
+   },
+   "date.ymd": {
+    "ja": "{y}年{m}月{d}日",
+    "en": "{y}-{m}-{d}",
+    "zh": "{y}年{m}月{d}日"
+   }
+  }
+ },
+ "packageText": {
+  "セッションのアーカイブ、復元、お気に入り、完全削除、および破損したセッションログの診断。": {
+   "en": "Archive, restore, favorite, and permanently delete sessions, and diagnose damaged session logs.",
+   "zh": "归档、恢复、收藏和永久删除会话，并诊断损坏的会话日志。"
+  }
+ },
+ "englishText": {
+  "Archive, restore, favorite, and permanently delete sessions, and diagnose damaged session logs.": {
+   "zh": "归档、恢复、收藏和永久删除会话，并诊断损坏的会话日志。",
+   "ja": "セッションのアーカイブ、復元、お気に入り、完全削除、および破損したセッションログの診断。"
+  }
+ }
+}

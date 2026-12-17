@@ -1,36 +1,59 @@
-// Build one chunk per translation pack, lib/client.<pack>-ko.js, from i18n/<pack>/ko.json checked
-// against i18n/<pack>/source.json. A translation whose {placeholders} differ from its source text
-// (Japanese), or that carries U+200B / U+FEFF, fails the
-// build; an untranslated entry only warns, because the page then shows the English text.
+// Build one chunk per translation pack from i18n/dsh/ko.json (lib/client.dsh-ko.js) and every
+// i18n/plugins/<pack>/ko.json (lib/client.plugin-<pack>-ko.js), checked against its source.json.
+// A translation whose {placeholders} (or $1/$2 captures for domPatterns) differ from its source
+// text, or that carries U+200B / U+FEFF, fails the build; an untranslated entry only warns.
 //
 //   node scripts/build.mjs
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (path) => JSON.parse(readFileSync(join(ROOT, path), 'utf8'))
-const placeholders = (text) => [...new Set(text.match(/\{\w+\}/g) ?? [])].sort().join(' ')
+const placeholders = (text) => [...new Set((text ?? '').match(/\{\w+\}/g) ?? [])].sort().join(' ')
+const captures = (text) => [...new Set((text ?? '').match(/\$\d+/g) ?? [])].sort().join(' ')
 const label = (text) => JSON.stringify(text).slice(0, 60)
 const list = (items) => `${items.slice(0, 20).join('\n  ')}${items.length > 20 ? '\n  …' : ''}`
 
+function discoverPacks() {
+  const packs = []
+  if (existsSync(join(ROOT, 'i18n/dsh/source.json'))) {
+    packs.push({ name: 'dsh', dir: 'i18n/dsh', chunk: 'client.dsh-ko.js' })
+  }
+  const pluginsRoot = join(ROOT, 'i18n/plugins')
+  if (existsSync(pluginsRoot)) {
+    for (const name of readdirSync(pluginsRoot).sort()) {
+      const full = join(pluginsRoot, name)
+      if (!statSync(full).isDirectory()) continue
+      if (!existsSync(join(full, 'source.json'))) continue
+      packs.push({ name: `plugins/${name}`, dir: `i18n/plugins/${name}`, chunk: `client.plugin-${name}-ko.js` })
+    }
+  }
+  return packs
+}
+
 let failed = false
-for (const pack of readdirSync(join(ROOT, 'i18n')).sort()) {
-  if (!existsSync(join(ROOT, `i18n/${pack}/ko.json`))) {
-    console.warn(`skip ${pack}: i18n/${pack}/ko.json does not exist yet`)
+for (const pack of discoverPacks()) {
+  if (!existsSync(join(ROOT, `${pack.dir}/ko.json`))) {
+    console.warn(`skip ${pack.name}: ${pack.dir}/ko.json does not exist yet`)
     continue
   }
-  const source = read(`i18n/${pack}/source.json`)
-  const ko = read(`i18n/${pack}/ko.json`)
+  const source = read(`${pack.dir}/source.json`)
+  const ko = read(`${pack.dir}/ko.json`)
   const errors = []
   const missing = []
-  const take = (where, original, translated) => {
+  const take = (where, original, translated, checkCaps = false) => {
     if (typeof translated !== 'string') {
       missing.push(where)
       return false
     }
     if (/[\u200B\uFEFF]/.test(translated)) errors.push(`${where}: contains U+200B or U+FEFF`)
-    if (placeholders(original) !== placeholders(translated)) errors.push(`${where}: placeholders ${placeholders(original) || '(none)'} ≠ ${placeholders(translated) || '(none)'}`)
+    if (placeholders(original) !== placeholders(translated)) {
+      errors.push(`${where}: placeholders ${placeholders(original) || '(none)'} ≠ ${placeholders(translated) || '(none)'}`)
+    }
+    if (checkCaps && captures(original) !== captures(translated)) {
+      errors.push(`${where}: captures ${captures(original) || '(none)'} ≠ ${captures(translated) || '(none)'}`)
+    }
     return true
   }
 
@@ -38,10 +61,11 @@ for (const pack of readdirSync(join(ROOT, 'i18n')).sort()) {
   for (const [ns, keys] of Object.entries(source.ui ?? {})) {
     for (const [key, text] of Object.entries(keys)) {
       const translated = ko.ui?.[ns]?.[key]
-      if (take(`ui ${ns} ${key}`, text.ja ?? text.en, translated)) (dictionaries[ns] ??= {})[key] = translated
+      const ref = text.ja ?? text.en ?? text.zh
+      if (take(`ui ${ns} ${key}`, ref, translated)) (dictionaries[ns] ??= {})[key] = translated
     }
   }
-  // Display text without keys, by Japanese original (package titles and descriptions).
+
   const byText = (field) => {
     const out = {}
     for (const original of Object.keys(source[field] ?? {})) {
@@ -51,32 +75,55 @@ for (const pack of readdirSync(join(ROOT, 'i18n')).sort()) {
     return out
   }
   const packageText = byText('packageText')
+  const englishText = byText('englishText')
+  const domText = byText('domText')
+
+  const domPatterns = []
+  for (const [id, entry] of Object.entries(source.domPatterns ?? {})) {
+    const translated = ko.domPatterns?.[id]
+    if (take(`domPatterns ${id}`, entry.zh ?? entry.en ?? '', translated, true)) {
+      domPatterns.push([entry.match, translated])
+    }
+  }
+
   const stale = [
     ...Object.entries(ko.ui ?? {}).flatMap(([ns, keys]) => Object.keys(keys).filter((key) => source.ui?.[ns]?.[key] === undefined).map((key) => `ui ${ns} ${key}`)),
-    ...['packageText'].flatMap((field) => Object.keys(ko[field] ?? {}).filter((text) => source[field]?.[text] === undefined).map((text) => `${field} ${label(text)}`)),
+    ...['packageText', 'englishText', 'domText'].flatMap((field) => Object.keys(ko[field] ?? {}).filter((text) => source[field]?.[text] === undefined).map((text) => `${field} ${label(text)}`)),
+    ...Object.keys(ko.domPatterns ?? {}).filter((id) => source.domPatterns?.[id] === undefined).map((id) => `domPatterns ${id}`),
   ]
 
   const origin = source.dshVersion ? `DeepSeek Harness ${source.dshVersion}` : `${source.package}@${source.version}`
   if (errors.length) {
     failed = true
-    for (const error of errors) console.error(`error: ${pack}: ${error}`)
+    for (const error of errors) console.error(`error: ${pack.name}: ${error}`)
     continue
   }
-  const exports = { dictionaries, packageText }
-  const chunk = `client.${pack}-ko.js`
-  const body = `// Generated by scripts/build.mjs from i18n/${pack}/ko.json for ${origin}. Do not edit.
+
+  const exports = {
+    dictionaries,
+    packageText,
+    englishText,
+    domText,
+    ...(domPatterns.length ? { domPatterns } : {}),
+    ...(source.domSelectors?.length && (Object.keys(domText).length || domPatterns.length) ? { domSelectors: source.domSelectors } : {}),
+  }
+  const body = `// Generated by scripts/build.mjs from ${pack.dir}/ko.json for ${origin}. Do not edit.
 window.__ModuleLoader__.load({
   id: 'dsh-locale-ko',
-  chunk: '${chunk}',
+  chunk: '${pack.chunk}',
   factory: () => ({
-${Object.entries(exports).filter(([, value]) => Object.keys(value).length).map(([name, value]) => `    ${name}: ${JSON.stringify(value)},`).join('\n')}
+${Object.entries(exports)
+  .filter(([, value]) => (Array.isArray(value) ? value.length : Object.keys(value).length))
+  .map(([name, value]) => `    ${name}: ${JSON.stringify(value)},`)
+  .join('\n')}
   }),
 })
 `
-  writeFileSync(join(ROOT, 'lib', chunk), body)
+  writeFileSync(join(ROOT, 'lib', pack.chunk), body)
   const keys = Object.values(dictionaries).reduce((sum, dict) => sum + Object.keys(dict).length, 0)
-  console.log(`lib/${chunk}: ${Object.keys(dictionaries).length} namespaces, ${keys} keys, ${Object.keys(packageText).length} display texts (${origin})`)
-  if (missing.length) console.warn(`warning: ${pack}: ${missing.length} untranslated (shown in English):\n  ${list(missing)}`)
-  if (stale.length) console.warn(`warning: ${pack}: ${stale.length} translations no longer in the source:\n  ${list(stale)}`)
+  const extra = Object.keys(packageText).length + Object.keys(englishText).length + Object.keys(domText).length + domPatterns.length
+  console.log(`lib/${pack.chunk}: ${Object.keys(dictionaries).length} namespaces, ${keys} keys, ${extra} extra texts (${origin})`)
+  if (missing.length) console.warn(`warning: ${pack.name}: ${missing.length} untranslated:\n  ${list(missing)}`)
+  if (stale.length) console.warn(`warning: ${pack.name}: ${stale.length} translations no longer in the source:\n  ${list(stale)}`)
 }
 if (failed) process.exit(1)

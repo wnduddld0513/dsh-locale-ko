@@ -15,13 +15,14 @@
   "files": [
     "index.js",
     "lib/client.js",
-    "lib/client.dsh-ko.js",
+    "lib/client.*-ko.js",
     "cordis.patch.yml",
     "locale/*.json",
     "README.md"
   ],
   "scripts": {
     "extract": "node scripts/extract.mjs",
+    "extract:plugins": "node scripts/extract-plugins.mjs",
     "build": "node scripts/build.mjs"
   },
   "dsh": {

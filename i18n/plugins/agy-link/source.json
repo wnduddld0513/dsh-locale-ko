@@ -1,0 +1,2423 @@
+{
+ "package": "dsh-agy-link",
+ "version": "0.6.155",
+ "mode": "dictionaries",
+ "ui": {
+  "agy-link": {
+   "section.label": {
+    "zh": "Antigravity",
+    "en": "Antigravity"
+   },
+   "code.title": {
+    "zh": "代码",
+    "en": "Code"
+   },
+   "code.inspect": {
+    "zh": "检查",
+    "en": "Inspect"
+   },
+   "tv.command": {
+    "zh": "命令",
+    "en": "Command"
+   },
+   "tv.write": {
+    "zh": "写入",
+    "en": "Write"
+   },
+   "tv.edit": {
+    "zh": "编辑",
+    "en": "Edit"
+   },
+   "tv.read": {
+    "zh": "读取",
+    "en": "Read"
+   },
+   "tv.search": {
+    "zh": "搜索",
+    "en": "Search"
+   },
+   "tv.webSearch": {
+    "zh": "网页搜索",
+    "en": "Web Search"
+   },
+   "tv.list": {
+    "zh": "列表",
+    "en": "List"
+   },
+   "tv.delete": {
+    "zh": "删除",
+    "en": "Delete"
+   },
+   "tv.tool": {
+    "zh": "工具",
+    "en": "Tool"
+   },
+   "tv.checklist": {
+    "zh": "检查清单",
+    "en": "Checklist"
+   },
+   "tv.focus": {
+    "zh": "当前焦点",
+    "en": "Focus"
+   },
+   "tv.checklistProgress": {
+    "zh": "{done}/{total} 步",
+    "en": "{done}/{total} steps"
+   },
+   "tv.checklistInProgress": {
+    "zh": "{count} 进行中",
+    "en": "{count} in progress"
+   },
+   "tv.checklistSkipped": {
+    "zh": "{count} 已跳过",
+    "en": "{count} skipped"
+   },
+   "tv.checklistFailed": {
+    "zh": "{count} 失败",
+    "en": "{count} failed"
+   },
+   "tv.noOutput": {
+    "zh": "(无输出)",
+    "en": "(no output)"
+   },
+   "tv.noMatches": {
+    "zh": "(无匹配)",
+    "en": "(no matches)"
+   },
+   "tv.noChanges": {
+    "zh": "(无文本变更)",
+    "en": "(no textual changes)"
+   },
+   "tv.emptyDir": {
+    "zh": "(空目录)",
+    "en": "(empty directory)"
+   },
+   "tv.noDetail": {
+    "zh": "(无详情)",
+    "en": "(no detail)"
+   },
+   "tv.mirrorReloadSkipped": {
+    "zh": "步骤已在 agy 中执行完成（插件重载期间跳过结果回放，非工具报错）",
+    "en": "Step already executed in agy (result replay skipped during bridge reload — not a tool error)."
+   },
+   "tv.hint.expandInspect": {
+    "zh": "点击展开 · 右键检查",
+    "en": "Click to expand · right-click to inspect"
+   },
+   "tv.hint.collapseInspect": {
+    "zh": "点击收起 · 右键检查",
+    "en": "Click to collapse · right-click to inspect"
+   },
+   "tv.hint.expand": {
+    "zh": "点击展开",
+    "en": "Click to expand"
+   },
+   "tv.hint.collapse": {
+    "zh": "点击收起",
+    "en": "Click to collapse"
+   },
+   "tv.diffMore": {
+    "zh": "… 其余 {count} 行未渲染",
+    "en": "… {count} more lines not rendered"
+   },
+   "code.copy": {
+    "zh": "复制",
+    "en": "Copy"
+   },
+   "code.copied": {
+    "zh": "已复制",
+    "en": "Copied"
+   },
+   "console.title": {
+    "zh": "Antigravity 管理控制台",
+    "en": "Antigravity Management Console"
+   },
+   "status.ready": {
+    "zh": "就绪",
+    "en": "Ready"
+   },
+   "status.needsAuth": {
+    "zh": "待认证",
+    "en": "Authentication required"
+   },
+   "status.loading": {
+    "zh": "正在加载 Antigravity 状态...",
+    "en": "Loading Antigravity status..."
+   },
+   "status.authRequired": {
+    "zh": "需重新登录",
+    "en": "Sign in again required"
+   },
+   "status.cooldown": {
+    "zh": "冷却中",
+    "en": "Cooling down"
+   },
+   "status.tosBanned": {
+    "zh": "已封禁 (ToS)",
+    "en": "Suspended (ToS)"
+   },
+   "status.validationRequired": {
+    "zh": "需安全验证",
+    "en": "Verification required"
+   },
+   "status.authReview": {
+    "zh": "认证复核中",
+    "en": "Verifying sign-in"
+   },
+   "status.authReviewHint": {
+    "zh": "后台正在复核此账号，通常几分钟内自动恢复，无需重新登录",
+    "en": "the plugin is re-checking this account in the background — it usually recovers within minutes and needs no sign-in"
+   },
+   "account.setActive": {
+    "zh": "设为当前",
+    "en": "Set active"
+   },
+   "account.settingActive": {
+    "zh": "切换中",
+    "en": "Switching..."
+   },
+   "account.activeSet": {
+    "zh": "已切换当前使用账号",
+    "en": "Active account switched"
+   },
+   "account.activeSetFailed": {
+    "zh": "该模型组下此账号当前不可用（冷却中或需重新登录）",
+    "en": "Account not currently eligible for this family (cooling down or auth required)"
+   },
+   "account.reauth": {
+    "zh": "重新登录",
+    "en": "Sign in again"
+   },
+   "account.reauthing": {
+    "zh": "重登中",
+    "en": "Signing in..."
+   },
+   "account.reauthTitle": {
+    "zh": "原位重新登录此账号（保留别名、代理与优先级）",
+    "en": "Re-authenticate this account in place (keeps alias, proxy and priority)"
+   },
+   "status.proxy": {
+    "zh": "代理",
+    "en": "Proxy"
+   },
+   "status.inUse": {
+    "zh": "当前使用",
+    "en": "In use"
+   },
+   "account.predictedInUse": {
+    "zh": "预计使用",
+    "en": "predicted"
+   },
+   "account.add": {
+    "zh": "添加 Google 账号",
+    "en": "Add Google account"
+   },
+   "account.addCredential": {
+    "zh": "添加账号 / 密钥",
+    "en": "Add account / key"
+   },
+   "account.aliasDefault": {
+    "zh": "备用 Google 账号 {number}",
+    "en": "Backup Google account {number}"
+   },
+   "account.defaultAlias": {
+    "zh": "主账号（系统登录）",
+    "en": "Primary account (system sign-in)"
+   },
+   "account.rename": {
+    "zh": "重命名",
+    "en": "Rename"
+   },
+   "account.renameTitle": {
+    "zh": "编辑该账号的显示名称",
+    "en": "Edit this account label"
+   },
+   "account.renameEmpty": {
+    "zh": "账号名称不能为空",
+    "en": "Account label must not be empty"
+   },
+   "account.renamed": {
+    "zh": "账号名称已更新",
+    "en": "Account label updated"
+   },
+   "account.renamePlaceholder": {
+    "zh": "账号名称",
+    "en": "Account label"
+   },
+   "decision.quickFill": {
+    "zh": "💬 点击选项快速填入：",
+    "en": "💬 Click an option to fill it in:"
+   },
+   "decision.insertTooltip": {
+    "zh": "点击填入: {text}",
+    "en": "Insert: {text}"
+   },
+   "decision.insertPayload": {
+    "zh": "我选择 {choice}",
+    "en": "I choose {choice}"
+   },
+   "image.zoomHint": {
+    "zh": "{alt}（点击全屏放大）",
+    "en": "{alt} (click to view full screen)"
+   },
+   "image.previewTitle": {
+    "zh": "预览图片（{name}）",
+    "en": "Preview ({name})"
+   },
+   "image.previewChip": {
+    "zh": "预览",
+    "en": "Preview"
+   },
+   "image.playTitle": {
+    "zh": "播放视频（{name}）",
+    "en": "Play video ({name})"
+   },
+   "image.playChip": {
+    "zh": "播放",
+    "en": "Play"
+   },
+   "image.lightboxHint": {
+    "zh": "点击放大预览",
+    "en": "Click to open lightbox"
+   },
+   "audio.toggleTitle": {
+    "zh": "播放/切换音频播放器（{name}）",
+    "en": "Play/toggle audio player ({name})"
+   },
+   "audio.listenChip": {
+    "zh": "试听",
+    "en": "Listen"
+   },
+   "audio.openBtn": {
+    "zh": "打开",
+    "en": "Open"
+   },
+   "embed.collapse": {
+    "zh": "收起",
+    "en": "Collapse"
+   },
+   "embed.expand": {
+    "zh": "展开",
+    "en": "Expand"
+   },
+   "embed.source": {
+    "zh": "源码",
+    "en": "Source"
+   },
+   "file.openedInSidebar": {
+    "zh": "已在原生边栏打开：{name}",
+    "en": "Opened in the sidebar: {name}"
+   },
+   "file.openedInSystem": {
+    "zh": "已在系统程序中打开：{name}",
+    "en": "Opened in the system app: {name}"
+   },
+   "file.openFailed": {
+    "zh": "打开失败：{error}",
+    "en": "Could not open: {error}"
+   },
+   "file.notFound": {
+    "zh": "未找到文件",
+    "en": "file not found"
+   },
+   "lightbox.zoomIn": {
+    "zh": "放大",
+    "en": "Zoom in"
+   },
+   "lightbox.zoomOut": {
+    "zh": "缩小",
+    "en": "Zoom out"
+   },
+   "lightbox.reset": {
+    "zh": "实际大小（1:1）",
+    "en": "Actual size (1:1)"
+   },
+   "lightbox.openWithApp": {
+    "zh": "用系统默认应用打开",
+    "en": "Open with the default app"
+   },
+   "lightbox.reveal": {
+    "zh": "在访达 / 资源管理器中显示",
+    "en": "Reveal in the file manager"
+   },
+   "lightbox.copyPath": {
+    "zh": "复制完整文件路径",
+    "en": "Copy the full file path"
+   },
+   "lightbox.copyImage": {
+    "zh": "复制图片到剪贴板（⌘/Ctrl+C）",
+    "en": "Copy image to clipboard (Ctrl/Cmd+C)"
+   },
+   "lightbox.close": {
+    "zh": "关闭（ESC）",
+    "en": "Close (ESC)"
+   },
+   "lightbox.unavailableTitle": {
+    "zh": "无法直接预览媒体",
+    "en": "Preview unavailable"
+   },
+   "lightbox.unavailableHint": {
+    "zh": "文件可能正在生成中、已移动或格式需由外部应用呈现。",
+    "en": "The file may still be generating, may have moved, or needs an external app."
+   },
+   "lightbox.revealAction": {
+    "zh": "在访达/资源管理器中查找",
+    "en": "Reveal in the file manager"
+   },
+   "lightbox.revealed": {
+    "zh": "已在文件管理器中定位",
+    "en": "Revealed in the file manager"
+   },
+   "lightbox.revealFailed": {
+    "zh": "无法定位文件",
+    "en": "Could not locate the file"
+   },
+   "lightbox.revealFailedDetail": {
+    "zh": "定位失败：{error}",
+    "en": "Could not reveal: {error}"
+   },
+   "lightbox.openedInApp": {
+    "zh": "已在系统应用中打开",
+    "en": "Opened in the system app"
+   },
+   "lightbox.openFailed": {
+    "zh": "打开失败：{error}",
+    "en": "Could not open: {error}"
+   },
+   "lightbox.unknownError": {
+    "zh": "未知错误",
+    "en": "unknown error"
+   },
+   "lightbox.pathCopied": {
+    "zh": "文件路径已复制到剪贴板",
+    "en": "File path copied to the clipboard"
+   },
+   "lightbox.imageCopied": {
+    "zh": "图片已复制到剪贴板",
+    "en": "Image copied to the clipboard"
+   },
+   "lightbox.copyImageFailed": {
+    "zh": "复制图片失败：{error}",
+    "en": "Could not copy image: {error}"
+   },
+   "lightbox.hintClose": {
+    "zh": "ESC 退出 · 点击空白处关闭",
+    "en": "ESC to exit · click the backdrop to close"
+   },
+   "lightbox.hintZoom": {
+    "zh": "ESC 退出 · 滚轮缩放 · 拖拽平移 · ⌘/Ctrl+C 复制图片",
+    "en": "ESC to exit · scroll to zoom · drag to pan · Ctrl/Cmd+C to copy"
+   },
+   "lightbox.loading": {
+    "zh": "加载媒体中…",
+    "en": "Loading media…"
+   },
+   "lightbox.zoomInChip": {
+    "zh": "放大",
+    "en": "Zoom in"
+   },
+   "lightbox.zoomOutChip": {
+    "zh": "缩小",
+    "en": "Zoom out"
+   },
+   "lightbox.openChip": {
+    "zh": "打开",
+    "en": "Open"
+   },
+   "lightbox.revealChip": {
+    "zh": "定位",
+    "en": "Reveal"
+   },
+   "lightbox.copyImageChip": {
+    "zh": "复制图片",
+    "en": "Copy image"
+   },
+   "lightbox.copyChip": {
+    "zh": "复制路径",
+    "en": "Copy path"
+   },
+   "lightbox.copiedChip": {
+    "zh": "✓ 已复制",
+    "en": "✓ Copied"
+   },
+   "lightbox.closeChip": {
+    "zh": "关闭",
+    "en": "Close"
+   },
+   "mermaid.viewSource": {
+    "zh": "查看源码",
+    "en": "View source"
+   },
+   "mermaid.viewDiagram": {
+    "zh": "查看图表",
+    "en": "View diagram"
+   },
+   "mermaid.toggle": {
+    "zh": "切换图表与原始代码",
+    "en": "Switch between the diagram and its source"
+   },
+   "mermaid.parseFailed": {
+    "zh": "⚠️ Mermaid 图表解析失败，已保留原始代码呈现",
+    "en": "⚠️ This Mermaid diagram could not be rendered; the source is kept below."
+   },
+   "compaction.contextCompacted": {
+    "zh": "上下文已压缩",
+    "en": "Context compacted"
+   },
+   "question.insert": {
+    "zh": "💬 填入对话框",
+    "en": "💬 Insert into the chat"
+   },
+   "question.inserted": {
+    "zh": "✓ 已填入对话框",
+    "en": "✓ Inserted into the chat"
+   },
+   "question.recorded": {
+    "zh": "已记录：{value}",
+    "en": "Recorded: {value}"
+   },
+   "account.proxyPlaceholder": {
+    "zh": "专属代理 URL（如 http://127.0.0.1:7890，留空则继承全局）",
+    "en": "Dedicated proxy URL (e.g. http://127.0.0.1:7890; leave blank to inherit global)"
+   },
+   "account.aliasPlaceholder": {
+    "zh": "账号别名（例如：备用账号 2）",
+    "en": "Account alias (for example: Backup account 2)"
+   },
+   "account.removeTitle": {
+    "zh": "移除此账号",
+    "en": "Remove this account"
+   },
+   "aria.aliasInput": {
+    "zh": "账号别名",
+    "en": "Account alias"
+   },
+   "aria.proxyInput": {
+    "zh": "专属代理 URL",
+    "en": "Dedicated proxy URL"
+   },
+   "aria.authCodeInput": {
+    "zh": "授权码或回调 URL",
+    "en": "Authorization code or callback URL"
+   },
+   "aria.closeToast": {
+    "zh": "关闭提示",
+    "en": "Dismiss notification"
+   },
+   "account.details": {
+    "zh": "明细",
+    "en": "Details"
+   },
+   "account.collapse": {
+    "zh": "收起",
+    "en": "Collapse"
+   },
+   "account.expandOthers": {
+    "zh": "展开查看 Claude & GPT-OSS 模型额度",
+    "en": "Expand Claude & GPT-OSS quotas"
+   },
+   "account.collapseOthers": {
+    "zh": "收起 Claude & GPT-OSS 模型额度",
+    "en": "Collapse Claude & GPT-OSS quotas"
+   },
+   "account.otherModels": {
+    "zh": "Claude / GPT 额度",
+    "en": "Claude / GPT quotas"
+   },
+   "account.expandModels": {
+    "zh": "展开查看模型明细",
+    "en": "Expand model details"
+   },
+   "account.collapseModels": {
+    "zh": "收起模型明细",
+    "en": "Collapse model details"
+   },
+   "account.sync": {
+    "zh": "同步",
+    "en": "Sync"
+   },
+   "account.syncing": {
+    "zh": "同步中",
+    "en": "Syncing..."
+   },
+   "account.syncTitle": {
+    "zh": "刷新此账号（换号后立即同步 email / 额度 / 模型）",
+    "en": "Refresh this account (sync email, quota, and models after switching accounts)"
+   },
+   "account.models": {
+    "zh": "单模型明细：",
+    "en": "Per-model details:"
+   },
+   "account.clearCooldown": {
+    "zh": "清除冷却",
+    "en": "Clear cooldown"
+   },
+   "account.clearCooldownDone": {
+    "zh": "已清除冷却限制",
+    "en": "Cooldown cleared"
+   },
+   "account.collapsedCoolingHint": {
+    "zh": "（{families} 冷却中）",
+    "en": " ({families} cooling down)"
+   },
+   "account.poolHeading": {
+    "zh": "账号池 ({count})",
+    "en": "Account Pool ({count})"
+   },
+   "account.removed": {
+    "zh": "已移除账号：{alias}",
+    "en": "Account removed: {alias}"
+   },
+   "plan.ultra": {
+    "zh": "Ultra",
+    "en": "Ultra"
+   },
+   "plan.pro": {
+    "zh": "Pro",
+    "en": "Pro"
+   },
+   "plan.pro-trial": {
+    "zh": "Pro Trial",
+    "en": "Pro Trial"
+   },
+   "plan.plus": {
+    "zh": "Plus",
+    "en": "Plus"
+   },
+   "plan.free": {
+    "zh": "Free",
+    "en": "Free"
+   },
+   "plan.enterprise": {
+    "zh": "Enterprise",
+    "en": "Enterprise"
+   },
+   "quota.modelPaused": {
+    "zh": "单模型暂停",
+    "en": "Model paused"
+   },
+   "quota.fiveHour": {
+    "zh": "5 小时额度",
+    "en": "5-hour quota"
+   },
+   "quota.weekly": {
+    "zh": "周额度",
+    "en": "Weekly quota"
+   },
+   "quota.refreshed": {
+    "zh": "额度已刷新",
+    "en": "Quota refreshed"
+   },
+   "quota.refreshStarted": {
+    "zh": "正在同步额度，稍后自动更新",
+    "en": "Syncing quota — figures update shortly"
+   },
+   "quota.windowReset": {
+    "zh": "已重置 · 可用",
+    "en": "Reset · available"
+   },
+   "quota.windowResetStale": {
+    "zh": "窗口已重置 · 数据停留在 {time}",
+    "en": "window already reset · data from {time}"
+   },
+   "quota.unactivated": {
+    "zh": "未激活",
+    "en": "Unactivated"
+   },
+   "quota.unactivatedTitle": {
+    "zh": "未激活 · 预热启动计时",
+    "en": "Unactivated · warmup to start"
+   },
+   "quota.refreshInProgress": {
+    "zh": "该账号正在刷新中，请稍候",
+    "en": "A refresh is already running for this account"
+   },
+   "quota.unavailableTitle": {
+    "zh": "配额刷新失败",
+    "en": "Quota refresh failed"
+   },
+   "quota.unavailable.no_license": {
+    "zh": "此账号无有效许可（接口 403）",
+    "en": "this account has no valid license (HTTP 403)"
+   },
+   "quota.unavailable.no_summary_access": {
+    "zh": "免费账号 · 仅限周配额（汇总接口被拒绝）",
+    "en": "free-tier account · weekly quota only (the summary endpoint is refused)"
+   },
+   "quota.unavailable.no_summary_access_paid": {
+    "zh": "汇总接口被拒绝（403 PERMISSION_DENIED）· 5 小时/周汇总未更新",
+    "en": "the summary endpoint refused this account (403 PERMISSION_DENIED) · 5h/weekly summary not updated"
+   },
+   "quota.unavailable.validation_required": {
+    "zh": "Google 要求网页验证账号（VALIDATION_REQUIRED）",
+    "en": "Google requires web account verification (VALIDATION_REQUIRED)"
+   },
+   "quota.unavailable.tos_violation": {
+    "zh": "账号已被 Google 停用（TOS_VIOLATION）",
+    "en": "account disabled by Google (TOS_VIOLATION)"
+   },
+   "quota.verifyNow": {
+    "zh": "前往验证",
+    "en": "Verify now"
+   },
+   "quota.unavailable.auth": {
+    "zh": "登录凭据已失效（401）",
+    "en": "the login credential is no longer valid (401)"
+   },
+   "quota.unavailable.unreachable": {
+    "zh": "配额接口不可达",
+    "en": "the quota endpoints are unreachable"
+   },
+   "quota.unavailable.partial": {
+    "zh": "只取到模型级数据，5 小时/周额度未更新",
+    "en": "only per-model data arrived; 5-hour/weekly figures are stale"
+   },
+   "quota.unavailableSince": {
+    "zh": " · 数据停留在 {time}",
+    "en": " · figures last updated {time}"
+   },
+   "quota.paceSurplus": {
+    "zh": "节奏充裕（富裕 +{pct}%）",
+    "en": "Surplus pace (+{pct}%)"
+   },
+   "quota.paceFast": {
+    "zh": "消耗较快（超耗 {pct}%）",
+    "en": "Burning fast (-{pct}%)"
+   },
+   "quota.paceOnTrack": {
+    "zh": "消耗均衡",
+    "en": "On pace"
+   },
+   "quota.timeMarkerTitle": {
+    "zh": "窗口时间剩余基准线",
+    "en": "Remaining time baseline"
+   },
+   "proxy.button": {
+    "zh": "代理",
+    "en": "Proxy"
+   },
+   "proxy.placeholder": {
+    "zh": "专属代理 URL（如：http://127.0.0.1:7890；留空则使用全局）",
+    "en": "Dedicated proxy URL (e.g. http://127.0.0.1:7890; leave blank to use the global proxy)"
+   },
+   "proxy.save": {
+    "zh": "保存",
+    "en": "Save"
+   },
+   "proxy.saved": {
+    "zh": "代理已保存",
+    "en": "Proxy saved"
+   },
+   "cancel": {
+    "zh": "取消",
+    "en": "Cancel"
+   },
+   "auth.openBrowser": {
+    "zh": "打开浏览器登录",
+    "en": "Open browser to sign in"
+   },
+   "auth.openingBrowser": {
+    "zh": "正在打开浏览器...",
+    "en": "Opening browser..."
+   },
+   "auth.importToken": {
+    "zh": "导入 Token",
+    "en": "Import Token"
+   },
+   "auth.importingToken": {
+    "zh": "正在导入并验证 Token...",
+    "en": "Verifying and importing token..."
+   },
+   "auth.tokenPlaceholder": {
+    "zh": "粘贴 refresh_token 或 OAuth Token JSON...",
+    "en": "Paste refresh_token or OAuth token JSON..."
+   },
+   "auth.importSuccess": {
+    "zh": "Token 导入成功",
+    "en": "Token imported successfully"
+   },
+   "auth.importFailed": {
+    "zh": "Token 导入失败",
+    "en": "Token import failed"
+   },
+   "auth.browserTab": {
+    "zh": "浏览器授权",
+    "en": "Browser Login"
+   },
+   "auth.tokenTab": {
+    "zh": "导入 Token",
+    "en": "Import Token"
+   },
+   "auth.apiKeyTab": {
+    "zh": "Gemini API Key",
+    "en": "Gemini API Key"
+   },
+   "auth.browserOpened": {
+    "zh": "浏览器已打开 Google 授权页，完成授权后将自动同步",
+    "en": "The Google authorization page opened in your browser and will sync automatically after authorization"
+   },
+   "auth.browserManual": {
+    "zh": "无法自动打开浏览器，请点击下方链接手动完成授权",
+    "en": "The browser could not be opened automatically; use the link below to authorize manually"
+   },
+   "auth.startFailed": {
+    "zh": "无法启动 Google 授权。请检查网络或代理配置。",
+    "en": "Could not start Google authorization. Check your network or proxy configuration."
+   },
+   "auth.networkHint": {
+    "zh": "请检查网络或代理配置",
+    "en": "Check your network or proxy configuration"
+   },
+   "auth.activated": {
+    "zh": "账号已激活入池",
+    "en": "Account activated in the pool"
+   },
+   "auth.failed": {
+    "zh": "授权失败",
+    "en": "Authorization failed"
+   },
+   "auth.added": {
+    "zh": "成功添加并激活 Google 账号",
+    "en": "Google account added and activated"
+   },
+   "auth.codeFailed": {
+    "zh": "授权码验证失败",
+    "en": "Authorization code validation failed"
+   },
+   "auth.exchanging": {
+    "zh": "正在验证授权并激活账号，请稍候...",
+    "en": "Verifying authorization and activating the account; please wait..."
+   },
+   "auth.waiting": {
+    "zh": "等待浏览器中完成 Google 授权，成功后将自动激活。",
+    "en": "Complete Google authorization in the browser. The account will activate automatically."
+   },
+   "auth.openManual": {
+    "zh": "若浏览器未打开，请点击此处手动打开 Google 登录页",
+    "en": "If the browser did not open, click here to open the Google sign-in page manually"
+   },
+   "auth.pasteHint": {
+    "zh": "未完成自动回调时，可粘贴授权码或回调 URL：",
+    "en": "If the automatic callback did not complete, paste the authorization code or callback URL:"
+   },
+   "auth.codePlaceholder": {
+    "zh": "授权码或 http://localhost:51121/oauth-callback?code=... 完整链接",
+    "en": "Authorization code or full http://localhost:51121/oauth-callback?code=... URL"
+   },
+   "auth.activate": {
+    "zh": "手动激活",
+    "en": "Activate manually"
+   },
+   "auth.activating": {
+    "zh": "验证激活中...",
+    "en": "Verifying and activating..."
+   },
+   "auth.code.browser_manual": {
+    "zh": "无法自动打开浏览器，请使用下方链接手动授权。",
+    "en": "The browser could not be opened automatically; use the link below to authorize manually."
+   },
+   "auth.code.callback_failed": {
+    "zh": "授权回调失败。请重新开始授权。",
+    "en": "The authorization callback failed. Start authorization again."
+   },
+   "auth.code.no_active_flow": {
+    "zh": "当前没有进行中的授权流程。",
+    "en": "There is no active authorization flow."
+   },
+   "auth.code.invalid_code": {
+    "zh": "无法识别授权码。请粘贴授权码或完整回调 URL。",
+    "en": "The authorization code was not recognized. Paste the code or full callback URL."
+   },
+   "auth.code.invalid_state": {
+    "zh": "授权链接不属于当前流程或已过期。请重新开始授权。",
+    "en": "The authorization link does not belong to this flow or has expired. Start authorization again."
+   },
+   "auth.code.exchange_failed": {
+    "zh": "授权验证失败。请重新开始授权。",
+    "en": "Authorization verification failed. Start authorization again."
+   },
+   "auth.code.primary_activated": {
+    "zh": "主账号已登录。",
+    "en": "Primary account signed in."
+   },
+   "auth.code.account_activated": {
+    "zh": "账号已添加并激活。",
+    "en": "Account added and activated."
+   },
+   "auth.code.missing_code": {
+    "zh": "请输入授权码。",
+    "en": "Enter an authorization code."
+   },
+   "auth.code.identity_mismatch": {
+    "zh": "登录的 Google 账号与目标账号不一致，或已属于其他账号。",
+    "en": "The Google account does not match the target or belongs to another account."
+   },
+   "auth.code.identity_unverified": {
+    "zh": "无法验证账号身份或获取长期凭据，请重试。",
+    "en": "Could not verify the identity or obtain a refresh token. Try again."
+   },
+   "auth.code.request_failed": {
+    "zh": "请求未完成。请重试。",
+    "en": "The request did not complete. Try again."
+   },
+   "api.genericError": {
+    "zh": "操作未完成。请重试。",
+    "en": "The operation did not complete. Try again."
+   },
+   "duration.day": {
+    "zh": "天",
+    "en": "d"
+   },
+   "duration.hour": {
+    "zh": "小时",
+    "en": "h"
+   },
+   "duration.minute": {
+    "zh": "分钟",
+    "en": "m"
+   },
+   "duration.second": {
+    "zh": "秒",
+    "en": "s"
+   },
+   "permission.label": {
+    "zh": "权限模式：",
+    "en": "Permission mode:"
+   },
+   "permission.plan": {
+    "zh": "plan（只读）",
+    "en": "plan (read-only)"
+   },
+   "permission.acceptEdits": {
+    "zh": "accept-edits（改代码）",
+    "en": "accept-edits (edit code)"
+   },
+   "permission.skip": {
+    "zh": "skip（自动批准；AGY 内部保护仍生效）",
+    "en": "skip (auto-approve; AGY internal protections remain)"
+   },
+   "effort.label": {
+    "zh": "思考强度：",
+    "en": "Thinking effort:"
+   },
+   "effort.auto": {
+    "zh": "auto",
+    "en": "auto"
+   },
+   "effort.low": {
+    "zh": "low",
+    "en": "low"
+   },
+   "effort.medium": {
+    "zh": "medium",
+    "en": "medium"
+   },
+   "effort.high": {
+    "zh": "high",
+    "en": "high"
+   },
+   "effort.xhigh": {
+    "zh": "extra",
+    "en": "extra"
+   },
+   "effort.max": {
+    "zh": "max",
+    "en": "max"
+   },
+   "pool.label": {
+    "zh": "号池调度：",
+    "en": "Account-pool scheduling:"
+   },
+   "pool.sequential": {
+    "zh": "顺次耗尽",
+    "en": "Use sequentially"
+   },
+   "pool.roundRobin": {
+    "zh": "轮询均衡",
+    "en": "Round-robin"
+   },
+   "models.label": {
+    "zh": "模型显示（已选 {selected} / {total}）：",
+    "en": "Model visibility ({selected} of {total} selected):"
+   },
+   "models.empty": {
+    "zh": "模型目录还没有可用模型，发一次对话或点“刷新额度”后再来管理",
+    "en": "No models in the catalog yet — send a message or click \"Refresh quota\", then come back to manage them"
+   },
+   "models.deniedHint": {
+    "zh": "该模型在 hiddenModels 黑名单中（旧版本写入）。点击即可移出黑名单并在模型选择器中显示。",
+    "en": "This model is on the hiddenModels deny-list (set by an older version). Click to remove it from the list and show it in the picker."
+   },
+   "models.hint": {
+    "zh": "点击勾选要显示的模型；一个都不勾表示全部显示。进行中的会话不受影响。",
+    "en": "Click to tick the models to show; ticking none shows them all. Ongoing sessions are unaffected."
+   },
+   "header.refreshQuota": {
+    "zh": "刷新额度",
+    "en": "Refresh quota"
+   },
+   "header.refreshing": {
+    "zh": "刷新中",
+    "en": "Refreshing..."
+   },
+   "console.close": {
+    "zh": "关闭（Esc）",
+    "en": "Close (Esc)"
+   },
+   "header.badgeTitle": {
+    "zh": "Antigravity：{count} 个账号已就绪 · 点击打开控制台",
+    "en": "Antigravity: {count} accounts ready · click to open the console"
+   },
+   "header.badgeLoading": {
+    "zh": "Antigravity · 点击打开控制台",
+    "en": "Antigravity · click to open the console"
+   },
+   "header.subagents": {
+    "zh": "{running}/{total} 子代理",
+    "en": "{running}/{total} subagents"
+   },
+   "header.model": {
+    "zh": "模型",
+    "en": "model"
+   },
+   "header.quotaStale": {
+    "zh": "窗口已重置 · 数据偏旧",
+    "en": "window reset · data is old"
+   },
+   "header.familyNoAccount": {
+    "zh": "{family} 家族当前没有可用账号",
+    "en": "no account can serve the {family} family right now"
+   },
+   "subagent.title": {
+    "zh": "子代理",
+    "en": "Subagents"
+   },
+   "subagent.running": {
+    "zh": "运行中",
+    "en": "Running"
+   },
+   "subagent.empty": {
+    "zh": "暂无子代理",
+    "en": "No subagents"
+   },
+   "subagent.triggerTitle": {
+    "zh": "查看子代理",
+    "en": "View subagents"
+   },
+   "account.type.agy": {
+    "zh": "Google Antigravity (CLI / OAuth)",
+    "en": "Google Antigravity (CLI / OAuth)"
+   },
+   "account.loginType": {
+    "zh": "登录方式：",
+    "en": "Login Method:"
+   },
+   "account.dragHandle": {
+    "zh": "拖拽调整优先级",
+    "en": "Drag to reorder priority"
+   },
+   "account.moveUp": {
+    "zh": "上移优先级",
+    "en": "Move up priority"
+   },
+   "account.moveDown": {
+    "zh": "下移优先级",
+    "en": "Move down priority"
+   },
+   "account.reordered": {
+    "zh": "账号优先级顺序已更新",
+    "en": "Account priorities reordered successfully"
+   },
+   "account.collapseAll": {
+    "zh": "全部折叠",
+    "en": "Collapse all"
+   },
+   "account.expandAll": {
+    "zh": "全部展开",
+    "en": "Expand all"
+   },
+   "account.cardCollapse": {
+    "zh": "收起详情",
+    "en": "Collapse"
+   },
+   "account.cardExpand": {
+    "zh": "展开详情",
+    "en": "Expand details"
+   },
+   "account.draggingTarget": {
+    "zh": "放置至此成为优先级 #{num}",
+    "en": "Drop here to set priority #{num}"
+   },
+   "account.dragBanner": {
+    "zh": "正在调整优先级：将【{alias}】移动至 #{num}",
+    "en": "Reordering: moving [{alias}] to priority #{num}"
+   },
+   "account.dragHint": {
+    "zh": "拖拽卡片可实时调整调度优先级",
+    "en": "Drag cards to reorder scheduling priority in real time"
+   },
+   "account.enable": {
+    "zh": "启用",
+    "en": "Enable"
+   },
+   "account.disable": {
+    "zh": "停用",
+    "en": "Disable"
+   },
+   "account.enableTitle": {
+    "zh": "启用此账号（加入自动切号与调度）",
+    "en": "Enable this account (include in rotation)"
+   },
+   "account.disableTitle": {
+    "zh": "停用此账号（切号与调度时跳过）",
+    "en": "Disable this account (skip in rotation)"
+   },
+   "account.enabledToast": {
+    "zh": "已启用账号：{alias}",
+    "en": "Account enabled: {alias}"
+   },
+   "account.disabledToast": {
+    "zh": "已停用账号：{alias}",
+    "en": "Account disabled: {alias}"
+   },
+   "status.duplicate": {
+    "zh": "重复账号",
+    "en": "Duplicate"
+   },
+   "status.duplicateTitle": {
+    "zh": "同一个 Google 账号在池中重复出现（共享同一份配额与凭据）",
+    "en": "The same Google account appears twice in the pool (one quota, one credential)"
+   },
+   "status.disabled": {
+    "zh": "已停用",
+    "en": "Disabled"
+   },
+   "header.warmup": {
+    "zh": "一键预热",
+    "en": "Auto Warmup"
+   },
+   "header.warmingUp": {
+    "zh": "预热中",
+    "en": "Warming up..."
+   },
+   "account.warmup": {
+    "zh": "预热",
+    "en": "Warmup"
+   },
+   "account.warmingUp": {
+    "zh": "预热中",
+    "en": "Warming up..."
+   },
+   "account.warmupTitle": {
+    "zh": "预热该账号（向 Google 发送极小探活请求，提前激活 7 天周配额计时器）",
+    "en": "Warm up this account (trigger 7-day weekly reset timer)"
+   },
+   "warmup.success": {
+    "zh": "账号预热成功",
+    "en": "Account warmed up successfully"
+   },
+   "warmup.allSuccess": {
+    "zh": "一键预热任务已完成",
+    "en": "Warmup completed for all accounts"
+   },
+   "warmup.skipped": {
+    "zh": "当前账号或模型处于冷却中，无需预热",
+    "en": "Account or model is in cooldown, no warmup needed"
+   },
+   "warmup.started": {
+    "zh": "正在后台预热，可关闭窗口稍后查看",
+    "en": "Warmup running in background; you can close this window"
+   },
+   "warmup.alreadyRunning": {
+    "zh": "预热任务正在进行中，请稍候",
+    "en": "Warmup is already running"
+   },
+   "warmup.progress": {
+    "zh": "预热中 {completed}/{total}",
+    "en": "Warming up {completed}/{total}"
+   },
+   "warmup.progressCurrent": {
+    "zh": "预热中 {completed}/{total} · {account}",
+    "en": "Warming up {completed}/{total} · {account}"
+   },
+   "warmup.lastRun": {
+    "zh": "上次预热 {time} · {ok} 成功 · {skipped} 跳过 · {failed} 失败",
+    "en": "Last warmup {time} · {ok} ok · {skipped} skipped · {failed} failed"
+   },
+   "config.warmupWindows": {
+    "zh": "预热窗口",
+    "en": "Warmup windows"
+   },
+   "config.warmupWindowsDesc": {
+    "zh": "参与预热的配额窗口：周窗口（默认）、5 小时窗口或两者；5h 触发更频繁、风控暴露更高",
+    "en": "Which quota windows warmup may activate: weekly (default), 5-hour, or both. The 5h window fires far more often and carries more risk-control exposure"
+   },
+   "config.warmupWindowWeekly": {
+    "zh": "周窗口",
+    "en": "Weekly"
+   },
+   "config.warmupWindow5h": {
+    "zh": "5 小时",
+    "en": "5-hour"
+   },
+   "config.warmupWindowBoth": {
+    "zh": "两者",
+    "en": "Both"
+   },
+   "config.warmupModelsLabel": {
+    "zh": "预热模型",
+    "en": "Warmup models"
+   },
+   "config.warmupModelsDesc": {
+    "zh": "族内优先探哪条模型（逗号分隔）。留空 = 关闭预热。预热按模型族进行：每个有配额的族各探一条，与这里的条数无关",
+    "en": "Preferred model per family (comma separated). Empty disables warmup. Probing is per family: every family with a quota window is probed once, regardless of how many models are listed here"
+   },
+   "config.warmupModelsPlaceholder": {
+    "zh": "如 gemini-4-hydrogen, claude-sonnet-5-5",
+    "en": "e.g. gemini-4-hydrogen, claude-sonnet-5-5"
+   },
+   "config.warmupMaxProbes": {
+    "zh": "单轮探针上限",
+    "en": "Probes per run"
+   },
+   "config.warmupMaxProbesDesc": {
+    "zh": "一次预热最多发多少条 CLI 探针（0 = 不限）；超出上限的账号本轮跳过、下次再来",
+    "en": "Hard cap on CLI probes per warmup run (0 = unlimited); accounts past the cap are skipped this round and picked up next time"
+   },
+   "config.autoWarmup": {
+    "zh": "7天周配额自动预热",
+    "en": "7-Day Quota Auto-Warmup"
+   },
+   "config.autoWarmupDesc": {
+    "zh": "可激活时按族自动探活（周窗口 1 次/周，5h 约每 4h 1 次；账号间 30–120s 间隔）",
+    "en": "Probe once when a quota window becomes activatable (per family: at most 1/week for the weekly window, ~every 4h in 5h mode; accounts are paced 30–120s apart)"
+   },
+   "config.autoTranslate": {
+    "zh": "自动翻译",
+    "en": "Auto translate"
+   },
+   "config.autoTranslateDesc": {
+    "zh": "每个回合结束后，用 Gemini 把最后的回复翻成大白话，显示在该回复下方",
+    "en": "After each turn, Gemini rewrites the final answer in plain language and shows it under that reply"
+   },
+   "config.translateModel": {
+    "zh": "翻译模型",
+    "en": "Translation model"
+   },
+   "config.translateModelDesc": {
+    "zh": "翻译调用使用哪个模型；默认自动从 Gemini Flash 里挑最新的一个",
+    "en": "Model used for the translation call; the default picks the newest Gemini Flash automatically"
+   },
+   "config.translateModelAuto": {
+    "zh": "默认（自动）",
+    "en": "Default (auto)"
+   },
+   "config.translateEffort": {
+    "zh": "思考强度",
+    "en": "Thinking effort"
+   },
+   "config.translateEffortDesc": {
+    "zh": "翻译调用的思考档；默认 low（速度最快，且常驻热进程），medium/high 思考更久",
+    "en": "Effort for the translation call; default low (fastest, warm worker reuse) — medium/high think longer"
+   },
+   "config.translateEffortAuto": {
+    "zh": "跟随默认",
+    "en": "Follow default"
+   },
+   "config.image": {
+    "zh": "生图",
+    "en": "Image generation"
+   },
+   "config.imageDesc": {
+    "zh": "agy 内置 generate_image；headless 用 dsh-agy-image，与主流程共用账号池，额度/地区失败自动换号",
+    "en": "Built-in agy generate_image; headless via dsh-agy-image, sharing the main account pool and rotating on quota/region failures"
+   },
+   "config.imageModel": {
+    "zh": "生图模型",
+    "en": "Image model"
+   },
+   "config.imageModelDesc": {
+    "zh": "驱动 generate_image / image-generator 的模型；默认优先 Gemini 4 Hydrogen（免费号回退 Gemini 3.8 Flash）",
+    "en": "Model that drives generate_image / image-generator; auto prefers Gemini 4 Hydrogen (falls back to Gemini 3.8 Flash)"
+   },
+   "config.imageEffort": {
+    "zh": "生图思考档",
+    "en": "Image effort"
+   },
+   "config.imageEffortDesc": {
+    "zh": "生图与看图自检的思考档；默认 medium（均衡画质规划、自检与速度），high/xhigh 耗时更长",
+    "en": "Thinking effort for prompt planning and visual self-review; default medium (balanced), high/xhigh take longer"
+   },
+   "config.imageCopy": {
+    "zh": "复制命令",
+    "en": "Copy command"
+   },
+   "config.imageCopied": {
+    "zh": "命令已复制",
+    "en": "Command copied"
+   },
+   "config.imageCopyFailed": {
+    "zh": "复制失败，请手动选择命令",
+    "en": "Copy failed — select the command manually"
+   },
+   "config.showHeaderBadge": {
+    "zh": "会话状态徽标",
+    "en": "Header status badge"
+   },
+   "config.showHeaderBadgeDesc": {
+    "zh": "在会话头部工具栏显示 Antigravity 状态与账号徽标（窄屏/手机端会自动隐藏文字标签）",
+    "en": "Show the Antigravity status badge in the conversation header toolbar (text hidden on small screens)"
+   },
+   "config.showTranslateAction": {
+    "zh": "单条翻译按钮",
+    "en": "Translate button"
+   },
+   "config.showTranslateActionDesc": {
+    "zh": "在助理消息下方操作栏显示「译成人话」按钮",
+    "en": "Show the \"Translate to plain text\" button under assistant messages"
+   },
+   "config.showOrchestration": {
+    "zh": "编排视图与编排模型",
+    "en": "Orchestration UI & models"
+   },
+   "config.showOrchestrationDesc": {
+    "zh": "显示会话头部「编排」按钮、右侧编排页签、编排模型设置与 Orchestrator 模型选项",
+    "en": "Show the header Orchestration chip, sidebar panel, orchestrator role settings, and Orchestrator models"
+   },
+   "config.nativeSubagents": {
+    "zh": "AGY 原生子代理",
+    "en": "Native AGY subagents"
+   },
+   "config.nativeSubagentsDesc": {
+    "zh": "允许 AGY 调用内置 subagent / browser_subagent 工具并显示子代理计数；关闭后将强制改由 DSH 调度",
+    "en": "Allow AGY built-in subagent / browser_subagent tools and header counter; turn off so DSH owns delegation"
+   },
+   "config.translateDisplay": {
+    "zh": "译文显示方式",
+    "en": "Translation display"
+   },
+   "config.translateDisplayDesc": {
+    "zh": "卡片展示在回复下方，替换直接用译文覆盖展示（可随时切回原文）",
+    "en": "Card: the translation sits in a card under the reply. Replace: the reply shows the translation in its place, with a switch back to the original (display only; the session keeps the original)"
+   },
+   "config.translateDisplayCard": {
+    "zh": "卡片",
+    "en": "Card"
+   },
+   "config.translateDisplayReplace": {
+    "zh": "替换原文",
+    "en": "Replace"
+   },
+   "config.poolWideCatalog": {
+    "zh": "号池全量模型并集",
+    "en": "Pool-wide model catalog"
+   },
+   "config.poolWideCatalogDesc": {
+    "zh": "展示所有启用账号的模型并集，选中自动路由到对应账号",
+    "en": "Show every model supported by any enabled account in the picker; the scheduler routes to an account that can serve it (default off: active account only)"
+   },
+   "config.on": {
+    "zh": "开启",
+    "en": "On"
+   },
+   "config.off": {
+    "zh": "关闭",
+    "en": "Off"
+   },
+   "config.runtimeTitle": {
+    "zh": "运行方式",
+    "en": "Runtime"
+   },
+   "config.runtimeDesc": {
+    "zh": "配置执行权限、终端沙箱、传输模式及默认思考强度；选定思考强度会作为模型下拉框的初始档位，仍可按模型单独覆盖。",
+    "en": "Configure permission mode, terminal sandbox, transport, and default reasoning effort (which seeds the session model picker and stays overridable per model)."
+   },
+   "config.defaultEffort": {
+    "zh": "默认思考强度",
+    "en": "Default thinking effort"
+   },
+   "config.defaultEffortDesc": {
+    "zh": "auto = 各模型用自身默认档；选定后作为会话模型下拉框的初始档位，仍可按模型覆盖",
+    "en": "auto = each model keeps its own default; a fixed level seeds the session model menu and can still be overridden per model"
+   },
+   "config.permissionMode": {
+    "zh": "执行权限模式",
+    "en": "Permission mode"
+   },
+   "config.permissionModeDesc": {
+    "zh": "控制 agy CLI 工具执行审批策略（auto 仅高危询问，skip 全自动免审）",
+    "en": "Tool approval policy for agy CLI (auto checks risky ops; skip runs unattended)"
+   },
+   "config.modeSkip": {
+    "zh": "跳过审批 (skip)",
+    "en": "Skip (unattended)"
+   },
+   "config.modeAuto": {
+    "zh": "智能审查 (auto)",
+    "en": "Auto (safe review)"
+   },
+   "config.modeAcceptEdits": {
+    "zh": "自动改文件",
+    "en": "Accept edits"
+   },
+   "config.modePlan": {
+    "zh": "仅规划 (plan)",
+    "en": "Plan (read-only)"
+   },
+   "config.sandbox": {
+    "zh": "终端沙箱 (--sandbox)",
+    "en": "Terminal sandbox (--sandbox)"
+   },
+   "config.sandboxDesc": {
+    "zh": "开启 OS 级终端沙箱，隔离 ~/.ssh、凭据等敏感目录",
+    "en": "Enable OS terminal sandboxing to protect ~/.ssh and credential directories"
+   },
+   "config.transport": {
+    "zh": "执行传输通道",
+    "en": "Execution transport"
+   },
+   "config.transportDesc": {
+    "zh": "cli = 单轮短进程 (-p)；acp = 常驻 JSON-RPC 服务（失败自动回退 CLI）",
+    "en": "cli = per-turn -p subprocess; acp = persistent JSON-RPC daemon (falls back to CLI on startup failure)"
+   },
+   "config.transportCli": {
+    "zh": "CLI (-p)",
+    "en": "CLI (-p)"
+   },
+   "config.transportAcp": {
+    "zh": "ACP 常驻（默认）",
+    "en": "ACP Persistent (default)"
+   },
+   "config.acpStats": {
+    "zh": "{procs} 进程 · {sessions} 会话",
+    "en": "{procs} proc · {sessions} sess"
+   },
+   "config.acpStatsDraining": {
+    "zh": "· {draining} 回收中",
+    "en": "· {draining} draining"
+   },
+   "config.acpStatsStray": {
+    "zh": "· {stray} 残留",
+    "en": "· {stray} stray"
+   },
+   "config.acpStatsHint": {
+    "zh": "进程 = 常驻 ACP 进程实测数（含回收中与残留）",
+    "en": "Processes = live agy acp servers (draining + stray included)"
+   },
+   "config.imageTool": {
+    "zh": "对话内生图工具 (agy_image)",
+    "en": "In-chat image tool (agy_image)"
+   },
+   "config.imageToolDesc": {
+    "zh": "注册 agy_image 工具，让任意 DSH 模型都能直接调用 Antigravity 生图/改图",
+    "en": "Register the agy_image DSH tool so any model can generate or edit images via agy"
+   },
+   "config.syncCustomizations": {
+    "zh": "多账号定制同步",
+    "en": "Multi-account ecosystem sync"
+   },
+   "config.syncCustomizationsDesc": {
+    "zh": "自动将主账号的 Plugins、MCP、Skills、Rules 与 Agents 镜像同步到隔离账号池",
+    "en": "Automatically mirror primary Plugins, MCP servers, Skills, Rules, and Agents into isolated pool accounts"
+   },
+   "config.backgroundWakeup": {
+    "zh": "跨回合后台自动唤醒",
+    "en": "Cross-turn background wakeup"
+   },
+   "config.backgroundWakeupDesc": {
+    "zh": "默认关闭。开启后，当定时任务到期、后台命令/子代理完成或 ACP 常驻推送更新时自动唤醒空闲的 DSH 会话",
+    "en": "Off by default. When on, idle DSH sessions wake up on their own when an agy timer fires or a background task / ACP session finishes"
+   },
+   "config.mcpBridge": {
+    "zh": "反向 MCP 桥（实验性）",
+    "en": "Reverse MCP bridge (experimental)"
+   },
+   "config.mcpBridgeScope": {
+    "zh": "桥接工具范围",
+    "en": "Bridged tools"
+   },
+   "config.mcpBridgeScopeDesc": {
+    "zh": "仅宿主工具会过滤基础文件和终端操作，并保留 PTC 模式的 run_code。",
+    "en": "Host only omits basic file and terminal tools and keeps run_code in PTC mode."
+   },
+   "config.mcpScopeAll": {
+    "zh": "全部工具",
+    "en": "All tools"
+   },
+   "config.mcpScopeHostOnly": {
+    "zh": "仅宿主工具",
+    "en": "Host only"
+   },
+   "config.mcpBridgeDesc": {
+    "zh": "默认关闭。开启后 agy 可以调用本插件的 DSH 工具（read/write/edit/skill 等），而不只是它自己的原生工具。实验性功能，下个会话生效。",
+    "en": "Off by default. Lets agy call this plugin’s DSH tools (read/write/edit/skill/…) instead of only its own. Experimental; takes effect on the next session."
+   },
+   "config.agent": {
+    "zh": "默认自定义 Agent (--agent)",
+    "en": "Default custom agent (--agent)"
+   },
+   "config.agentDesc": {
+    "zh": "指定 Markdown 自定义 Agent 名称，留空使用 agy 默认行为",
+    "en": "Select a Markdown custom agent name; leave blank for the default agy agent"
+   },
+   "config.agentPlaceholder": {
+    "zh": "输入 agent 名称（留空默认）",
+    "en": "Custom agent name (blank = default)"
+   },
+   "config.save": {
+    "zh": "保存",
+    "en": "Save"
+   },
+   "config.clear": {
+    "zh": "清除",
+    "en": "Clear"
+   },
+   "eco.heading": {
+    "zh": "Antigravity 定制生态",
+    "en": "Antigravity Ecosystem"
+   },
+   "eco.desc": {
+    "zh": "主账号及工作区 Plugins · MCP · Agents · Skills · Rules（支持一键同步至隔离号池）",
+    "en": "Primary & workspace Plugins · MCP · Agents · Skills · Rules (mirrorable to pool accounts)"
+   },
+   "eco.expand": {
+    "zh": "展开列表",
+    "en": "Expand"
+   },
+   "eco.collapse": {
+    "zh": "收起",
+    "en": "Collapse"
+   },
+   "eco.syncNow": {
+    "zh": "同步至号池",
+    "en": "Sync to pool"
+   },
+   "eco.syncing": {
+    "zh": "同步中…",
+    "en": "Syncing…"
+   },
+   "eco.synced": {
+    "zh": "已同步 {accounts} 个隔离账号（更新 {copied} / 清理 {removed}）",
+    "en": "Synced {accounts} isolated account(s) (+{copied} / -{removed})"
+   },
+   "eco.syncFailed": {
+    "zh": "生态同步失败",
+    "en": "Ecosystem sync failed"
+   },
+   "eco.plugins": {
+    "zh": "插件 ({count})",
+    "en": "Plugins ({count})"
+   },
+   "eco.mcp": {
+    "zh": "MCP 服务 ({count})",
+    "en": "MCP Servers ({count})"
+   },
+   "eco.agents": {
+    "zh": "自定义 Agent ({count})",
+    "en": "Custom Agents ({count})"
+   },
+   "eco.skills": {
+    "zh": "Skills ({count})",
+    "en": "Skills ({count})"
+   },
+   "eco.rules": {
+    "zh": "Rules ({count})",
+    "en": "Rules ({count})"
+   },
+   "eco.empty": {
+    "zh": "未发现已安装的自定义扩展或 MCP 服务",
+    "en": "No custom plugins, MCP servers, skills, rules, or agents discovered"
+   },
+   "eco.useAgent": {
+    "zh": "设为默认",
+    "en": "Use"
+   },
+   "eco.activeAgent": {
+    "zh": "当前使用",
+    "en": "Active"
+   },
+   "eco.pluginToggled": {
+    "zh": "插件 {id} 已更新",
+    "en": "Plugin {id} updated"
+   },
+   "eco.toggleFailed": {
+    "zh": "插件状态切换失败",
+    "en": "Failed to toggle plugin"
+   },
+   "tsl.badge": {
+    "zh": "Gemini 译文",
+    "en": "Gemini translation"
+   },
+   "tsl.plain": {
+    "zh": "人话版",
+    "en": "Plain language"
+   },
+   "tsl.translate": {
+    "zh": "译成人话",
+    "en": "Translate to plain language"
+   },
+   "tsl.actionTip": {
+    "zh": "用 Gemini 把这条回复译成人话",
+    "en": "Rewrite this reply in plain language with Gemini"
+   },
+   "tsl.translating": {
+    "zh": "翻译中…",
+    "en": "Translating…"
+   },
+   "tsl.done": {
+    "zh": "已生成译文",
+    "en": "Translation ready"
+   },
+   "tsl.pending": {
+    "zh": "Gemini 正在翻译…",
+    "en": "Gemini is translating…"
+   },
+   "tsl.copy": {
+    "zh": "复制",
+    "en": "Copy"
+   },
+   "tsl.copied": {
+    "zh": "已复制",
+    "en": "Copied"
+   },
+   "tsl.original": {
+    "zh": "原文",
+    "en": "Original"
+   },
+   "tsl.showOriginal": {
+    "zh": "查看原文",
+    "en": "Show original"
+   },
+   "tsl.hideOriginal": {
+    "zh": "收起原文",
+    "en": "Hide original"
+   },
+   "tsl.showTranslation": {
+    "zh": "显示译文",
+    "en": "Show translation"
+   },
+   "tsl.failed": {
+    "zh": "翻译失败",
+    "en": "Translation failed"
+   },
+   "tsl.retry": {
+    "zh": "重试",
+    "en": "Retry"
+   },
+   "tsl.empty": {
+    "zh": "没有可翻译的内容",
+    "en": "Nothing to translate"
+   },
+   "acp.reportBadge": {
+    "zh": "agy 后台汇报",
+    "en": "agy background report"
+   },
+   "acp.reportHint": {
+    "zh": "agy 主动推送 · 未额外消耗回合",
+    "en": "Pushed by agy · no extra turn spent"
+   },
+   "acp.drainBadge": {
+    "zh": "agy 后台任务已中止",
+    "en": "agy background task stopped"
+   },
+   "acp.resetBadge": {
+    "zh": "agy 会话已重建",
+    "en": "agy session rebuilt"
+   },
+   "acp.resetText": {
+    "zh": "原常驻会话已重置（agy 侧已找不到该会话），已自动携历史上下文重建新会话。",
+    "en": "The persistent ACP session was reset (agy could not find it any more); a new session was created and the conversation history was carried over."
+   },
+   "acp.drainText": {
+    "zh": "因账号切换，旧账号上仍在运行的后台任务已被中止。",
+    "en": "Background tasks on the previous account were stopped because the credential slot switched accounts."
+   },
+   "acp.noticeHint": {
+    "zh": "agy 通道提示",
+    "en": "agy channel notice"
+   },
+   "tsl.collapse": {
+    "zh": "收起",
+    "en": "Collapse"
+   },
+   "tsl.expand": {
+    "zh": "展开",
+    "en": "Expand"
+   },
+   "config.orchestratorPlanner": {
+    "zh": "编排器 · 上级（Planner）",
+    "en": "Orchestrator · Planner"
+   },
+   "config.orchestratorPlannerDesc": {
+    "zh": "为 Orchestrator 角色单独指定上级规划模型与思考档位（生效时自动走 CLI --settings）。",
+    "en": "Set a custom Planner model and thinking effort for Orchestrator sessions (routed via CLI --settings)."
+   },
+   "config.orchestratorExecutor": {
+    "zh": "编排器 · 下级（Executor）",
+    "en": "Orchestrator · Executor"
+   },
+   "config.orchestratorExecutorDesc": {
+    "zh": "为 Orchestrator 角色单独指定下级执行模型与思考档位（生效时自动走 CLI --settings）。",
+    "en": "Set a custom Executor model and thinking effort for Orchestrator sessions (routed via CLI --settings)."
+   },
+   "config.orchestratorModelAuto": {
+    "zh": "自动（跟随 agy 默认）",
+    "en": "Auto (agy default)"
+   },
+   "config.orchestratorPlannerModel": {
+    "zh": "编排器上级模型",
+    "en": "Orchestrator planner model"
+   },
+   "config.orchestratorPlannerEffort": {
+    "zh": "编排器上级思考档位",
+    "en": "Orchestrator planner effort"
+   },
+   "config.orchestratorExecutorModel": {
+    "zh": "编排器下级模型",
+    "en": "Orchestrator executor model"
+   },
+   "config.orchestratorExecutorEffort": {
+    "zh": "编排器下级思考档位",
+    "en": "Orchestrator executor effort"
+   },
+   "tab.accounts": {
+    "zh": "账号与配额",
+    "en": "Accounts & Quota"
+   },
+   "tab.models": {
+    "zh": "模型与编排",
+    "en": "Models & Orchestrator"
+   },
+   "tab.features": {
+    "zh": "功能与界面",
+    "en": "Features & UI"
+   },
+   "tab.runtime": {
+    "zh": "运行与生态",
+    "en": "Runtime & Ecosystem"
+   },
+   "section.poolSchedule": {
+    "zh": "调度与预热",
+    "en": "Scheduling & Warmup"
+   },
+   "section.warmupSettings": {
+    "zh": "预热参数",
+    "en": "Warmup parameters"
+   },
+   "section.modelCatalog": {
+    "zh": "模型目录与可见性",
+    "en": "Model catalog & visibility"
+   },
+   "section.thinkingOrchestrator": {
+    "zh": "思考强度与编排器",
+    "en": "Thinking & Orchestrator"
+   },
+   "section.translation": {
+    "zh": "人话翻译",
+    "en": "Plain-language translation"
+   },
+   "section.imageGen": {
+    "zh": "AI 生图",
+    "en": "Image generation"
+   },
+   "section.btw": {
+    "zh": "/atw 旁路提问",
+    "en": "/atw Side Questions"
+   },
+   "section.uiDisplay": {
+    "zh": "界面显示",
+    "en": "Interface"
+   },
+   "section.execution": {
+    "zh": "执行与安全",
+    "en": "Execution & Safety"
+   },
+   "section.ecosystem": {
+    "zh": "定制生态与多账号同步",
+    "en": "Ecosystem & Sync"
+   },
+   "config.btw": {
+    "zh": "旁路提问模型",
+    "en": "Side-question model"
+   },
+   "config.btwDesc": {
+    "zh": "执行 /atw 只读旁路提问时使用的 Antigravity 模型与思考档位",
+    "en": "Antigravity model and reasoning effort used for /atw read-only side questions"
+   },
+   "config.btwEnabled": {
+    "zh": "启用 /atw 旁路问答",
+    "en": "Enable /atw side questions"
+   },
+   "config.btwEnabledDesc": {
+    "zh": "默认开启；关闭后移除 /atw 入口，需重启生效。",
+    "en": "On by default. Turn off to remove the /atw entry. Takes effect on restart."
+   },
+   "config.slashCommandsEnabled": {
+    "zh": "启用 /a* 快捷斜杠命令",
+    "en": "Enable /a* shortcut commands"
+   },
+   "config.slashCommandsEnabledDesc": {
+    "zh": "默认开启；关闭后隐藏 /a* 菜单项（/agy 仍可用），需重启生效。",
+    "en": "On by default. The /aplan, /agoal, /agrill, /aboost, /aswarm, /ateamwork, /aschedule, /abrowser, /acmd, /acompact, /afork and /alearn shortcuts. Turn off to keep them out of the slash menu; /agy keeps working. Takes effect on restart."
+   },
+   "config.tslEnabled": {
+    "zh": "启用 /tsl 命令",
+    "en": "Enable the /tsl command"
+   },
+   "config.tslEnabledDesc": {
+    "zh": "默认开启；关闭后隐藏 /tsl 菜单项，自动翻译照常工作，需重启生效。",
+    "en": "On by default. Turn off to keep /tsl out of the slash menu. Automatic translation and the translate button keep working. Takes effect on restart."
+   },
+   "config.btwModel": {
+    "zh": "/atw 模型",
+    "en": "/atw model"
+   },
+   "config.btwModelDesc": {
+    "zh": "选择 /atw 使用的模型；默认自动按默认模型 → Gemini 4 Hydrogen → Gemini Flash 回退",
+    "en": "Model for /atw; auto falls back through defaultModel -> Gemini 4 Hydrogen -> Gemini Flash"
+   },
+   "config.btwEffort": {
+    "zh": "/atw 思考档",
+    "en": "/atw effort"
+   },
+   "config.btwEffortDesc": {
+    "zh": "/atw 旁路提问的思考强度；默认 medium（兼顾速度与理解深度）",
+    "en": "Reasoning effort for /atw; default medium (balanced speed and quality)"
+   },
+   "btw.badge": {
+    "zh": "/atw 旁路提问",
+    "en": "/atw Side Question"
+   },
+   "btw.thinking": {
+    "zh": "正在思考…",
+    "en": "Thinking…"
+   },
+   "btw.streaming": {
+    "zh": "正在输出…",
+    "en": "Streaming…"
+   },
+   "btw.aborted": {
+    "zh": "已停止",
+    "en": "Stopped"
+   },
+   "btw.failed": {
+    "zh": "旁路提问失败",
+    "en": "Side question failed"
+   },
+   "btw.toolsRunning": {
+    "zh": "正在调用工具 ({count})",
+    "en": "Running tools ({count})"
+   },
+   "btw.toolsCalled": {
+    "zh": "已调用 {count} 个只读工具",
+    "en": "Called {count} tool(s)"
+   },
+   "btw.emptyHint": {
+    "zh": "在下方输入问题，随时向 Antigravity 旁路提问（不打断主回合，也不写入主对话历史）。",
+    "en": "Ask a quick read-only side question without interrupting or altering the main conversation."
+   },
+   "btw.followUpPlaceholder": {
+    "zh": "继续在当前旁路会话追问…",
+    "en": "Ask a follow-up in this side thread…"
+   },
+   "btw.newPlaceholder": {
+    "zh": "发起新的旁路问题…",
+    "en": "Ask a new side question…"
+   },
+   "btw.send": {
+    "zh": "发送",
+    "en": "Send"
+   },
+   "btw.newThread": {
+    "zh": "新会话",
+    "en": "New"
+   },
+   "btw.newThreadActive": {
+    "zh": "开启新旁路会话",
+    "en": "Start a new side thread"
+   },
+   "btw.newThreadTitle": {
+    "zh": "新旁路会话",
+    "en": "New side thread"
+   },
+   "btw.backToThreads": {
+    "zh": "返回会话",
+    "en": "Back"
+   },
+   "btw.stop": {
+    "zh": "停止",
+    "en": "Stop"
+   },
+   "btw.dismiss": {
+    "zh": "关闭 (Esc)",
+    "en": "Dismiss (Esc)"
+   },
+   "btw.prev": {
+    "zh": "上一个会话",
+    "en": "Previous"
+   },
+   "btw.next": {
+    "zh": "下一个会话",
+    "en": "Next"
+   },
+   "btw.escCancel": {
+    "zh": "Esc 停止",
+    "en": "Esc to cancel"
+   },
+   "btw.escDismiss": {
+    "zh": "Esc 关闭",
+    "en": "Esc to dismiss"
+   },
+   "btw.copy": {
+    "zh": "复制",
+    "en": "Copy"
+   },
+   "btw.copied": {
+    "zh": "已复制",
+    "en": "Copied"
+   },
+   "btw.collapse": {
+    "zh": "收起",
+    "en": "Collapse"
+   },
+   "btw.expand": {
+    "zh": "展开",
+    "en": "Expand"
+   },
+   "section.slashCommands": {
+    "zh": "快捷斜杠命令 (/a*)",
+    "en": "Quick Slash Commands (/a*)"
+   },
+   "slash.directTitle": {
+    "zh": "直入当前会话",
+    "en": "Direct conversation turns"
+   },
+   "slash.directDesc": {
+    "zh": "在输入框键入即直接发起主对话回合（无确认弹窗，支持附带图片）；/aplan 强制单轮只读，/agoal 自动立项并开跑。",
+    "en": "Send straight into the active conversation without extra confirmation (supports images); /aplan enforces read-only plan mode and /agoal starts Round 1 immediately."
+   },
+   "slash.directList": {
+    "zh": "/aplan · /agoal · /agrill · /aboost · /aswarm · /ateamwork · /aschedule · /abrowser · /acmd",
+    "en": "/aplan · /agoal · /agrill · /aboost · /aswarm · /ateamwork · /aschedule · /abrowser · /acmd"
+   },
+   "slash.metaTitle": {
+    "zh": "旁路与会话管理",
+    "en": "Side-channel & session control"
+   },
+   "slash.metaDesc": {
+    "zh": "不污染主对话历史的只读旁路问答、译文卡片、上下文压缩、分支回溯与 Skill 提炼。",
+    "en": "Ephemeral side questions, plain-language translation, context compaction, conversation branching, and skill extraction."
+   },
+   "slash.metaList": {
+    "zh": "/atw · /tsl · /acompact · /afork · /alearn",
+    "en": "/atw · /tsl · /acompact · /afork · /alearn"
+   },
+   "config.builtInMediaPreviewOnly": {
+    "zh": "仅使用内置媒体预览",
+    "en": "Built-in media preview only"
+   },
+   "config.builtInMediaPreviewOnlyDesc": {
+    "zh": "开启后隐藏“系统打开 / 定位文件”，所有媒体仅在 DSH 侧栏/全屏预览；远程访问自动强制开启。",
+    "en": "Off by default. Hides host OS Open/Reveal buttons so images, videos, and audio always stay inside DSH. Remote browsers (e.g. Cloudflare Tunnel) enforce this automatically."
+   },
+   "lightbox.sidebarChip": {
+    "zh": "侧栏预览",
+    "en": "Sidebar"
+   },
+   "lightbox.sidebarTitle": {
+    "zh": "在 DSH 右侧栏中预览",
+    "en": "Open in the DSH right sidebar"
+   },
+   "lightbox.downloadChip": {
+    "zh": "下载",
+    "en": "Download"
+   },
+   "lightbox.downloadTitle": {
+    "zh": "下载原始文件到当前设备",
+    "en": "Download original file to this device"
+   },
+   "lightbox.retryChip": {
+    "zh": "重试",
+    "en": "Retry"
+   },
+   "lightbox.transcoding": {
+    "zh": "正在转码以兼容浏览器播放…",
+    "en": "Transcoding video for browser playback…"
+   },
+   "lightbox.errAuth": {
+    "zh": "访问未授权 (HTTP 401)：请刷新页面重新登录 DSH。",
+    "en": "Authentication required (HTTP 401): reload DSH and sign in again."
+   },
+   "lightbox.errForbidden": {
+    "zh": "拒绝访问 (HTTP 403)：文件不在允许的工作区目录或跨域受限。",
+    "en": "Access denied (HTTP 403): path is outside allowed workspace roots or blocked by origin policy."
+   },
+   "lightbox.errNotFound": {
+    "zh": "找不到文件 (HTTP 404)：文件可能尚未生成完成或已被移动。",
+    "en": "File not found (HTTP 404): it may still be generating or was moved."
+   },
+   "lightbox.errServer": {
+    "zh": "服务端读取或转码失败 (HTTP {status})。",
+    "en": "Server failed to read or transcode the media (HTTP {status})."
+   },
+   "lightbox.errCodec": {
+    "zh": "浏览器无法直接解码该视频编码，可尝试下载原始文件查看。",
+    "en": "This browser cannot decode the video codec directly. Try downloading the original file."
+   },
+   "audio.downloadBtn": {
+    "zh": "下载",
+    "en": "Download"
+   },
+   "audio.sidebarBtn": {
+    "zh": "侧栏",
+    "en": "Sidebar"
+   },
+   "file.remoteOpenBlocked": {
+    "zh": "当前为远程/内置预览模式，已禁用宿主机外部应用打开",
+    "en": "Host OS app launch is disabled in remote / built-in preview mode"
+   },
+   "sidebarMedia.videoTitle": {
+    "zh": "视频预览",
+    "en": "Video Preview"
+   },
+   "sidebarMedia.audioTitle": {
+    "zh": "音频预览",
+    "en": "Audio Preview"
+   },
+   "sidebarMedia.imageTitle": {
+    "zh": "扩展图像预览",
+    "en": "Extended Image Preview"
+   },
+   "sidebarMedia.fullscreen": {
+    "zh": "全屏",
+    "en": "Fullscreen"
+   },
+   "sidebarMedia.download": {
+    "zh": "下载",
+    "en": "Download"
+   },
+   "sidebarMedia.copyPath": {
+    "zh": "复制路径",
+    "en": "Copy path"
+   },
+   "sidebarMedia.openInApp": {
+    "zh": "外部打开",
+    "en": "Open in app"
+   },
+   "sidebarMedia.transcoding": {
+    "zh": "正在自动转码为浏览器兼容 MP4…",
+    "en": "Transcoding to browser-compatible MP4…"
+   },
+   "sidebarMedia.retry": {
+    "zh": "重新加载",
+    "en": "Reload"
+   },
+   "account.priorityTitle": {
+    "zh": "优先级 #{num}",
+    "en": "Priority #{num}"
+   },
+   "config.mcpSchemaDoctor": {
+    "zh": "MCP Schema 自动修复",
+    "en": "MCP Schema Doctor"
+   },
+   "config.mcpSchemaDoctorDesc": {
+    "zh": "默认开启。启动前自动校验并归一化 MCP 工具 schema，避免 agy 因不支持的 JSON Schema 关键字报错。",
+    "en": "On by default. Validates and normalizes MCP tool schemas before launch so agy does not reject unsupported JSON Schema keywords."
+   },
+   "config.addDirs": {
+    "zh": "附加工作区目录 (--add-dir)",
+    "en": "Extra workspace directories (--add-dir)"
+   },
+   "config.addDirsDesc": {
+    "zh": "为所有 CLI / ACP 会话额外挂载的读写目录（用逗号或换行分隔；留空则仅使用当前工作区）。",
+    "en": "Additional workspace directories mounted for every CLI and ACP turn (comma or newline separated; leave blank for primary workspace only)."
+   },
+   "config.addDirsPlaceholder": {
+    "zh": "例如 D:/docs, D:/shared-libs",
+    "en": "e.g. /path/one, /path/two"
+   },
+   "account.warmupQueued": {
+    "zh": "排队中",
+    "en": "Queued"
+   },
+   "account.warmupQueuedTitle": {
+    "zh": "正在队列中等待执行预热",
+    "en": "Queued for pool warmup"
+   },
+   "warmup.cardFailed": {
+    "zh": "最近预热失败（可点击「预热」重试）",
+    "en": "Recent warmup failed"
+   },
+   "warmup.cardFailedWithError": {
+    "zh": "最近预热失败: {error}",
+    "en": "Recent warmup failed: {error}"
+   },
+   "authMode.googlePool": {
+    "zh": "Google 号池",
+    "en": "Google Pool"
+   },
+   "authMode.geminiKey": {
+    "zh": "Gemini API Key",
+    "en": "Gemini API Key"
+   },
+   "geminiKey.heading": {
+    "zh": "Gemini API Key 独立鉴权",
+    "en": "Gemini API Key Standalone Auth"
+   },
+   "geminiKey.desc": {
+    "zh": "绕过 Google 号池，以独立 home 目录直连 Gemini Developer API。密钥仅本地 0600 保存。",
+    "en": "Bypass the Google pool and connect directly to Gemini Developer API using an isolated home directory. Key is saved locally with 0600 permissions."
+   },
+   "geminiKey.configured": {
+    "zh": "已配置 ({masked})",
+    "en": "Configured ({masked})"
+   },
+   "geminiKey.unconfigured": {
+    "zh": "未配置",
+    "en": "Not configured"
+   },
+   "geminiKey.keyLabel": {
+    "zh": "API Key",
+    "en": "API Key"
+   },
+   "geminiKey.keyPlaceholder": {
+    "zh": "输入或替换 Gemini API Key（AIza...）",
+    "en": "Enter or replace Gemini API Key (AIza...)"
+   },
+   "geminiKey.baseUrlLabel": {
+    "zh": "自定义 Base URL（可选）",
+    "en": "Custom Base URL (optional)"
+   },
+   "geminiKey.baseUrlPlaceholder": {
+    "zh": "默认官方地址；可填写中转/代理地址",
+    "en": "Official endpoint by default; or enter relay/proxy URL"
+   },
+   "geminiKey.clearBtn": {
+    "zh": "清除密钥",
+    "en": "Clear key"
+   },
+   "geminiKey.saved": {
+    "zh": "已保存 Gemini API Key",
+    "en": "Gemini API Key saved"
+   },
+   "geminiKey.cleared": {
+    "zh": "已清除 Gemini API Key",
+    "en": "Gemini API Key cleared"
+   },
+   "account.moreActions": {
+    "zh": "更多操作",
+    "en": "More actions"
+   },
+   "account.creditsOverride": {
+    "zh": "AI Credits 开关",
+    "en": "AI Credits Override"
+   },
+   "account.creditsCheck": {
+    "zh": "查询 AI Credits 余额",
+    "en": "Check AI Credits Balance"
+   },
+   "account.creditsInherit": {
+    "zh": "跟随全局",
+    "en": "Follow Global"
+   },
+   "account.creditsBadgeOn": {
+    "zh": "AI Credits",
+    "en": "AI Credits"
+   },
+   "account.creditsBadgeBalance": {
+    "zh": "Credits {count}",
+    "en": "Credits {count}"
+   },
+   "account.creditsSaved": {
+    "zh": "已更新该账号的 AI Credits 设置",
+    "en": "Updated account AI Credits override"
+   },
+   "account.creditsBalanceToast": {
+    "zh": "AI Credits 余额: {count}",
+    "en": "AI Credits balance: {count}"
+   },
+   "account.creditsCheckUnavailable": {
+    "zh": "未能读取 AI Credits 余额（需登录且 agy ≥ 1.5.22）",
+    "en": "Unable to read AI Credits balance (requires login & agy >= 1.5.22)"
+   },
+   "account.resetCardDefault": {
+    "zh": "重置次数卡",
+    "en": "Reset Card"
+   },
+   "account.resetClaim": {
+    "zh": "领用重置次数",
+    "en": "Claim reset"
+   },
+   "account.resetClaimTitle": {
+    "zh": "消耗 1 次重置卡立即恢复当前受限模型的配额",
+    "en": "Spend 1 banked reset card to restore throttled models immediately"
+   },
+   "account.resetClaimed": {
+    "zh": "已消耗重置次数，配额已刷新",
+    "en": "Claimed banked quota reset; quota refreshed"
+   },
+   "account.resetIneligible": {
+    "zh": "暂无可重置的模型或请求未就绪",
+    "en": "No eligible throttled model or reset unavailable"
+   },
+   "config.useG1Credits": {
+    "zh": "默认启用 AI Credits",
+    "en": "Enable AI Credits by default"
+   },
+   "config.useG1CreditsDesc": {
+    "zh": "允许调用消耗 Google One AI Credits（可在单账号「更多」中单独覆盖，仅传给开启项）。",
+    "en": "Allow spending Google One AI Credits (can be overridden per account under More; forwarded only when enabled)."
+   },
+   "config.warmupAdvanced": {
+    "zh": "展开窗口 / 配额 / 延迟高级规则",
+    "en": "Advanced windows, quota thresholds & delays"
+   },
+   "warmup.emptyModelsWarn": {
+    "zh": "已开启自动预热但尚未勾选任何预热模型，当前不会触发实际探活。",
+    "en": "Auto-warmup is enabled but no warmup models are selected yet; probes will not trigger."
+   },
+   "config.autoCompact": {
+    "zh": "上下文自动压缩阈值",
+    "en": "Auto-compact context threshold"
+   },
+   "config.autoCompactDesc": {
+    "zh": "透传 AGY_CLI_AUTO_COMPACT_OVERRIDE（支持百分比 50% 或 token 数值；留空不覆盖）。",
+    "en": "Forwards AGY_CLI_AUTO_COMPACT_OVERRIDE (percentage like 50% or token count; leave empty for default)."
+   },
+   "config.autoCompactPlaceholder": {
+    "zh": "留空默认（如 50% 或 120000）",
+    "en": "Leave empty for default (e.g. 50% or 120000)"
+   },
+   "image.cliToggle": {
+    "zh": "查看 agy 生图 CLI 调用示例",
+    "en": "Show agy image generation CLI sample"
+   },
+   "slash.docsToggle": {
+    "zh": "查看可用快捷命令说明",
+    "en": "Show available shortcut commands"
+   },
+   "convs.heading": {
+    "zh": "对话历史本地存储",
+    "en": "Local Conversation Storage"
+   },
+   "convs.scan": {
+    "zh": "检查占用",
+    "en": "Check size"
+   },
+   "convs.scanning": {
+    "zh": "扫描中...",
+    "en": "Scanning..."
+   },
+   "convs.previewClean": {
+    "zh": "清理残留",
+    "en": "Clean orphans"
+   },
+   "convs.confirmClean": {
+    "zh": "确认清理 {count} 条残留",
+    "en": "Confirm clean ({count})"
+   },
+   "convs.compact": {
+    "zh": "压缩索引",
+    "en": "Compact index"
+   },
+   "convs.empty": {
+    "zh": "点击「检查占用」扫描 ~/.gemini 对话体积与可清理残留",
+    "en": "Click \"Check size\" to scan ~/.gemini conversation size and cleanable orphans"
+   },
+   "convs.summary": {
+    "zh": "共 {count} 条对话，占 {size}",
+    "en": "{count} conversations, {size}"
+   },
+   "convs.cleaned": {
+    "zh": "清理完成",
+    "en": "Orphan cleanup finished"
+   },
+   "convs.compacted": {
+    "zh": "索引压缩完成",
+    "en": "Index compacted"
+   },
+   "convs.error": {
+    "zh": "检查失败，请确认 CLI 环境可用",
+    "en": "Scan failed; check CLI availability"
+   },
+   "orch.btn": {
+    "zh": "编排",
+    "en": "Orch"
+   },
+   "authMode.poolFallback": {
+    "zh": "OAuth + Key 混合池",
+    "en": "OAuth + Key Mixed Pool"
+   },
+   "authMode.poolFallbackDesc": {
+    "zh": "支持 Google OAuth 账号与 Gemini API Key 平行编入同一混合池；在「手动顺次」下按卡片混排顺序从上往下切换，在「快过期优先」下先消耗 OAuth 免费额度再瀑布流兜底。",
+    "en": "Combines Google OAuth accounts and Gemini API Keys into one mixed pool: Manual Sequence follows unified card order top-to-bottom; Expiry First uses free OAuth quota before waterfall fallback."
+   },
+   "config.authMode": {
+    "zh": "路由策略",
+    "en": "Routing strategy"
+   },
+   "config.authModeDesc": {
+    "zh": "决定哪些类型的凭证卡片参与请求路由；上方列表始终展示全部 OAuth 与 API Key 卡片，查看或编辑不会改动此策略。",
+    "en": "Controls which credential cards participate in request routing; the list above always shows all OAuth and API Key cards without changing this strategy when viewed or edited."
+   },
+   "authMode.needKeyFirst": {
+    "zh": "请先添加至少 1 个 Gemini API Key，再切换为仅 API Key 策略",
+    "en": "Add at least 1 Gemini API Key before switching to Gemini API Key only mode"
+   },
+   "authMode.poolFallbackNoKeyHint": {
+    "zh": "当前尚未添加 Gemini API Key，混合池目前仅使用 OAuth 号池；可随时添加 API Key 参与顺次调度。",
+    "en": "No Gemini API Keys configured yet; the mixed pool is currently using OAuth accounts only. Add an API Key anytime to include it in routing."
+   },
+   "config.poolSelectionPolicy": {
+    "zh": "凭证调度顺序",
+    "en": "Credential selection policy"
+   },
+   "config.poolSelectionPolicyDesc": {
+    "zh": "快过期优先：优先使用重置窗口最近的 OAuth 免费配额；手动顺次：严格按上方 OAuth 与 API Key 卡片的混排顺序从上往下切换（非 Gemini 模型自动跳过 Key）。",
+    "en": "Expiry-first prioritizes OAuth free quota resetting soonest; Manual Sequence strictly follows the unified top-to-bottom card order across OAuth and API Keys (non-Gemini models skip Keys)."
+   },
+   "config.policyExpiryFirst": {
+    "zh": "快过期优先",
+    "en": "Expiry First"
+   },
+   "config.policyManualOrder": {
+    "zh": "手动顺次",
+    "en": "Manual Sequence"
+   },
+   "config.poolFallbackOrder": {
+    "zh": "瀑布流兜底优先级",
+    "en": "Fallback waterfall priority"
+   },
+   "config.poolFallbackOrderDesc": {
+    "zh": "L1 免费额度全部耗尽时的 L2/L3 降级顺序；非 Gemini 模型在 L3 不会静默降级，将跳过 Key 层。",
+    "en": "Fallback order between L2 AI Credits and L3 Gemini API Keys when L1 free quota is exhausted (non-Gemini models never downgrade onto Key)."
+   },
+   "config.fallbackCreditsFirst": {
+    "zh": "Credits 优先 → Key",
+    "en": "Credits → Key"
+   },
+   "config.fallbackKeyFirst": {
+    "zh": "Key 优先 → Credits",
+    "en": "Key → Credits"
+   },
+   "geminiKey.fallbackHeading": {
+    "zh": "L3 Gemini API Key 备用池",
+    "en": "L3 Gemini API Key Backup Pool"
+   },
+   "geminiKey.fallbackDesc": {
+    "zh": "仅在 Google 号池免费额度与优先兜底层不可用时接管（仅支持 Gemini 系列模型；Claude / Argon / Orchestrator 不会静默降级）。密钥仅本地 0600 保存。",
+    "en": "Activated only when free pool quota is exhausted (Gemini models only; Claude / Argon / Orchestrator never silently downgrade). Saved locally with 0600 permissions."
+   },
+   "geminiKey.addBtn": {
+    "zh": "添加密钥",
+    "en": "Add Key"
+   },
+   "geminiKey.editBtn": {
+    "zh": "编辑",
+    "en": "Edit"
+   },
+   "geminiKey.aliasLabel": {
+    "zh": "密钥备注名",
+    "en": "Key Alias"
+   },
+   "geminiKey.aliasPlaceholder": {
+    "zh": "如：备用 Key 1",
+    "en": "e.g. Backup Key 1"
+   },
+   "geminiKey.proxyLabel": {
+    "zh": "专属代理 URL（可选）",
+    "en": "Dedicated Proxy URL (optional)"
+   },
+   "geminiKey.proxyPlaceholder": {
+    "zh": "留空跟随全局代理；支持 http(s)/socks5",
+    "en": "Follow global proxy if blank (http/socks5)"
+   },
+   "geminiKey.emptyList": {
+    "zh": "暂未配置任何 Gemini API Key，可在下方添加多个密钥轮换备用。",
+    "en": "No Gemini API Keys configured yet. Add one or more keys below."
+   },
+   "geminiKey.activeBadge": {
+    "zh": "当前优先",
+    "en": "Active"
+   },
+   "geminiKey.setActive": {
+    "zh": "设为优先",
+    "en": "Set Active"
+   },
+   "geminiKey.clearCooldown": {
+    "zh": "解除冷却",
+    "en": "Clear Cooldown"
+   },
+   "geminiKey.statusReady": {
+    "zh": "可用",
+    "en": "Ready"
+   },
+   "geminiKey.statusCooling": {
+    "zh": "冷却中",
+    "en": "Cooling"
+   },
+   "geminiKey.statusInvalid": {
+    "zh": "密钥失效",
+    "en": "Invalid Key"
+   },
+   "geminiKey.statusDisabled": {
+    "zh": "已禁用",
+    "en": "Disabled"
+   },
+   "geminiKey.keyAdded": {
+    "zh": "已添加 Gemini API Key",
+    "en": "Gemini API Key added"
+   },
+   "geminiKey.keyUpdated": {
+    "zh": "已更新 Gemini API Key",
+    "en": "Gemini API Key updated"
+   },
+   "geminiKey.keyRemoved": {
+    "zh": "已移除 Gemini API Key",
+    "en": "Gemini API Key removed"
+   },
+   "geminiKey.cooldownCleared": {
+    "zh": "已清除 Gemini API Key 冷却状态",
+    "en": "Cleared Gemini API Key cooldown"
+   },
+   "geminiKey.defaultBaseUrl": {
+    "zh": "全局默认 Base URL",
+    "en": "Global Default Base URL"
+   },
+   "credential.typeApiKey": {
+    "zh": "API Key",
+    "en": "API Key"
+   },
+   "credential.inactiveInStrategy": {
+    "zh": "未参与当前策略",
+    "en": "Inactive in current strategy"
+   },
+   "geminiKey.cardScopeHint": {
+    "zh": "仅支持 Gemini 系列模型（Claude / GPT / Orchestrator 自动跳过）",
+    "en": "Gemini models only (Claude / GPT / Orchestrator automatically skip API Keys)"
+   },
+   "geminiKey.replaceKeyPlaceholder": {
+    "zh": "留空保持原密钥不变；填写新值将替换密钥",
+    "en": "Leave blank to keep existing key; enter a new value to replace it"
+   },
+   "account.creditsCooling": {
+    "zh": "Credits 冷却",
+    "en": "Credits Cooling"
+   },
+   "status.tierCredits": {
+    "zh": "Credits",
+    "en": "Credits"
+   },
+   "status.tierKeyFallback": {
+    "zh": "Key 兜底",
+    "en": "Key Backup"
+   }
+  }
+ },
+ "englishText": {
+  "Stream Gemini / Claude / GPT-OSS subscriptions from Google Antigravity (agy CLI) into DSH — multi-account pool, live quota dashboards, thinking, tool activity and in-GUI Google OAuth.": {
+   "zh": "把 Google Antigravity（agy CLI）的 Gemini / Claude / GPT-OSS 订阅接入 DSH：多账号池、实时额度大盘、思考流、工具活动与 GUI 内 Google 登录。",
+   "ja": ""
+  }
+ }
+}
